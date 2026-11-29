@@ -1,0 +1,301 @@
+{
+  "flamboys": {
+    "cover": {
+      "src": "/images/work/flamboys-cover.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "shots": [
+      {
+        "src": "/images/work/flamboys-1.webp",
+        "width": 1600,
+        "height": 804,
+        "label": "Flamboys Roaster Ecosystem"
+      },
+      {
+        "src": "/images/work/flamboys-2.webp",
+        "width": 1600,
+        "height": 807,
+        "label": "Flamboys Roaster Ecosystem"
+      },
+      {
+        "src": "/images/work/flamboys-3.webp",
+        "width": 1600,
+        "height": 780,
+        "label": "Flamboys Roaster Ecosystem"
+      }
+    ]
+  },
+  "sicater": {
+    "cover": {
+      "src": "/images/work/sicater-cover.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "shots": [
+      {
+        "src": "/images/work/sicater-1.webp",
+        "width": 1600,
+        "height": 800,
+        "label": "SiCater Ultimate Ecosystem"
+      },
+      {
+        "src": "/images/work/sicater-2.webp",
+        "width": 1600,
+        "height": 802,
+        "label": "SiCater Ultimate Ecosystem"
+      },
+      {
+        "src": "/images/work/sicater-3.webp",
+        "width": 1600,
+        "height": 799,
+        "label": "SiCater Ultimate Ecosystem"
+      }
+    ]
+  },
+  "magicpin": {
+    "cover": {
+      "src": "/images/work/magicpin-cover.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "shots": [
+      {
+        "src": "/images/work/magicpin-1.webp",
+        "width": 1600,
+        "height": 810,
+        "label": "Magic Pin Trading Ecosystem"
+      },
+      {
+        "src": "/images/work/magicpin-2.webp",
+        "width": 1600,
+        "height": 797,
+        "label": "Magic Pin Trading Ecosystem"
+      },
+      {
+        "src": "/images/work/magicpin-3.webp",
+        "width": 385,
+        "height": 837,
+        "label": "Magic Pin Trading Ecosystem"
+      }
+    ]
+  },
+  "2watuju": {
+    "cover": {
+      "src": "/images/work/2watuju-cover.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "shots": [
+      {
+        "src": "/images/work/2watuju-1.webp",
+        "width": 1352,
+        "height": 630,
+        "label": "2Watuju Architecture"
+      },
+      {
+        "src": "/images/work/2watuju-2.webp",
+        "width": 1351,
+        "height": 629,
+        "label": "2Watuju Architecture"
+      },
+      {
+        "src": "/images/work/2watuju-3.webp",
+        "width": 1354,
+        "height": 630,
+        "label": "2Watuju Architecture"
+      }
+    ]
+  },
+  "digivass": {
+    "cover": {
+      "src": "/images/work/digivass-cover.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "shots": [
+      {
+        "src": "/images/work/digivass-1.webp",
+        "width": 1357,
+        "height": 633,
+        "label": "DIGIVASS Field Ops"
+      },
+      {
+        "src": "/images/work/digivass-2.webp",
+        "width": 1353,
+        "height": 633,
+        "label": "DIGIVASS Field Ops"
+      },
+      {
+        "src": "/images/work/digivass-3.webp",
+        "width": 1414,
+        "height": 2000,
+        "label": "DIGIVASS Field Ops"
+      }
+    ]
+  },
+  "worldofbooth": {
+    "cover": {
+      "src": "/images/work/worldofbooth-cover.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "shots": [
+      {
+        "src": "/images/work/worldofbooth-1.webp",
+        "width": 1600,
+        "height": 805,
+        "label": "World of Booth"
+      },
+      {
+        "src": "/images/work/worldofbooth-2.webp",
+        "width": 1600,
+        "height": 808,
+        "label": "World of Booth"
+      },
+      {
+        "src": "/images/work/worldofbooth-3.webp",
+        "width": 1600,
+        "height": 807,
+        "label": "World of Booth"
+      }
+    ]
+  },
+  "duzz": {
+    "cover": {
+      "src": "/images/work/duzz-cover.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "shots": [
+      {
+        "src": "/images/work/duzz-1.webp",
+        "width": 1600,
+        "height": 915,
+        "label": "DUZZ — Analog Camera Lab"
+      },
+      {
+        "src": "/images/work/duzz-2.webp",
+        "width": 1600,
+        "height": 2554,
+        "label": "DUZZ — Analog Camera Lab"
+      },
+      {
+        "src": "/images/work/duzz-3.webp",
+        "width": 1600,
+        "height": 1564,
+        "label": "DUZZ — Analog Camera Lab"
+      }
+    ]
+  },
+  "ubmstorage": {
+    "cover": {
+      "src": "/images/work/ubmstorage-cover.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "shots": [
+      {
+        "src": "/images/work/ubmstorage-1.webp",
+        "width": 1600,
+        "height": 801,
+        "label": "UBM Storage 3D"
+      },
+      {
+        "src": "/images/work/ubmstorage-2.webp",
+        "width": 1600,
+        "height": 800,
+        "label": "UBM Storage 3D"
+      },
+      {
+        "src": "/images/work/ubmstorage-3.webp",
+        "width": 1600,
+        "height": 800,
+        "label": "UBM Storage 3D"
+      }
+    ]
+  },
+  "phera": {
+    "cover": {
+      "src": "/images/phera/cover-cashier-en.webp",
+      "width": 1600,
+      "height": 1000,
+      "view": "cashier",
+      "label": "Phera editorial cover"
+    },
+    "shots": [
+      {
+        "src": "/images/phera/cashier.webp",
+        "width": 1440,
+        "height": 1000,
+        "label": "cashier"
+      },
+      {
+        "src": "/images/phera/dashboard.webp",
+        "width": 1440,
+        "height": 1000,
+        "label": "dashboard"
+      },
+      {
+        "src": "/images/phera/products.webp",
+        "width": 1440,
+        "height": 1181,
+        "label": "products"
+      },
+      {
+        "src": "/images/phera/store-settings.webp",
+        "width": 1440,
+        "height": 1221,
+        "label": "store-settings"
+      },
+      {
+        "src": "/images/phera/reports.webp",
+        "width": 1440,
+        "height": 1000,
+        "label": "reports"
+      }
+    ],
+    "covers": {
+      "en": [
+        {
+          "src": "/images/phera/cover-cashier-en.webp",
+          "width": 1600,
+          "height": 1000,
+          "view": "cashier"
+        },
+        {
+          "src": "/images/phera/cover-dashboard-en.webp",
+          "width": 1600,
+          "height": 1000,
+          "view": "dashboard"
+        },
+        {
+          "src": "/images/phera/cover-products-en.webp",
+          "width": 1600,
+          "height": 1000,
+          "view": "products"
+        }
+      ],
+      "id": [
+        {
+          "src": "/images/phera/cover-cashier-id.webp",
+          "width": 1600,
+          "height": 1000,
+          "view": "cashier"
+        },
+        {
+          "src": "/images/phera/cover-dashboard-id.webp",
+          "width": 1600,
+          "height": 1000,
+          "view": "dashboard"
+        },
+        {
+          "src": "/images/phera/cover-products-id.webp",
+          "width": 1600,
+          "height": 1000,
+          "view": "products"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+export default function RootDocument({locale,children}){return <html lang={locale}><head><link rel="preload" href="/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossOrigin="anonymous"/></head><body>{children}</body></html>;}

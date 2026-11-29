@@ -1,0 +1,19 @@
+{
+  "name": "meraphi-company-profile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 4180",
+    "build": "next build",
+    "start": "node scripts/preview.mjs",
+    "preview": "node scripts/preview.mjs",
+    "assets": "node scripts/prepare-assets.mjs && node scripts/phera-covers.mjs",
+    "assets:phera": "node scripts/phera-covers.mjs",
+    "check": "node scripts/check.mjs",
+    "test:browser": "node scripts/browser-check.mjs"
+  },
+  "engines": { "node": ">=22.0.0" },
+  "dependencies": { "next": "16.4.6", "react": "19.3.1", "react-dom": "19.3.1" },
+  "devDependencies": { "@playwright/test": "1.65.1", "sharp": "0.35.6" }
+}

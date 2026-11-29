@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+internal/
+.env
+.env.*
+!.env.example
+.vercel/
+*.log
+playwright-report/
+test-results/
