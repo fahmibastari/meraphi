@@ -4,7 +4,7 @@ Company profile Meraphi berbasis Next.js App Router. Bahasa Inggris berada di `/
 
 ## Menjalankan
 
-Gunakan Node.js 22 atau lebih baru. Pekerjaan ini diperiksa dengan Node.js 24.17.0.
+Gunakan Node.js 24.x. Pekerjaan ini diperiksa dengan Node.js 24.17.0.
 
 ```sh
 npm ci
@@ -50,7 +50,7 @@ Repository lokal memakai identitas khusus folder: `fahmibastari` / `fahmibastari
 
 1. Masukkan source proyek ini ke repository pilihanmu. `node_modules`, `.next`, `out`, `.env` dan `internal` sudah diabaikan oleh `.gitignore`.
 2. Import repository di Vercel dan gunakan preset **Next.js**. Pilih folder ini sebagai Root Directory jika repository berisi beberapa proyek.
-3. Build Command `npm run build`; Output Directory `out`. Konfigurasi sudah tercantum dalam `vercel.json`.
+3. Build Command `npm run build`. Biarkan **Output Directory mengikuti default Next.js**; matikan override jika sebelumnya diisi `out`. Integrasi Vercel membaca manifest build di `.next`, kemudian menangani static export ke `out` secara otomatis. Folder `out` tetap dipakai oleh preview lokal; jangan memindahkannya ke `distDir`.
 4. Tentukan `SITE_URL` memakai alamat produksi sebenarnya agar canonical URL, sitemap dan metadata sosial menggunakan domain yang benar. Jika tersedia, alamat produksi proyek dari environment Vercel dipakai otomatis.
 5. Setelah deploy, periksa halaman Inggris/Indonesia, URL detail proyek, gambar, 404 dan alur kontak pada domain tersebut.
 
