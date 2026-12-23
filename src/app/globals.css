@@ -24,3 +24,4 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition:none!important;scroll-behavior:auto!important}}
 .work-image{aspect-ratio:1.6}.two-projects .work-image{aspect-ratio:1.6}.gallery-trigger img{width:auto;max-width:100%;margin-inline:auto}
 .two-projects>.work-card{grid-column:auto}
+.founder-links{flex-wrap:wrap;column-gap:28px;row-gap:16px}
