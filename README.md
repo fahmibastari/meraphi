@@ -23,10 +23,11 @@ Preview juga memakai port 4180. `PORT` dapat ditentukan untuk preview bila diper
 ## Halaman
 
 - Beranda, karya, produk, layanan, studio, kontak dan privasi.
-- Sembilan detail proyek: Phera, Flamboys, SiCater, Magic Pin, 2Watuju, DIGIVASS, World of Booth, DUZZ dan UBM Storage.
+- Sebelas detail proyek: Phera, PT Sinar Sakti Sampoerna, GJLS Entertainment, Flamboys, SiCater, Magic Pin, 2Watuju, DIGIVASS, World of Booth, DUZZ dan UBM Storage.
 - Semua halaman konten memiliki pasangan Inggris/Indonesia. Pergantian bahasa mempertahankan halaman proyek yang sedang dibuka.
 - Filter karya, galeri dengan pembesaran dan keyboard, FAQ, serta menu mobile.
-- Form kontak menyiapkan pesan secara lokal. Pengunjung meninjau hasilnya lalu memilih membuka WhatsApp. Website tidak mengirim pesan atau menyimpan brief ke database.
+- Halaman Tentang memperkenalkan Fahmi Bastari sebagai pendiri Meraphi.
+- Form kontak menyiapkan draf secara lokal untuk dibuka di aplikasi email. Pesan dikirim pengunjung ke contactmeraphi@gmail.com dari aplikasi emailnya.
 
 ## Mengubah isi
 
