@@ -25,3 +25,27 @@
 .work-image{aspect-ratio:1.6}.two-projects .work-image{aspect-ratio:1.6}.gallery-trigger img{width:auto;max-width:100%;margin-inline:auto}
 .two-projects>.work-card{grid-column:auto}
 .founder-links{flex-wrap:wrap;column-gap:28px;row-gap:16px}
+
+/* Public pricing: starting prices from the published catalogue */
+.pricing-list{padding:10px 0 60px}
+.pricing-group{display:grid;grid-template-columns:minmax(180px,.32fr) 1fr;gap:30px;border-top:2px solid var(--ink);padding-top:22px;margin-top:40px}
+.pricing-group>h2{font-size:clamp(30px,3.2vw,44px);line-height:1}
+.pricing-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(170px,.55fr) minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.pricing-row:first-child{border-top:0;padding-top:0}
+.pricing-name h3{font-size:30px;margin-bottom:8px}
+.pricing-name p{color:var(--muted);font-size:16px}
+.pricing-price{display:flex;flex-direction:column;gap:2px;margin:0}
+.pricing-price span{font-size:14px;color:var(--muted)}
+.pricing-price strong{font-family:var(--display);font-size:34px;line-height:1;color:var(--brick);font-weight:700}
+.pricing-scope h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 6px;color:var(--muted);font-weight:400}
+.pricing-scope ul{margin:0 0 12px;padding-left:18px;font-size:15px}
+.pricing-scope ul.is-excluded{color:var(--muted)}
+.pricing-scope p{font-size:15px;margin:0 0 8px}
+.pricing-scope .muted-note,.pricing-footnote{color:var(--muted);font-size:14px}
+.pricing-empty{font-size:clamp(20px,2vw,26px);max-width:780px;padding:40px 0;border-top:2px solid var(--ink);margin:30px 0 0}
+.pricing-cta{display:flex;gap:30px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:30px;margin-top:30px}
+.pricing-cta p{max-width:640px;color:var(--muted);font-size:15px;margin:0}
+.pricing-maintenance{padding-top:0}
+.process-section .section-heading>div .inline-link{margin-top:14px}
+@media(max-width:900px){.pricing-group{grid-template-columns:1fr;gap:14px}.pricing-row{grid-template-columns:1fr 1fr}.pricing-scope{grid-column:1/-1}}
+@media(max-width:560px){.pricing-row{grid-template-columns:1fr;gap:12px}.pricing-name h3{font-size:26px}}

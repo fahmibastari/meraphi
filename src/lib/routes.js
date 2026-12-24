@@ -1,6 +1,9 @@
 import{copy,pathFor,routeNames}from'./content';
 import{projects}from'./projects';
 export const routes=['',...routeNames,...projects.map(p=>'work/'+p.id)];
+// Rendered per request from published database snapshots by their own route files, not the static catch-all.
+export const dynamicRoutes=['pricing'];
+export const staticRoutes=routes.filter(r=>!dynamicRoutes.includes(r));
 export const origin=process.env.SITE_URL?.replace(/\/$/,'')||(process.env.VERCEL_PROJECT_PRODUCTION_URL?'https://'+process.env.VERCEL_PROJECT_PRODUCTION_URL:undefined);
 export function pageMetadata(locale,route=''){
  const t=copy[locale],project=route.startsWith('work/')?projects.find(p=>'work/'+p.id===route):null;

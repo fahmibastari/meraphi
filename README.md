@@ -2,6 +2,8 @@
 
 Company profile Meraphi berbasis Next.js App Router. Bahasa Inggris berada di `/` dan bahasa Indonesia di `/id/`. Source memakai aset lokal dan sudah dilengkapi konfigurasi build untuk Vercel.
 
+Sejak branch `feat/commercial-portal`, situs berjalan di server runtime Next.js: halaman publik tetap di-prerender statis, `/pricing` membaca harga yang sudah diterbitkan owner, dan `/internal` adalah portal komersial staf (login undangan). Detail: `docs/COMMERCIAL_IMPLEMENTATION_STATUS.md` dan `docs/COMMERCIAL_DEPLOYMENT.md`.
+
 ## Menjalankan
 
 Gunakan Node.js 24.x. Pekerjaan ini diperiksa dengan Node.js 24.17.0.
@@ -18,11 +20,11 @@ npm run build
 npm run preview
 ```
 
-Preview juga memakai port 4180. `PORT` dapat ditentukan untuk preview bila diperlukan. Build menghasilkan folder `out/`.
+Preview (`next start`) juga memakai port 4180. Development dan preview lokal memakai PostgreSQL WASM (PGlite) di `.data/pglite`; untuk preview production lokal set `MERAPHI_ALLOW_PGLITE=1`. Owner pertama dibuat dengan `npm run portal:bootstrap-owner -- email@domain` (tautan undangan sekali pakai). Hentikan server sebelum menjalankan script database karena PGlite hanya boleh dibuka satu proses.
 
 ## Halaman
 
-- Beranda, karya, produk, layanan, studio, kontak dan privasi.
+- Beranda, karya, produk, layanan, harga mulai, studio, kontak dan privasi.
 - Sebelas detail proyek: Phera, PT Sinar Sakti Sampoerna, GJLS Entertainment, Flamboys, SiCater, Magic Pin, 2Watuju, DIGIVASS, World of Booth, DUZZ dan UBM Storage.
 - Semua halaman konten memiliki pasangan Inggris/Indonesia. Pergantian bahasa mempertahankan halaman proyek yang sedang dibuka.
 - Filter karya, galeri dengan pembesaran dan keyboard, FAQ, serta menu mobile.
@@ -51,18 +53,21 @@ Repository lokal memakai identitas khusus folder: `fahmibastari` / `fahmibastari
 
 1. Masukkan source proyek ini ke repository pilihanmu. `node_modules`, `.next`, `out`, `.env` dan `internal` sudah diabaikan oleh `.gitignore`.
 2. Import repository di Vercel dan gunakan preset **Next.js**. Pilih folder ini sebagai Root Directory jika repository berisi beberapa proyek.
-3. Build Command `npm run build`. Biarkan **Output Directory mengikuti default Next.js**; matikan override jika sebelumnya diisi `out`. Integrasi Vercel membaca manifest build di `.next`, kemudian menangani static export ke `out` secara otomatis. Folder `out` tetap dipakai oleh preview lokal; jangan memindahkannya ke `distDir`.
+3. Build Command `npm run build`. Biarkan **Output Directory mengikuti default Next.js**. Isi `DATABASE_URL` (PostgreSQL, server-only) dan jalankan `npm run db:migrate` sebelum deploy; lihat `docs/COMMERCIAL_DEPLOYMENT.md`.
 4. Tentukan `SITE_URL` memakai alamat produksi sebenarnya agar canonical URL, sitemap dan metadata sosial menggunakan domain yang benar. Jika tersedia, alamat produksi proyek dari environment Vercel dipakai otomatis.
 5. Setelah deploy, periksa halaman Inggris/Indonesia, URL detail proyek, gambar, 404 dan alur kontak pada domain tersebut.
 
-Tidak ada database, kunci layanan atau akun pusat yang perlu diisi untuk versi ini.
+Portal komersial membutuhkan `DATABASE_URL` di production. Tanpa itu, halaman publik tetap tampil, `/pricing` menampilkan pesan netral dan portal menampilkan status belum dikonfigurasi. Lihat `.env.example`.
 
 ## Pemeriksaan
 
 ```sh
+npm test                 # unit + integrasi (PostgreSQL in-memory)
 npm run build
+npm run preview          # lalu, di terminal lain:
 npm run check
 npm run test:browser
+node scripts/portal-browser-check.mjs   # E2E portal, butuh database uji; lihat komentar di file
 ```
 
 Pemeriksaan browser memakai Google Chrome yang terpasang. Bukti pengujian dan screenshot berada di `internal/evidence/`, yang tidak dipublikasikan. Font Barlow dan Barlow Condensed disertakan bersama lisensi OFL di `public/fonts/`.

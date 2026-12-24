@@ -1,8 +1,21 @@
+// Server runtime (no static export): public pages are still prerendered as static HTML,
+// while /internal and /api run on the server so secrets and authorization never reach the browser.
 const nextConfig = {
-  output: 'export',
   trailingSlash: true,
   images: { unoptimized: true },
   poweredByHeader: false,
   experimental: { globalNotFound: true },
+  serverExternalPackages: ['@electric-sql/pglite', 'pg'],
+  async headers() {
+    const privateHeaders = [
+      { key: 'Cache-Control', value: 'private, no-store, max-age=0' },
+      { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+    ];
+    return [
+      { source: '/internal/:path*', headers: privateHeaders },
+      { source: '/api/internal/:path*', headers: privateHeaders },
+      { source: '/api/public/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=60, s-maxage=300, stale-while-revalidate=600' }] },
+    ];
+  },
 };
 export default nextConfig;

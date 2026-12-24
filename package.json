@@ -6,14 +6,29 @@
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1 --port 4180",
     "build": "next build",
-    "start": "node scripts/preview.mjs",
-    "preview": "node scripts/preview.mjs",
+    "start": "next start --hostname 127.0.0.1 --port 4180",
+    "preview": "next start --hostname 127.0.0.1 --port 4180",
     "assets": "node scripts/prepare-assets.mjs && node scripts/phera-covers.mjs",
     "assets:phera": "node scripts/phera-covers.mjs",
+    "test": "node --conditions=react-server --test tests/money.test.mjs tests/portal.test.mjs tests/supabase.test.mjs",
+    "db:migrate": "node --conditions=react-server scripts/db-migrate.mjs",
+    "portal:bootstrap-owner": "node --conditions=react-server scripts/bootstrap-owner.mjs",
     "check": "node scripts/check.mjs",
     "test:browser": "node scripts/browser-check.mjs"
   },
-  "engines": { "node": "24.x" },
-  "dependencies": { "next": "16.4.6", "react": "19.3.1", "react-dom": "19.3.1" },
-  "devDependencies": { "@playwright/test": "1.65.1", "sharp": "0.35.6" }
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "next": "16.4.6",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "sharp": "0.35.6"
+  }
 }
