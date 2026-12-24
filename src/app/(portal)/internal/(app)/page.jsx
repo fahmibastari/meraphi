@@ -12,7 +12,12 @@ export default async function Dashboard() {
   const pending = d.setup.filter(s => !s.done).length;
   return (
     <>
-      <PageHeader title="Dashboard komersial" meta={`Halo, ${actor.name}. Semua angka diambil langsung dari data tersimpan.`} />
+      <PageHeader title="Dashboard komersial" meta={`Halo, ${actor.name}. Semua angka diambil langsung dari data tersimpan.`}>
+        {can(actor, 'clients.edit') && <a className="btn" href="/internal/clients/?new=1">+ Client</a>}
+        {can(actor, 'estimates.edit') && <a className="btn" href="/internal/estimates/?new=1">+ Estimate</a>}
+        {can(actor, 'docs.draft') && <a className="btn" href="/internal/proposals/?new=1">+ Proposal</a>}
+        {can(actor, 'docs.draft') && <a className="btn btn-primary" href="/internal/quotations/?new=1">+ Quotation</a>}
+      </PageHeader>
       {d.counts && (
         <div className="stats">
           <Stat label="Quotation draft" value={d.counts.draft} href="/internal/quotations/?status=draft" />

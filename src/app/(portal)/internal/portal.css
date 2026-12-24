@@ -181,3 +181,7 @@ tfoot td{font-weight:700;border-top:1px solid var(--ink);border-bottom:0}
   .stat{border-right:0;border-bottom:1px solid var(--line)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.table-filter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.table-filter label{font-size:13px;color:var(--muted)}
+.table-filter input{max-width:320px;flex:1 1 200px}
+.table-filter [role=status]{font-size:13px;color:var(--muted)}

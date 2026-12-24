@@ -1,3 +1,4 @@
+import { TableFilter } from '../../../../../components/portal/table-filter.jsx';
 import { requirePage } from '../../../../../server/session.js';
 import { can } from '../../../../../server/rbac.js';
 import { listEstimates } from '../../../../../server/domain/estimates.js';
@@ -8,7 +9,8 @@ import { portalAction } from '../../actions.js';
 
 export const metadata = { title: 'Estimate' };
 
-export default async function Estimates() {
+export default async function Estimates({ searchParams }) {
+  const sp = await searchParams;
   const actor = await requirePage('estimates.read');
   const rows = await listEstimates(actor);
   const money = rows.some(r => r.list_price !== undefined) || can(actor, 'estimates.money');
@@ -19,7 +21,8 @@ export default async function Estimates() {
       <PageHeader crumbs={[['Dashboard', '/internal/'], ['Estimate']]} title="Estimate / cost sheet" meta="RAB internal per project. Tidak pernah dikirim ke client." />
       {rows.length === 0 ? <Empty>Belum ada estimate.</Empty> : (
         <div className="table-wrap">
-          <table className="cards">
+          <TableFilter target="estimates-table" />
+          <table id="estimates-table" className="cards">
             <thead><tr><th>Nomor</th><th>Project</th><th>Client</th><th>Status</th><th className="r">Jam</th>{money && <th className="r">List price</th>}<th>Estimator</th><th>Diubah</th></tr></thead>
             <tbody>{rows.map(r => (
               <tr key={r.id}>
@@ -37,7 +40,7 @@ export default async function Estimates() {
       )}
       {canEdit && (
         <section className="section">
-          <details>
+          <details open={sp?.new === '1'}>
             <summary className="btn btn-secondary">Buat estimate</summary>
             {clients.length === 0 ? <p className="hint">Tambahkan client terlebih dahulu di menu Client.</p> : (
               <ActionForm action={portalAction.bind(null, 'estimate.create', null)}>

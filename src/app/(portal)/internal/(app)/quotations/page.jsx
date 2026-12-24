@@ -1,3 +1,4 @@
+import { TableFilter } from '../../../../../components/portal/table-filter.jsx';
 import { notFound } from 'next/navigation';
 import { requirePage } from '../../../../../server/session.js';
 import { can, canAny } from '../../../../../server/rbac.js';
@@ -32,7 +33,8 @@ export default async function Quotations({ searchParams }) {
       </nav>
       {rows.length === 0 ? <Empty>Tidak ada quotation{status ? ' dengan status ini' : ''}.</Empty> : (
         <div className="table-wrap">
-          <table className="cards">
+          <TableFilter target="quotations-table" />
+          <table id="quotations-table" className="cards">
             <thead><tr><th>Nomor</th><th>Judul</th><th>Client</th><th>Status</th>{money && <th className="r">Total</th>}<th>Terbit</th><th>Berlaku sampai</th></tr></thead>
             <tbody>{rows.map(r => (
               <tr key={r.id}>
@@ -49,7 +51,7 @@ export default async function Quotations({ searchParams }) {
       )}
       {canDraft && (
         <section className="section">
-          <details>
+          <details open={sp?.new === '1'}>
             <summary className="btn btn-secondary">Buat quotation</summary>
             {clients.length === 0 ? <p className="hint">Tambahkan client terlebih dahulu.</p> : (
               <ActionForm action={portalAction.bind(null, 'quotation.create', null)}>

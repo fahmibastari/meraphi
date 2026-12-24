@@ -1,3 +1,4 @@
+import { TableFilter } from '../../../../../components/portal/table-filter.jsx';
 import { randomUUID } from 'node:crypto';
 import { requirePage } from '../../../../../server/session.js';
 import { can } from '../../../../../server/rbac.js';
@@ -29,7 +30,8 @@ export default async function Payments() {
       <section className="section">
         <div className="section-head"><h2>Saldo per quotation</h2></div>
         {quotations.length ? (
-          <div className="table-wrap"><table className="cards">
+          <div className="table-wrap"><TableFilter target="milestones-table" />
+          <table id="milestones-table" className="cards">
             <thead><tr><th>Quotation</th><th>Client</th><th className="r">Total</th><th className="r">Terverifikasi</th><th className="r">Menunggu</th><th className="r">Outstanding</th></tr></thead>
             <tbody>{quotations.map((q, i) => (
               <tr key={q.id}>
@@ -83,7 +85,8 @@ export default async function Payments() {
       <section className="section">
         <div className="section-head"><h2>Catatan pembayaran</h2></div>
         {records.length ? (
-          <div className="table-wrap"><table className="cards">
+          <div className="table-wrap"><TableFilter target="payments-table" />
+          <table id="payments-table" className="cards">
             <thead><tr><th>Tanggal</th><th>Quotation</th><th>Milestone</th><th className="r">Jumlah</th><th>Metode</th><th>Status</th><th>Bukti</th><th>Keputusan</th>{showReceipts && <th>Kwitansi</th>}</tr></thead>
             <tbody>{records.map(r => (
               <tr key={r.id}>

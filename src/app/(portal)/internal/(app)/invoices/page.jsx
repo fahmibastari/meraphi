@@ -1,3 +1,4 @@
+import { TableFilter } from '../../../../../components/portal/table-filter.jsx';
 import { requirePage } from '../../../../../server/session.js';
 import { can } from '../../../../../server/rbac.js';
 import { listInvoices } from '../../../../../server/domain/invoices.js';
@@ -25,7 +26,8 @@ export default async function Invoices() {
       <section className="section">
         <div className="section-head"><h2>Invoice</h2></div>
         {invoices.length ? (
-          <div className="table-wrap"><table className="cards">
+          <div className="table-wrap"><TableFilter target="invoices-table" />
+          <table id="invoices-table" className="cards">
             <thead><tr><th>Nomor</th><th>Quotation</th><th>Client</th><th>Termin</th><th>Terbit</th><th>Jatuh tempo</th><th className="r">Jumlah</th><th>Status</th>{canIssue && <th>Aksi</th>}</tr></thead>
             <tbody>{invoices.map(i => (
               <tr key={i.id}>
@@ -51,7 +53,8 @@ export default async function Invoices() {
       <section className="section">
         <div className="section-head"><h2>Kwitansi</h2></div>
         {receipts.length ? (
-          <div className="table-wrap"><table className="cards">
+          <div className="table-wrap"><TableFilter target="receipts-table" />
+          <table id="receipts-table" className="cards">
             <thead><tr><th>Nomor</th><th>Quotation</th><th>Client</th><th>Invoice</th><th>Tanggal bayar</th><th className="r">Jumlah</th></tr></thead>
             <tbody>{receipts.map(r => (
               <tr key={r.id}>

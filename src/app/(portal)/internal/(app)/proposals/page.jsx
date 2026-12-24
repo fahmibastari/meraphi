@@ -1,3 +1,4 @@
+import { TableFilter } from '../../../../../components/portal/table-filter.jsx';
 import { notFound } from 'next/navigation';
 import { requirePage } from '../../../../../server/session.js';
 import { can } from '../../../../../server/rbac.js';
@@ -10,7 +11,8 @@ import { portalAction } from '../../actions.js';
 
 export const metadata = { title: 'Proposal' };
 
-export default async function Proposals() {
+export default async function Proposals({ searchParams }) {
+  const sp = await searchParams;
   const actor = await requirePage(null);
   if (!can(actor, 'docs.read') && !can(actor, 'docs.read.limited')) notFound();
   const rows = await listProposals(actor);
@@ -23,7 +25,8 @@ export default async function Proposals() {
       {!can(actor, 'docs.read') && <Notice>Akses terbatas: hanya proposal yang sudah disetujui ditampilkan.</Notice>}
       {rows.length === 0 ? <Empty>Belum ada proposal.</Empty> : (
         <div className="table-wrap">
-          <table className="cards">
+          <TableFilter target="proposals-table" />
+          <table id="proposals-table" className="cards">
             <thead><tr><th>Nomor</th><th>Judul</th><th>Client</th><th>Status</th><th>Berlaku sampai</th><th>Diubah</th></tr></thead>
             <tbody>{rows.map(r => (
               <tr key={r.id}>
@@ -39,7 +42,7 @@ export default async function Proposals() {
       )}
       {canDraft && (
         <section className="section">
-          <details>
+          <details open={sp?.new === '1'}>
             <summary className="btn btn-secondary">Buat proposal</summary>
             {clients.length === 0 ? <p className="hint">Tambahkan client terlebih dahulu.</p> : (
               <ActionForm action={portalAction.bind(null, 'proposal.create', null)}>

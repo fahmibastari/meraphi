@@ -36,7 +36,7 @@ export default async function Clients({ searchParams }) {
       ) : <Empty>{q ? 'Tidak ada client yang cocok.' : 'Belum ada client.'}</Empty>}
       {can(actor, 'clients.edit') && (
         <section className="section">
-          <details>
+          <details open={sp?.new === '1'}>
             <summary className="btn btn-secondary">Tambah client</summary>
             <ActionForm action={portalAction.bind(null, 'client.create', null)}>
               <div className="form-grid">
