@@ -4,6 +4,7 @@ import { requirePage } from '../../../../../../server/session.js';
 import { can, canAny } from '../../../../../../server/rbac.js';
 import { getQuotation, quotationApprovalPreview, ACCEPT_CHANNELS } from '../../../../../../server/domain/quotations.js';
 import { getClient } from '../../../../../../server/domain/clients.js';
+import { quotationBilling } from '../../../../../../server/domain/invoices.js';
 import { todayJakarta } from '../../../../../../server/util.js';
 import { PageHeader, Status, Money, Pct, Notice, Input, Select, TextArea, Check, Lock, DateText, Hidden } from '../../../../../../components/portal/ui.jsx';
 import { ActionForm, Submit } from '../../../../../../components/portal/action-form.jsx';
@@ -34,6 +35,8 @@ export default async function QuotationDetail({ params }) {
   const checks = canApprove && q.status === 'review' ? await quotationApprovalPreview(actor, q.id) : [];
   const needsStrategic = checks.some(c => c.confirm);
   const rules = policy?.discount_rules ?? [], templates = policy?.payment_templates ?? [];
+  const billing = can(actor, 'invoices.read') && ['accepted'].includes(q.status) ? await quotationBilling(actor, q.id) : null;
+  const canInvoice = can(actor, 'invoices.issue');
   return (
     <>
       <PageHeader crumbs={[['Dashboard', '/internal/'], ['Quotation', '/internal/quotations/'], [`${q.number} rev.${q.revision}`]]} title={q.title}
@@ -162,13 +165,24 @@ export default async function QuotationDetail({ params }) {
         <div className="section-head"><h2>Termin pembayaran</h2></div>
         <div className="table-wrap">
           <table className="cards">
-            <thead><tr><th>Termin</th><th>Pemicu</th><th className="r">%</th>{money && <th className="r">Jumlah</th>}</tr></thead>
-            <tbody>{milestones.map(m => (
+            <thead><tr><th>Termin</th><th>Pemicu</th><th className="r">%</th>{money && <th className="r">Jumlah</th>}{billing && <th>Invoice</th>}</tr></thead>
+            <tbody>{milestones.map(m => {
+              const inv = billing?.byMilestone[m.id];
+              return (
               <tr key={m.id}>
                 <td data-label="Termin">{m.label}</td><td data-label="Pemicu">{m.trigger}</td>
                 <td data-label="%" className="r"><Pct bp={m.percent_bp} /></td>
                 {money && <td data-label="Jumlah" className="r"><Money value={m.amount} /></td>}
-              </tr>))}</tbody>
+                {billing && <td data-label="Invoice">{inv ? (
+                  <><a href={`/internal/print/invoices/${inv.id}/`}>{inv.number}</a> <Status value={inv.status} /></>
+                ) : canInvoice && m.amount > 0 ? (
+                  <ActionForm action={act('invoice.issue', m.id)} className="inline-form">
+                    <input name="due_date" type="date" aria-label={`Jatuh tempo ${m.label}`} title="Jatuh tempo (kosong = 7 hari)" />
+                    <Submit className="btn-small" confirm={`Terbitkan invoice untuk termin "${m.label}"? Invoice dibekukan setelah terbit.`}>Terbitkan invoice</Submit>
+                  </ActionForm>
+                ) : <span className="muted">—</span>}</td>}
+              </tr>);
+            })}</tbody>
           </table>
         </div>
         <p className="hint">Termin terakhir menyerap selisih pembulatan rupiah.</p>

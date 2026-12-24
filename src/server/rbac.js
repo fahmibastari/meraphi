@@ -11,15 +11,15 @@ const matrix = {
     ...base, 'dashboard.money', 'services.draft', 'pricing.publish', 'rates.read', 'rates.draft', 'rates.approve',
     'costs.read', 'costs.edit', 'costs.approve', 'estimates.read', 'estimates.money', 'estimates.edit', 'estimates.approve',
     'clients.edit', 'docs.read', 'docs.draft', 'docs.review', 'docs.approve', 'docs.issue', 'payments.read', 'payments.record',
-    'payments.verify', 'maintenance.edit', 'policies.read', 'policies.manage', 'audit.read', 'settings.manage', 'users.manage',
+    'payments.verify', 'invoices.read', 'invoices.issue', 'maintenance.edit', 'policies.read', 'policies.manage', 'audit.read', 'settings.manage', 'users.manage',
   ],
   commercial: [
     ...base, 'dashboard.money', 'services.draft', 'rates.read', 'rates.draft', 'estimates.read', 'estimates.money', 'estimates.edit',
-    'clients.edit', 'docs.read', 'docs.draft', 'docs.issue', 'maintenance.edit', 'policies.read',
+    'clients.edit', 'docs.read', 'docs.draft', 'docs.issue', 'invoices.read', 'maintenance.edit', 'policies.read',
   ],
   finance: [
     ...base, 'dashboard.money', 'rates.read', 'rates.draft', 'costs.read', 'costs.edit', 'estimates.read', 'estimates.money',
-    'docs.read', 'docs.review', 'payments.read', 'payments.record', 'payments.verify', 'policies.read',
+    'docs.read', 'docs.review', 'payments.read', 'payments.record', 'payments.verify', 'invoices.read', 'invoices.issue', 'policies.read',
   ],
   // Developer: effort estimation; no money unless explicitly granted cost visibility.
   developer: [...base, 'estimates.read', 'estimates.edit', 'docs.read.limited'],

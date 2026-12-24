@@ -19,6 +19,7 @@ export default async function AppLayout({ children }) {
     ['Quotation', '/internal/quotations/', canAny(actor, 'docs.read', 'docs.read.limited')],
     ['Maintenance', '/internal/maintenance/', can(actor, 'maintenance.read')],
     ['Pembayaran', '/internal/payments/', can(actor, 'payments.read')],
+    ['Invoice & kwitansi', '/internal/invoices/', can(actor, 'invoices.read')],
     ['Kebijakan', '/internal/policies/', can(actor, 'policies.read')],
     ['Audit log', '/internal/audit/', can(actor, 'audit.read')],
     ['Pengaturan', '/internal/settings/', can(actor, 'settings.manage')],

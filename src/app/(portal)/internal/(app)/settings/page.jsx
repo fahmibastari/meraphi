@@ -34,8 +34,9 @@ export default async function Settings() {
             <Input label="Tarif pajak (%)" name="tax_rate" defaultValue={bpInput(s.tax_rate_bp)} inputMode="decimal" hint="Hanya dipakai bila PKP; isi sesuai ketentuan yang berlaku" />
             <Input label="Masa berlaku quotation (hari)" name="quotation_validity_days" type="number" min="1" max="365" defaultValue={s.quotation_validity_days} />
             <TextArea label="Teks persetujuan client (acceptance)" name="acceptance_consent_text" defaultValue={s.acceptance_consent_text} rows={3} />
+            <TextArea label="Instruksi pembayaran (dicetak di invoice)" name="payment_instructions" defaultValue={s.payment_instructions ?? ''} rows={3} hint="Mis. nama bank, nomor rekening dan nama pemilik rekening. Dibekukan di setiap invoice saat terbit." />
           </div>
-          <p className="hint">Penomoran otomatis dan atomik: MR-Q-YYYY-#### (quotation), MR-P-YYYY-#### (proposal), MR-E-YYYY-#### (estimate). Zona waktu: {s.timezone}.</p>
+          <p className="hint">Penomoran otomatis dan atomik: MR-Q-YYYY-#### (quotation), MR-P-YYYY-#### (proposal), MR-E-YYYY-#### (estimate), MR-INV-YYYY-#### (invoice), MR-KW-YYYY-#### (kwitansi). Zona waktu: {s.timezone}.</p>
           <div className="form-actions"><Submit>Simpan pengaturan</Submit></div>
         </ActionForm>
       </section>

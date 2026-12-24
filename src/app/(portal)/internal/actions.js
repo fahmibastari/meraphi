@@ -12,6 +12,7 @@ import * as estimates from '../../../server/domain/estimates.js';
 import * as proposals from '../../../server/domain/proposals.js';
 import * as quotations from '../../../server/domain/quotations.js';
 import * as payments from '../../../server/domain/payments.js';
+import * as invoices from '../../../server/domain/invoices.js';
 import * as maintenance from '../../../server/domain/maintenance.js';
 import { headers } from 'next/headers';
 
@@ -73,6 +74,9 @@ const ops = {
 
   'payment.record': { run: (a, _, f) => payments.recordPayment(a, f, f.get('evidence')), then: go('/internal/payments/'), message: 'Pembayaran dicatat (menunggu verifikasi).' },
   'payment.decide': { run: (a, id, f) => payments.decidePayment(a, id, f), then: self },
+  'invoice.issue': { run: (a, id, f) => invoices.issueInvoice(a, id, f), then: self, message: 'Invoice diterbitkan.' },
+  'invoice.void': { run: (a, id, f) => invoices.voidInvoice(a, id, f), then: self, message: 'Invoice dibatalkan.' },
+  'receipt.issue': { run: (a, id) => invoices.issueReceipt(a, id), then: self, message: 'Kwitansi diterbitkan.' },
 
   'plan.save': { run: (a, id, f) => maintenance.savePlan(a, id, f), then: self, message: 'Paket disimpan.' },
   'plan.publish': { run: (a, id) => maintenance.setPlanStatus(a, id, 'published'), then: self, publicChange: true },

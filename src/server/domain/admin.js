@@ -28,15 +28,16 @@ export async function saveSettings(actor, input) {
     tax_rate_bp: taxStatus === 'pkp' ? taxRate : null,
     quotation_validity_days: int(input, 'quotation_validity_days', { min: 1, max: 365, label: 'Masa berlaku quotation' }),
     acceptance_consent_text: text(input, 'acceptance_consent_text', { required: true, max: 1000, label: 'Teks persetujuan' }),
+    payment_instructions: text(input, 'payment_instructions', { max: 1000, label: 'Instruksi pembayaran' }) || null,
   };
   return tx(async t => {
     const [before] = await t.query('SELECT * FROM org_settings WHERE org_id = $1', [actor.orgId]);
     const row = assertUpdated(await t.query(
       `UPDATE org_settings SET display_name=$3, legal_name=$4, legal_address=$5, tax_id=$6, contact_email=$7, contact_phone=$8, tax_status=$9, tax_label=$10,
-              tax_rate_bp=$11, quotation_validity_days=$12, acceptance_consent_text=$13, updated_by=$14, updated_at=now(), version=version+1
+              tax_rate_bp=$11, quotation_validity_days=$12, acceptance_consent_text=$13, updated_by=$14, payment_instructions=$15, updated_at=now(), version=version+1
         WHERE org_id=$1 AND version=$2 RETURNING *`,
       [actor.orgId, lock, values.display_name, values.legal_name, values.legal_address, values.tax_id, values.contact_email, values.contact_phone,
-        values.tax_status, values.tax_label, values.tax_rate_bp, values.quotation_validity_days, values.acceptance_consent_text, actor.userId]));
+        values.tax_status, values.tax_label, values.tax_rate_bp, values.quotation_validity_days, values.acceptance_consent_text, actor.userId, values.payment_instructions]));
     await audit(t, actor, 'settings.updated', 'org_settings', actor.orgId, { version: row.version, before, after: row });
     return row;
   });

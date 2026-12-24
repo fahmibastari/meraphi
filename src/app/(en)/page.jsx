@@ -1,4 +1,5 @@
 import{SitePage}from'../../components/site';
+import{SiteSchema}from'../../components/site-schema';
 import{pageMetadata}from'../../lib/routes';
 export const metadata=pageMetadata('en');
-export default function Page(){return <SitePage locale="en"/>;}
+export default function Page(){return <><SiteSchema locale="en"/><SitePage locale="en"/></>;}

@@ -609,4 +609,55 @@ CREATE INDEX audit_events_created_idx ON audit_events(org_id, created_at DESC);
     id: '002_seed_proposed_drafts',
     run: seedProposedDrafts,
   },
+  {
+    // Invoices per payment milestone and receipts (kwitansi) per verified payment. Both are immutable
+    // once issued: an invoice is voided with a reason instead of edited; a receipt is never edited.
+    id: '003_invoices_receipts',
+    sql: `
+ALTER TABLE numbering_sequences DROP CONSTRAINT numbering_sequences_kind_check;
+ALTER TABLE numbering_sequences ADD CONSTRAINT numbering_sequences_kind_check CHECK (kind IN ('Q','P','E','INV','KW'));
+ALTER TABLE org_settings ADD COLUMN payment_instructions text;
+
+CREATE TABLE invoices (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  org_id uuid NOT NULL REFERENCES organizations(id),
+  quotation_id uuid NOT NULL REFERENCES quotations(id),
+  milestone_id uuid NOT NULL REFERENCES payment_milestones(id),
+  number text NOT NULL,
+  status text NOT NULL CHECK (status IN ('draft','issued','paid','void')),
+  issue_date date,
+  due_date date,
+  amount bigint NOT NULL CHECK (amount > 0),
+  tax_amount bigint NOT NULL DEFAULT 0 CHECK (tax_amount >= 0),
+  snapshot jsonb NOT NULL,
+  void_reason text,
+  voided_by uuid REFERENCES users(id),
+  voided_at timestamptz,
+  paid_at timestamptz,
+  created_by uuid REFERENCES users(id),
+  issued_by uuid REFERENCES users(id),
+  issued_at timestamptz,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  lock_version integer NOT NULL DEFAULT 1,
+  UNIQUE (org_id, number),
+  CHECK (due_date IS NULL OR issue_date IS NULL OR due_date >= issue_date)
+);
+CREATE UNIQUE INDEX invoices_one_per_milestone ON invoices(milestone_id) WHERE status <> 'void';
+CREATE INDEX invoices_quotation_idx ON invoices(quotation_id);
+
+CREATE TABLE receipts (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  org_id uuid NOT NULL REFERENCES organizations(id),
+  payment_record_id uuid NOT NULL UNIQUE REFERENCES payment_records(id),
+  invoice_id uuid REFERENCES invoices(id),
+  number text NOT NULL,
+  amount bigint NOT NULL CHECK (amount > 0),
+  snapshot jsonb NOT NULL,
+  issued_by uuid REFERENCES users(id),
+  issued_at timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (org_id, number)
+);
+`,
+  },
 ];

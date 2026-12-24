@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { requirePage } from '../../../../../server/session.js';
 import { can } from '../../../../../server/rbac.js';
 import { paymentOverview, quotationPayments, METHODS } from '../../../../../server/domain/payments.js';
+import { receiptsForPayments } from '../../../../../server/domain/invoices.js';
 import { PageHeader, Status, Money, Notice, DateText, Empty, Input, Select, TextArea, Lock, Pct } from '../../../../../components/portal/ui.jsx';
 import { ActionForm, Submit } from '../../../../../components/portal/action-form.jsx';
 import { METHOD_LABELS } from '../../../../../components/portal/labels.js';
@@ -16,6 +17,8 @@ export default async function Payments() {
   const { quotations, records } = await paymentOverview(actor);
   const schedules = await Promise.all(quotations.map(q => quotationPayments(actor, q.id)));
   const canRecord = can(actor, 'payments.record'), canVerify = can(actor, 'payments.verify');
+  const showReceipts = can(actor, 'invoices.read'), canReceipt = can(actor, 'invoices.issue');
+  const receipts = showReceipts ? await receiptsForPayments(actor, records.filter(r => r.status === 'verified').map(r => r.id)) : {};
   const idempotencyKey = randomUUID(); // new key per render; the form remounts after each successful record
   return (
     <>
@@ -81,7 +84,7 @@ export default async function Payments() {
         <div className="section-head"><h2>Catatan pembayaran</h2></div>
         {records.length ? (
           <div className="table-wrap"><table className="cards">
-            <thead><tr><th>Tanggal</th><th>Quotation</th><th>Milestone</th><th className="r">Jumlah</th><th>Metode</th><th>Status</th><th>Bukti</th><th>Keputusan</th></tr></thead>
+            <thead><tr><th>Tanggal</th><th>Quotation</th><th>Milestone</th><th className="r">Jumlah</th><th>Metode</th><th>Status</th><th>Bukti</th><th>Keputusan</th>{showReceipts && <th>Kwitansi</th>}</tr></thead>
             <tbody>{records.map(r => (
               <tr key={r.id}>
                 <td data-label="Tanggal"><DateText value={r.paid_date} /></td>
@@ -100,6 +103,11 @@ export default async function Payments() {
                       <Submit name="decision" value="rejected" variant="danger" className="btn-small">Tolak</Submit>
                     </ActionForm>)
                 ) : '—'}</td>
+                {showReceipts && <td data-label="Kwitansi">{receipts[r.id] ? <a href={`/internal/print/receipts/${receipts[r.id].id}/`}>{receipts[r.id].number}</a>
+                  : r.status === 'verified' && canReceipt ? (
+                    <ActionForm action={portalAction.bind(null, 'receipt.issue', r.id)} className="inline-form">
+                      <Submit className="btn-small" variant="secondary" confirm="Terbitkan kwitansi untuk pembayaran terverifikasi ini?">Terbitkan kwitansi</Submit>
+                    </ActionForm>) : '—'}</td>}
               </tr>))}</tbody>
           </table></div>
         ) : <Empty>Belum ada catatan pembayaran.</Empty>}

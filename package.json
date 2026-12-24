@@ -10,7 +10,7 @@
     "preview": "next start --hostname 127.0.0.1 --port 4180",
     "assets": "node scripts/prepare-assets.mjs && node scripts/phera-covers.mjs",
     "assets:phera": "node scripts/phera-covers.mjs",
-    "test": "node --conditions=react-server --test tests/money.test.mjs tests/portal.test.mjs tests/supabase.test.mjs",
+    "test": "node --conditions=react-server --test tests/money.test.mjs tests/portal.test.mjs tests/supabase.test.mjs tests/invoices.test.mjs",
     "db:migrate": "node --conditions=react-server scripts/db-migrate.mjs",
     "portal:bootstrap-owner": "node --conditions=react-server scripts/bootstrap-owner.mjs",
     "check": "node scripts/check.mjs",

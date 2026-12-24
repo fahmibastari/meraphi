@@ -4,6 +4,7 @@ import { assertCan } from '../rbac.js';
 import { audit } from '../audit.js';
 import { invalid, notFound, policy, forbidden } from '../errors.js';
 import { text, date, field, uuid, optionalUuid, rupiah, lockVersion, assertUpdated } from '../util.js';
+import { recomputeInvoiceStatus } from './invoices.js';
 
 export const METHODS = ['bank_transfer', 'cash', 'qris', 'other'];
 const MAX_EVIDENCE = 5 * 1024 * 1024;
@@ -113,6 +114,7 @@ export async function decidePayment(actor, id, input) {
       `UPDATE payment_records SET status = $3, verifier_id = $4, verified_at = now(), note = CASE WHEN $5 = '' THEN note ELSE $5 END, lock_version = lock_version + 1
         WHERE id = $1 AND lock_version = $2 AND status = 'submitted' RETURNING id`, [p.id, lock, decision, actor.userId, note]));
     await audit(t, actor, 'payment.' + decision, 'payment_record', p.id, { before: { status: p.status }, after: { status: decision, amount: p.amount } });
+    if (decision === 'verified') await recomputeInvoiceStatus(t, actor, p.quotation_id);
     return { id: p.id };
   });
 }

@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      SITE_URL: http://127.0.0.1:4180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Unit and integration tests (in-memory PostgreSQL)
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Site, portal and API checks against the production build
+        env:
+          MERAPHI_PGLITE_DIR: .data/ci
+          MERAPHI_ALLOW_PGLITE: '1'
+        run: |
+          npx next start --hostname 127.0.0.1 --port 4180 > server.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://127.0.0.1:4180/ && break; sleep 1; done
+          mkdir -p internal/evidence
+          node scripts/check.mjs
+      - name: Server log on failure
+        if: failure()
+        run: cat server.log || true

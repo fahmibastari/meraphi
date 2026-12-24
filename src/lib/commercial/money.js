@@ -204,3 +204,32 @@ export const formatNumber = v => (v === null || v === undefined ? '' : idrPlain.
 export const formatBp = v => (v === null || v === undefined ? '—' : (Number(v) / 100).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + '%');
 export const bpInput = v => (v === null || v === undefined ? '' : (Number(v) / 100).toLocaleString('id-ID', { maximumFractionDigits: 2, useGrouping: false }));
 export const formatHours = v => (v === null || v === undefined ? '' : (Number(v) / 100).toLocaleString('id-ID', { maximumFractionDigits: 2, useGrouping: false }));
+
+// ---------- terbilang (Indonesian amount in words, for invoices and receipts) ----------
+
+const SATUAN = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas'];
+function below1000(n) {
+  if (n < 12) return SATUAN[n];
+  if (n < 20) return `${SATUAN[n - 10]} belas`;
+  if (n < 100) return [`${SATUAN[Math.floor(n / 10)]} puluh`, below1000(n % 10)].filter(Boolean).join(' ');
+  const h = Math.floor(n / 100);
+  return [h === 1 ? 'seratus' : `${SATUAN[h]} ratus`, below1000(n % 100)].filter(Boolean).join(' ');
+}
+const SCALES = [[1_000_000_000_000n, 'triliun'], [1_000_000_000n, 'miliar'], [1_000_000n, 'juta'], [1_000n, 'ribu']];
+
+/** Integer rupiah → words, e.g. 2100000 → "dua juta seratus ribu rupiah". Exact for any non-negative integer up to 999 triliun. */
+export function terbilang(amount) {
+  let n = BigInt(amount);
+  if (n < 0n) throw new RangeError('Amount must not be negative');
+  if (n >= 1_000_000_000_000_000n) throw new RangeError('Amount too large');
+  if (n === 0n) return 'nol rupiah';
+  const parts = [];
+  for (const [size, name] of SCALES) {
+    const chunk = Number(n / size);
+    n %= size;
+    if (!chunk) continue;
+    parts.push(chunk === 1 && name === 'ribu' ? 'seribu' : `${below1000(chunk)} ${name}`);
+  }
+  if (n) parts.push(below1000(Number(n)));
+  return `${parts.join(' ')} rupiah`;
+}

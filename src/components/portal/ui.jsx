@@ -4,8 +4,9 @@ export const STATUS = {
   draft: 'Draft', review: 'Review', published: 'Terbit', retired: 'Ditarik', approved: 'Disetujui', active: 'Aktif',
   issued: 'Terbit', accepted: 'Diterima', declined: 'Ditolak', rejected: 'Ditolak', expired: 'Kedaluwarsa', superseded: 'Digantikan',
   shared: 'Dibagikan', submitted: 'Menunggu verifikasi', verified: 'Terverifikasi', ended: 'Selesai', cancelled: 'Dibatalkan', pending: 'Menunggu',
+  paid: 'Lunas', void: 'Batal',
 };
-const TONE = { draft: 'muted', review: 'warn', submitted: 'warn', published: 'ok', approved: 'ok', active: 'ok', issued: 'ok', verified: 'ok', accepted: 'ok', shared: 'ok', rejected: 'bad', declined: 'bad', expired: 'bad', cancelled: 'bad' };
+const TONE = { draft: 'muted', review: 'warn', submitted: 'warn', published: 'ok', approved: 'ok', active: 'ok', issued: 'ok', verified: 'ok', accepted: 'ok', shared: 'ok', rejected: 'bad', declined: 'bad', expired: 'bad', cancelled: 'bad', paid: 'ok', void: 'bad' };
 
 export function Status({ value }) {
   return <span className={`chip chip-${TONE[value] ?? 'muted'}`}>{STATUS[value] ?? value}</span>;
