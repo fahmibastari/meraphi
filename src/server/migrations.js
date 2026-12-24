@@ -660,4 +660,16 @@ CREATE TABLE receipts (
 );
 `,
   },
+  {
+    // Bilingual public text for maintenance plans. Seeded wording (unchanged by the owner) gets the reviewed ID/EN copy.
+    id: '004_maintenance_plan_english',
+    sql: `
+ALTER TABLE maintenance_plans ADD COLUMN scope_en text;
+ALTER TABLE maintenance_plans ADD COLUMN exclusions_en text;
+UPDATE maintenance_plans SET scope = 'Monitoring dasar, update terjadwal dan support standar. Tidak termasuk jam perbaikan.', scope_en = 'Basic monitoring, scheduled updates and standard support. No improvement hours included.' WHERE code = 'basic' AND scope = 'Monitoring dasar, update terjadwal, support standar. Tanpa feature hours.';
+UPDATE maintenance_plans SET scope = 'Monitoring, pengecekan backup dan update keamanan, dengan hingga 4 jam perbaikan minor per bulan.', scope_en = 'Monitoring, backup review and security updates, with up to 4 hours of minor improvements per month.' WHERE code = 'business' AND scope = 'Monitoring, review backup, security updates, hingga 4 jam minor improvements per bulan.';
+UPDATE maintenance_plans SET scope = 'Pengelolaan infrastruktur sesuai scope yang disepakati, dengan hingga 10 jam perbaikan minor per bulan.', scope_en = 'Infrastructure management within the agreed scope, with up to 10 hours of minor improvements per month.' WHERE code = 'managed' AND scope = 'Infrastructure management sesuai scope, hingga 10 jam minor improvements per bulan.';
+UPDATE maintenance_plans SET exclusions = 'Gangguan layanan pihak ketiga, biaya infrastruktur dan lisensi di luar paket. Tidak ada paket yang menjamin keamanan absolut.', exclusions_en = 'Third-party downtime, infrastructure and licence costs are outside the plans. No plan guarantees absolute security.' WHERE exclusions = 'Bukan layanan 24/7. Response target bukan jaminan waktu penyelesaian. Downtime pihak ketiga, infrastruktur dan lisensi di luar paket. Tidak ada jaminan keamanan absolut.';
+`,
+  },
 ];

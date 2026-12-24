@@ -49,3 +49,5 @@
 .process-section .section-heading>div .inline-link{margin-top:14px}
 @media(max-width:900px){.pricing-group{grid-template-columns:1fr;gap:14px}.pricing-row{grid-template-columns:1fr 1fr}.pricing-scope{grid-column:1/-1}}
 @media(max-width:560px){.pricing-row{grid-template-columns:1fr;gap:12px}.pricing-name h3{font-size:26px}}
+.pricing-faq{border-top:1px solid var(--line)}.pricing-faq-list{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 60px}.pricing-faq-list>div{border-top:1px solid var(--ink);padding-top:20px}.pricing-faq-list dt{font:700 26px/1.1 var(--display);margin-bottom:10px}.pricing-faq-list dd{margin:0;font-size:17px;color:var(--muted);max-width:560px}
+@media(max-width:720px){.pricing-faq-list{grid-template-columns:1fr;gap:26px}.pricing-faq-list dt{font-size:23px}.pricing-faq-list dd{font-size:16px}}

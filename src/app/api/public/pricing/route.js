@@ -7,6 +7,6 @@ export async function GET(request) {
     currency: 'IDR',
     note: locale === 'id' ? 'Harga mulai, bukan penawaran final. Harga final ditetapkan dalam quotation tertulis.' : 'Starting prices, not final offers. The final price is set in a written quotation.',
     services: await publicCatalog(locale),
-    maintenance: await publicPlans(),
+    maintenance: await publicPlans({ locale }),
   }));
 }

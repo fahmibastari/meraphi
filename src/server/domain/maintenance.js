@@ -29,6 +29,8 @@ export async function savePlan(actor, id, input) {
     monthly_price: rupiah(input, 'monthly_price', { allowEmpty: true, label: 'Harga bulanan' }),
     price_is_minimum: bool(input, 'price_is_minimum'),
     scope: text(input, 'scope', { max: 3000, label: 'Scope' }),
+    scope_en: text(input, 'scope_en', { max: 3000, label: 'Scope (EN)' }) || null,
+    exclusions_en: text(input, 'exclusions_en', { max: 3000, label: 'Exclusions (EN)' }) || null,
     included_hours_c: hoursC(input, 'included_hours', { allowEmpty: true, label: 'Jam termasuk' }) ?? 0,
     overage_rate: rupiah(input, 'overage_rate', { allowEmpty: true, label: 'Tarif overage' }),
     service_hours: text(input, 'service_hours', { max: 200, label: 'Jam layanan' }),
@@ -43,10 +45,10 @@ export async function savePlan(actor, id, input) {
     if (before.status !== 'draft') throw policy('Paket yang sudah terbit tidak diubah langsung. Kembalikan ke draft (owner) terlebih dahulu.');
     const row = assertUpdated(await t.query(
       `UPDATE maintenance_plans SET name=$3, monthly_price=$4, price_is_minimum=$5, scope=$6, included_hours_c=$7, overage_rate=$8, service_hours=$9, response_targets=$10,
-              backup_frequency=$11, rpo_rto=$12, exclusions=$13, public_visibility=$14, updated_by=$15, updated_at=now(), lock_version=lock_version+1
+              backup_frequency=$11, rpo_rto=$12, exclusions=$13, public_visibility=$14, updated_by=$15, scope_en=$16, exclusions_en=$17, updated_at=now(), lock_version=lock_version+1
         WHERE id=$1 AND lock_version=$2 RETURNING *`,
       [before.id, lock, v.name, v.monthly_price, v.price_is_minimum, v.scope, v.included_hours_c, v.overage_rate, v.service_hours, JSON.stringify(targets),
-        v.backup_frequency, v.rpo_rto, v.exclusions, v.public_visibility, actor.userId]));
+        v.backup_frequency, v.rpo_rto, v.exclusions, v.public_visibility, actor.userId, v.scope_en, v.exclusions_en]));
     await audit(t, actor, 'maintenance_plan.saved', 'maintenance_plan', row.id, { before, after: row });
     return row;
   });
@@ -163,10 +165,13 @@ export async function logUsage(actor, contractId, input) {
 }
 
 /** Public plans: published + visible only, allowlisted fields. */
-export async function publicPlans({ orgId } = {}) {
+export async function publicPlans({ orgId, locale = 'id' } = {}) {
   const org = orgId ?? await defaultOrgId();
-  const rows = await query(`SELECT code, name, monthly_price, price_is_minimum, scope, included_hours_c, exclusions FROM maintenance_plans WHERE org_id = $1 AND status = 'published' AND public_visibility ORDER BY sort_order`, [org]);
-  return rows.map(r => ({ code: r.code, name: r.name, monthlyPrice: r.monthly_price, priceIsMinimum: r.price_is_minimum, scope: r.scope, includedHours: r.included_hours_c / 100, exclusions: r.exclusions }));
+  const rows = await query(`SELECT code, name, monthly_price, price_is_minimum, scope, scope_en, included_hours_c, exclusions, exclusions_en FROM maintenance_plans WHERE org_id = $1 AND status = 'published' AND public_visibility ORDER BY sort_order`, [org]);
+  // English falls back to the Indonesian text only when no English text has been written.
+  const en = locale === 'en';
+  return rows.map(r => ({ code: r.code, name: r.name, monthlyPrice: r.monthly_price, priceIsMinimum: r.price_is_minimum, scope: (en && r.scope_en) || r.scope,
+    includedHours: r.included_hours_c / 100, exclusions: (en && r.exclusions_en) || r.exclusions }));
 }
 
 export async function upcomingRenewals(actor, days = 45) {

@@ -35,7 +35,8 @@ export default async function Plan({ params }) {
             <Input label="Jam minor improvement / bulan" name="included_hours" defaultValue={formatHours(p.included_hours_c)} inputMode="decimal" />
             <Input label="Tarif overage (IDR/jam)" name="overage_rate" defaultValue={money ? (p.overage_rate ?? '') : ''} inputMode="numeric" />
             <Input label="Jam layanan & timezone" name="service_hours" defaultValue={p.service_hours} />
-            <TextArea label="Scope" name="scope" defaultValue={p.scope} rows={3} />
+            <TextArea label="Scope (ID)" name="scope" defaultValue={p.scope} rows={3} />
+            <TextArea label="Scope (EN, untuk /pricing bahasa Inggris)" name="scope_en" defaultValue={p.scope_en ?? ''} rows={3} />
           </div>
         </fieldset>
         <fieldset disabled={!editable}>
@@ -49,7 +50,8 @@ export default async function Plan({ params }) {
           <div className="form-grid">
             <Input label="Frekuensi backup" name="backup_frequency" defaultValue={p.backup_frequency} />
             <Input label="RPO / RTO" name="rpo_rto" defaultValue={p.rpo_rto} hint="Sesuai kemampuan nyata infrastruktur" />
-            <TextArea label="Exclusions" name="exclusions" defaultValue={p.exclusions} rows={3} />
+            <TextArea label="Exclusions (ID)" name="exclusions" defaultValue={p.exclusions} rows={3} />
+            <TextArea label="Exclusions (EN)" name="exclusions_en" defaultValue={p.exclusions_en ?? ''} rows={3} />
             <Check label="Tampilkan di /pricing setelah terbit" name="public_visibility" defaultChecked={p.public_visibility} />
           </div>
         </fieldset>

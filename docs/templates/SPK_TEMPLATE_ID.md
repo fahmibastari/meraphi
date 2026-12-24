@@ -20,7 +20,7 @@ Para Pihak sepakat sebagai berikut.
 2. Pekerjaan di luar quotation bukan bagian dari SPK ini.
 
 **Pasal 2 — Nilai dan pembayaran**
-1. Nilai pekerjaan sebesar **Rp`[...]`** (`[terbilang]`) sesuai quotation. Pihak Pertama tidak berstatus PKP sehingga tidak memungut PPN. `[Jika Pihak Kedua memotong PPh 23, tuliskan perlakuannya di sini.]`
+1. Nilai pekerjaan sebesar **Rp`[...]`** (`[terbilang]`) sesuai quotation. Pihak Pertama tidak berstatus PKP sehingga tidak memungut PPN. `[Jika Pihak Kedua wajib memotong pajak penghasilan atas jasa (untuk penyedia jasa orang pribadi umumnya PPh 21), tuliskan apakah nilai di atas sudah atau belum termasuk potongan tersebut.]`
 2. Pembayaran dilakukan bertahap sesuai termin pada quotation: `[mis. 40% DP / 30% siap UAT / 30% sebelum serah terima]`, ke rekening `[bank, nomor, atas nama]`.
 3. Pekerjaan dimulai setelah DP diterima. DP tidak dapat dikembalikan setelah pekerjaan dimulai, kecuali diatur lain di Pasal 11.
 4. Keterlambatan pembayaran lebih dari `[14]` hari memberi hak kepada Pihak Pertama untuk menghentikan sementara pekerjaan; jadwal bergeser sesuai lamanya penundaan.
