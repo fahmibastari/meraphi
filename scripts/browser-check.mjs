@@ -19,7 +19,7 @@ const browser=await chromium.launch({channel:'chrome'});try{const context=await 
   const t=copy[locale];
   await page.goto(base+pathFor(locale,'studio'));
   await expect(page.getByRole('heading',{name:'Fahmi Bastari',exact:true})).toBeVisible();
-  await expect(page.getByRole('img',{name:t.studioPhotoAlt,exact:true})).toHaveAttribute('src','/images/PP.png');
+  await expect(page.getByRole('img',{name:t.studioPhotoAlt,exact:true})).toHaveAttribute('src','/images/founder.webp');
   await expect(page.locator('footer a[href="mailto:contactmeraphi@gmail.com"]')).toBeVisible();
   await page.goto(base+pathFor(locale,'contact'));
   await expect(page.locator('.contact-aside a[href="mailto:contactmeraphi@gmail.com"]')).toBeVisible();

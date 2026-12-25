@@ -1,0 +1,58 @@
+/* Home opening shot. The layout here is the first frame; pull-back.jsx moves the camera from it. */
+.film{position:relative;height:524vh;height:524svh;margin-top:22px}
+.film-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--ivory);color:var(--ivory);--pad:max(var(--gutter),3.8vw)}
+.film-wall{position:absolute;inset:0}
+.film-panel{position:absolute;inset:0;background:var(--ink)}
+.film-tile{position:absolute;left:0;top:0;width:min(30vw,48svh);aspect-ratio:1.6;visibility:hidden;will-change:transform;background:var(--paper);border-radius:3px;overflow:hidden}
+.film-tile img{width:100%;height:100%;object-fit:cover;object-position:top}
+.film-tile.film-lead{--k:min(78vw,125svh);width:var(--k);left:calc(84vw - var(--k)/2);top:49svh;visibility:visible;transform:rotate(-3deg);background:var(--ivory)}
+.film-hero,.film-caption{pointer-events:none;visibility:hidden}
+.film-hero{position:absolute;inset:0;visibility:visible;opacity:var(--in,1)}
+.film-hero a,.film-end a{pointer-events:auto}
+.film-hero h1{position:absolute;left:0;right:0;top:3svh;text-align:center;font-size:min(32.5vw,50svh);line-height:.9;letter-spacing:-.035em;transform:translateY(calc(var(--rise,0)*30%))}
+.film-hero-copy{position:absolute;left:var(--pad);top:51svh;width:min(400px,41vw)}
+.film-hero-copy>p{max-width:min(370px,34vw);font-size:23px;line-height:1.45;margin-bottom:26px}
+.film-link{font-size:16px;border-bottom:1px solid currentColor;padding-block:6px 3px}
+.film-link:focus-visible{outline-color:currentColor}
+.film-caption{position:absolute;left:var(--pad);right:var(--pad)}
+.film-caption h2{overflow:hidden;text-transform:uppercase;font-size:min(8.6vw,15svh);line-height:.95;padding-block:.04em}
+.film-caption h2>span{display:block;transform:translateY(calc(var(--rise,1)*108%))}
+.film-caption>p,.film-caption>.actions{opacity:var(--in,0)}
+.film-caption>p{font-size:20px;line-height:1.5;max-width:420px}
+.film-caption-1{top:50%;right:auto;width:36vw;transform:translateY(-50%)}
+.film-caption-1 h2{font-size:min(7vw,15svh)}
+.film-caption-1>p{margin-top:22px}
+.film-caption-2,.film-caption-3{bottom:5svh;display:flex;align-items:end;justify-content:space-between;gap:50px}
+.film-caption-2>p,.film-caption-3>p{flex:0 1 370px;padding-bottom:1svh}
+.film-end{top:50%;right:auto;width:36vw;transform:translateY(-50%);color:var(--ink)}
+.film-end h2{font-size:min(8vw,17svh)}
+.film-end>p{margin-block:20px 28px}
+@media(max-aspect-ratio:1/1){
+ .film-tile{width:min(56vw,26svh)}
+ .film-tile.film-lead{--k:min(125vw,60svh);left:20vw;top:54svh}
+ .film-hero h1{font-size:33vw;top:2svh}
+ .film-hero-copy{top:calc(2svh + 33vw);width:auto;right:var(--pad);max-width:480px}
+ .film-hero-copy>p{max-width:none;font-size:21px;margin-bottom:22px}
+ .film-caption-1,.film-caption-2,.film-caption-3,.film-end{display:block;top:auto;bottom:6svh;right:var(--pad);width:auto;transform:none}
+ .film-caption h2,.film-caption-1 h2,.film-end h2{font-size:min(15.4vw,10.5svh)}
+ .film-caption>p,.film-caption-1>p{margin-top:14px;font-size:18px}
+ .film-end{bottom:4svh}
+ .film-end h2{font-size:min(15.4vw,9svh)}
+ .film-end>p{margin-block:12px 18px;font-size:17px;line-height:1.45}
+}
+@media(max-width:720px){.film{margin-top:0}.film-hero-copy .button,.film-end .button{font-size:15px;padding:12px 15px;gap:14px}.film-hero-copy .actions,.film-end .actions{gap:18px}.film-link,.film-end .inline-link{font-size:15px;padding-block:9px}.film-end .inline-link{gap:12px}}
+@media(max-width:400px){.film-end .button{font-size:14px;padding:11px 12px;gap:8px}.film-end .actions{gap:14px}.film-end .inline-link{font-size:14px;gap:8px}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){
+ .film-hero h1{font-size:36svh}
+ .film-hero-copy{top:37svh;width:40vw}
+ .film-hero-copy>p,.film-caption>p{font-size:16px;line-height:1.4}
+ .film-hero-copy>p{margin-bottom:12px}
+ .film-end h2{font-size:min(7vw,15svh)}
+ .film-end>p{margin-block:10px 14px}
+ .film-hero-copy .button,.film-end .button{font-size:14px;padding:10px 12px;gap:10px}
+ .film-end .actions{gap:14px;flex-wrap:nowrap;white-space:nowrap}
+ .film-end .inline-link{font-size:14px;gap:8px}
+}
+/* Reduced motion or no scripting: the first frame stands still and the page continues below it. */
+@media(prefers-reduced-motion:reduce){.film{height:100vh;height:100svh}.film-caption{display:none}}
+@media(scripting:none){.film{height:100vh;height:100svh}.film-caption{display:none}}

@@ -1,0 +1,52 @@
+/* About page. Still version first: portrait beside the profile, principles in columns.
+   .is-live is set by founder.jsx; the principles become full sheets when motion is allowed. */
+.founder{display:grid;grid-template-columns:.95fr 1fr;gap:clamp(50px,7vw,95px);align-items:center;padding:70px var(--side) 90px}
+.founder-frame{aspect-ratio:1;overflow:hidden;border-radius:3px;background:var(--paper)}
+.founder-camera{height:100%}
+.founder-camera img{width:100%;height:100%;object-fit:cover;object-position:50% 69%}
+.founder-wall{display:none}
+
+.founder.is-live{display:block;padding:0}
+.is-live .founder-track{height:310svh}
+.is-live .founder-stage{--beside:0;position:sticky;top:0;height:100svh;overflow:clip;padding-inline:var(--side)}
+.is-live .founder-frame{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+.is-live .founder-camera{position:absolute;left:0;top:0;height:auto;transform-origin:0 0;will-change:transform}
+.is-live .founder-camera img{height:auto}
+.is-live .founder-wall{display:block;position:absolute;left:0;right:0;bottom:68.5%;max-width:none;text-align:center;font-family:var(--display);font-weight:700;line-height:.84;letter-spacing:-.035em;text-transform:uppercase;color:var(--ink)}
+.founder-wall span{display:block}
+.is-live .studio-copy{position:relative;margin-top:calc(var(--lap,0px)*-1);padding:32px var(--side) 70px}
+@media(min-aspect-ratio:1/1) and (min-width:900px) and (min-height:640px){
+ .is-live .founder-track{height:320svh}
+ .is-live .founder-stage{--beside:1}
+ .is-live .studio-copy{margin-top:-100svh;min-height:100svh;padding-block:40px;padding-left:calc(var(--side) + min((100% - var(--side)*2)*.45,74svh) + clamp(50px,7vw,95px));display:grid;align-items:center}
+}
+@media(max-width:720px){.founder:not(.is-live){grid-template-columns:1fr;gap:35px;padding-block:40px 60px}}
+
+.rules{border-block:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:50px;padding:75px var(--side)}
+.rules h2{font-size:40px;margin-bottom:22px}
+.rules p{font-size:18px}
+@media(max-width:720px){.rules{grid-template-columns:1fr;gap:35px}}
+
+@media(prefers-reduced-motion:no-preference){
+ .rules{display:block;padding:0;border:0}
+ .rules article{position:sticky;top:0;height:100svh;overflow:clip;background:var(--ivory)}
+ .rules article>div{height:100%;padding:9svh var(--side) 8svh;display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:var(--paper)}
+ .rules article:nth-child(2)>div{background:var(--ink);color:var(--ivory)}
+ .rules article:nth-child(3)>div{background:var(--brick);color:var(--ivory)}
+ .rules h2{font-size:min(12.5vw,23svh);line-height:.92;letter-spacing:-.035em;text-transform:uppercase;max-width:9em;margin:0;text-wrap:balance}
+ .rules p{font-size:clamp(19px,2vw,28px);line-height:1.4;max-width:26em;align-self:flex-end}
+ @media(max-aspect-ratio:1/1){.rules h2{font-size:min(17.5vw,13svh)}.rules p{align-self:flex-start}}
+ @supports(animation-timeline:view()){
+  @keyframes sheet-in{from{clip-path:inset(0 var(--side) round 3px)}to{clip-path:inset(0 round 0px)}}
+  @keyframes sheet-back{to{scale:.9}}
+  @keyframes sheet-words{to{opacity:.2}}
+  .founder .studio-copy p:not(.page-label){animation-range:entry 40% cover 32%}
+  .rules{view-timeline:--rules}
+  .rules article{background:none}
+  .rules article>div{animation:sheet-back linear both;animation-timeline:--rules;animation-range:contain 0% contain 50%}
+  .rules article:nth-child(2)>div{animation:sheet-in linear both,sheet-back linear forwards;animation-timeline:--rules,--rules;animation-range:contain 0% contain 42%,contain 50% contain 100%}
+  .rules article:not(:last-child)>div>*{animation:sheet-words linear both;animation-timeline:--rules;animation-range:contain 10% contain 45%}
+  .rules article:nth-child(2)>div>*{animation-range:contain 60% contain 95%}
+  .rules article:nth-child(3)>div{animation:sheet-in linear both;animation-timeline:--rules;animation-range:contain 50% contain 92%}
+ }
+}

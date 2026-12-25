@@ -40,8 +40,14 @@ Preview (`next start`) juga memakai port 4180. Development dan preview lokal mem
 | Daftar gambar dan ukuran | `src/lib/media.json` |
 | Tema dan tampilan responsif | `src/app/globals.css` |
 | Susunan halaman | `src/components/site.jsx` |
+| Pembuka beranda (scroll sinematik) | `src/components/pull-back.jsx`, `src/components/pull-back.css` |
+| Animasi bersama, transisi halaman, cover dan proses layanan | `src/components/motion.css`, `src/components/motion.jsx` |
+| Lapisan Phera di halaman Produk | `src/components/phera-stack.jsx` |
+| Potret pendiri dan prinsip di halaman Tentang | `src/components/founder.jsx`, `src/components/founder.css` |
+| Tangkapan layar tiap adegan | `node scripts/motion-capture.mjs <folder> 390x844 .55 home products` |
 | Form kontak | `src/components/contact-form.jsx` |
 | Berkas gambar | `public/images/` |
+| Versi kecil gambar untuk HP, foto pendiri | `npm run assets:small` (jalankan setelah mengganti cover, thumbnail atau `PP.png`) |
 
 Build tidak membutuhkan folder referensi di komputer pembuat. Gambar serta font yang diperlukan sudah tersedia di proyek ini. `npm run assets` adalah alat persiapan ulang dari folder referensi lokal; tidak perlu dijalankan di Vercel atau komputer lain. Lokasi referensi mesin pembuat disimpan pada `internal/source-config.json`, yang tidak ikut Git.
 
