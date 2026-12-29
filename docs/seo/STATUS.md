@@ -4,7 +4,7 @@ Diperbarui 29 Desember 2026. Branch `seo-masterplan`. **Belum di-push, belum di-
 
 | Fase | Status | Bukti | Yang tersisa |
 |---|---|---|---|
-| 0 Audit dan baseline | DONE untuk repository dan situs; **BLOCKED** untuk GSC | `BASELINE_AUDIT.md`, commit `0a7c223` | Pemilik membuka akses GSC |
+| 0 Audit dan baseline | DONE untuk repository dan situs; **BLOCKED** untuk GSC | `BASELINE_AUDIT.md`, commit `3d6a763` | Pemilik membuka akses GSC |
 | 1 Riset dan arsitektur | DONE dengan data terbatas | `KEYWORD_MAP.md`, `ARCHITECTURE.md` | Volume `N/A` sampai ada GSC atau Keyword Planner |
 | 2 Teknis dan on-page | DONE | `npm run check:seo`, `QA_AND_RELEASE.md` | Data lapangan Core Web Vitals setelah rilis |
 | 3 Halaman layanan | IN PROGRESS: dibuat dan diuji | 5 layanan × 2 bahasa | Tinjauan pemilik; halaman Lampung DEFERRED |
