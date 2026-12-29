@@ -5,6 +5,7 @@ import Gallery from './gallery';
 import PheraPreview from './phera-preview';
 import PullBack from './pull-back';
 import PheraStack from './phera-stack';
+import SportaLane from './sporta-lane';
 import Founder from './founder';
 import Motion from './motion';
 import {copy,pathFor,contactEmail,contactHref}from'../lib/content';
@@ -20,10 +21,10 @@ function ContactStrip({locale}){const t=copy[locale];return <section className="
 const coverOf=(id,locale)=>id==='phera'?media.phera.covers[locale][0]:media[id].thumbnail??media[id].cover;
 const SERVICE_PRICING=['website','application','integration','application','support'];
 function ServicesIndex({locale,full=false}){const t=copy[locale];return <div className={'services-index '+(full?'is-full':'')}>{t.serviceList.map((s,i)=><article key={s.name} className="service-row">{full?<div className="service-name"><h3>{s.name}</h3>{s.project&&<figure className="service-picture"><img {...sources(coverOf(s.project,locale),'(max-width:720px) 100vw, 460px')} width={1600} height={1000} alt="" loading="lazy"/></figure>}</div>:<h3>{s.name}</h3>}<div><p>{s.desc}</p>{full&&<><ul>{s.items.map(v=><li key={v}>{v}</li>)}</ul><div className="link-row"><a className="inline-link" href={pathFor(locale,s.project?'work/'+s.project:'contact')}>{s.example}<span aria-hidden="true">↗︎</span></a>{SERVICE_PRICING[i]&&<a className="inline-link" href={pathFor(locale,'pricing')+'#pricing-'+SERVICE_PRICING[i]}>{t.pricing.servicesLink}<span aria-hidden="true">↗︎</span></a>}</div></>}</div>{!full&&<a aria-label={s.name} href={pathFor(locale,'services')}>↗︎</a>}</article>)}</div>;}
-const wall=projects.map(({id})=>({id,image:id==='phera'?media.phera.shots.find(i=>i.label==='cashier'):media[id].thumbnail??media[id].cover}));
+const wall=locale=>projects.map(({id})=>({id,image:coverOf(id,locale)}));
 function ProductOverview({locale}) {
  const t=copy[locale];
- return <div className="product-overview">{['phera','sporta'].map(id=>{
+ return <div className="product-overview">{['sporta','phera'].map(id=>{
   const p=projects.find(project=>project.id===id),image=coverOf(id,locale);
   return <a key={id} className="product-overview-card" href={pathFor(locale,'products')+'#'+id}>
    <figure data-morph=""><img {...sources(image,'(max-width:720px) 100vw, 660px')} width={image.width} height={image.height} alt={p.name+' / '+p.summary[locale]} loading="lazy"/></figure>
@@ -34,21 +35,36 @@ function ProductOverview({locale}) {
  })}</div>;
 }
 
-function SportaFeature({locale}) {
- const t=copy[locale],s=t.sporta,image=media.sporta.shots[0];
- return <section id="sporta" className="product-feature sporta-feature">
-  <div className="product-title"><span>{s.meta}</span><h2>SPORTA</h2><p>{s.sub}</p></div>
-  <figure className="sporta-screen"><img src={image.src} width={image.width} height={image.height} alt={image.caption[locale]} loading="lazy"/></figure>
+// Both products use the same chapter: name, scroll scene, what it does, how to get it.
+function ProductChapter({locale,id,color,meta,sub,body,features,price,priceNote,boundary,url,visit,children}) {
+ const t=copy[locale],p=projects.find(project=>project.id===id);
+ return <section id={id} className="product-chapter wide" style={{'--product-color':color}} aria-labelledby={id+'-name'}>
+  <div className="chapter-head"><p className="page-label">{meta}</p><h2 id={id+'-name'}>{p.name}</h2><p>{sub}</p></div>
+  {children}
   <div className="product-information">
-   <div><h3>{s.sub}</h3><p>{s.body}</p><ul>{s.features.map(item=><li key={item}>{item}</li>)}</ul></div>
-   <div className="product-purchase"><strong>{s.price}</strong><p>{s.priceNote}</p><Button href="https://pakai-sporta.vercel.app/" variant="cream" external>{t.productVisit}</Button><a className="inline-link" href={pathFor(locale,'work/sporta')}>{t.productScreens}<span aria-hidden="true">↗︎</span></a><p className="product-boundary">{s.boundary}</p></div>
+   <div><p>{body}</p><ul>{features.map(item=><li key={item}>{item}</li>)}</ul></div>
+   <div className="product-purchase"><strong>{price}</strong><p>{priceNote}</p><Button href={url} variant="cream" external>{visit}</Button><a className="inline-link" href={pathFor(locale,'work/'+id)}>{t.productScreens}<span aria-hidden="true">↗︎</span></a><p className="product-boundary">{boundary}</p></div>
   </div>
  </section>;
 }
 
-function Home({locale}){const t=copy[locale];return <Shell locale={locale}><PullBack locale={locale} projects={wall}/><section className="selected-work section-block"><div className="section-heading"><div><p className="page-label">{t.selected}</p><h2>{locale==='id'?'DIBANGUN UNTUK\nPEKERJAANNYA.':'BUILT AROUND\nTHE WORK.'}</h2></div><p>{t.workIntro}</p></div><div className="editorial-grid">{['trigon','sinar-sakti-sampoerna','flamboys','sicater'].map(id=><ProjectCard key={id} locale={locale} project={projects.find(p=>p.id===id)}/>)}</div><div className="section-end"><a className="inline-link" href={pathFor(locale,'work')}>{t.allWork}<span aria-hidden="true">↗︎</span></a><p>{t.workNote}</p></div></section><section className="services-home section-block"><div><p className="page-label">{t.nav.services}</p><h2>{t.servicesTitle}</h2><p>{t.servicesLead}</p><div className="link-stack"><a className="inline-link" href={pathFor(locale,'services')}>{t.servicesAll}<span aria-hidden="true">↗︎</span></a><a className="inline-link" href={pathFor(locale,'pricing')}>{t.pricing.servicesLink}<span aria-hidden="true">↗︎</span></a></div></div><ServicesIndex locale={locale}/></section><section className="products-home section-block"><div className="section-heading"><div><p className="page-label">{t.nav.products}</p><h2>{t.productHeading}</h2></div><div><p>{t.productLead}</p><a className="inline-link" href={pathFor(locale,'products')}>{t.productLink}<span aria-hidden="true">↗︎</span></a></div></div><ProductOverview locale={locale}/></section><ContactStrip locale={locale}/></Shell>;}
+function Home({locale}){const t=copy[locale];return <Shell locale={locale}><PullBack locale={locale} projects={wall(locale)}/><section className="selected-work section-block"><div className="section-heading"><div><p className="page-label">{t.selected}</p><h2>{locale==='id'?'DIBANGUN UNTUK\nPEKERJAANNYA.':'BUILT AROUND\nTHE WORK.'}</h2></div><p>{t.workIntro}</p></div><div className="editorial-grid">{['trigon','sinar-sakti-sampoerna','flamboys','sicater'].map(id=><ProjectCard key={id} locale={locale} project={projects.find(p=>p.id===id)}/>)}</div><div className="section-end"><a className="inline-link" href={pathFor(locale,'work')}>{t.allWork}<span aria-hidden="true">↗︎</span></a><p>{t.workNote}</p></div></section><section className="services-home section-block"><div><p className="page-label">{t.nav.services}</p><h2>{t.servicesTitle}</h2><p>{t.servicesLead}</p><div className="link-stack"><a className="inline-link" href={pathFor(locale,'services')}>{t.servicesAll}<span aria-hidden="true">↗︎</span></a><a className="inline-link" href={pathFor(locale,'pricing')}>{t.pricing.servicesLink}<span aria-hidden="true">↗︎</span></a></div></div><ServicesIndex locale={locale}/></section><section className="products-home section-block"><div className="section-heading"><div><p className="page-label">{t.nav.products}</p><h2>{t.productHeading}</h2></div><div><p>{t.productLead}</p><a className="inline-link" href={pathFor(locale,'products')}>{t.productLink}<span aria-hidden="true">↗︎</span></a></div></div><ProductOverview locale={locale}/></section><ContactStrip locale={locale}/></Shell>;}
 function Work({locale}){const t=copy[locale];return <Shell locale={locale} route="work"><Masthead locale={locale} page="work"/><section className="work-archive"><WorkGrid projects={projects} media={media} locale={locale}/><p className="archive-note">{t.workNote}</p></section><ContactStrip locale={locale}/></Shell>;}
-function Products({locale}){const t=copy[locale];return <Shell locale={locale} route="products"><Masthead locale={locale} page="products"/><ProductOverview locale={locale}/><SportaFeature locale={locale}/><div id="phera" className="phera-product"><PheraStack locale={locale} shots={['cashier','dashboard','products','reports','store-settings'].map(label=>media.phera.shots.find(i=>i.label===label))}/><section className="product-feature"><div className="product-title"><span>{t.productMeta}</span><h2>PHERA</h2><p>{t.productSub}</p></div><div className="product-feature-media"><PheraPreview locale={locale} media={media.phera} variant="feature" controls/></div><div className="product-information"><div><h3>{t.productSub}</h3><p>{t.productBody}</p><ul>{t.productFeatures.map(i=><li key={i}>{i}</li>)}</ul></div><div className="product-purchase"><strong>{t.productPrice}</strong><p>{t.productPriceNote}</p><Button href="https://phera-whitelabel.vercel.app" variant="cream" external>{t.productVisit}</Button><a className="inline-link" href={pathFor(locale,'work/phera')}>{t.productScreens}<span aria-hidden="true">↗︎</span></a><p className="product-boundary">{t.productBoundary}</p></div></div></section></div><section className="experiments section-block"><div className="section-heading"><h2>{t.productIndependent}</h2><p>{t.productIndependentBody}</p></div><div className="two-projects">{['duzz','worldofbooth'].map(id=><ProjectCard key={id} locale={locale} project={projects.find(p=>p.id===id)}/>)}</div></section><ContactStrip locale={locale}/></Shell>;}
+function Products({locale}) {
+ const t=copy[locale],pick=(id,keys)=>keys.map(key=>media[id].shots.find(i=>i.label===key||i.src.includes('-'+key+'-')));
+ return <Shell locale={locale} route="products">
+  <Masthead locale={locale} page="products"/>
+  <ProductOverview locale={locale}/>
+  <ProductChapter locale={locale} id="sporta" color="#06192b" {...t.sporta} url="https://pakai-sporta.vercel.app/">
+   <SportaLane locale={locale} shots={pick('sporta',['owner','absensi','wali','keuangan'])}/>
+  </ProductChapter>
+  <ProductChapter locale={locale} id="phera" color="var(--brick)" meta={t.productMeta} sub={t.productSub} body={t.productBody} features={t.productFeatures} price={t.productPrice} priceNote={t.productPriceNote} boundary={t.productBoundary} visit={t.productVisit} url="https://phera-whitelabel.vercel.app">
+   <PheraStack locale={locale} shots={pick('phera',['cashier','dashboard','products','reports','store-settings'])}/>
+  </ProductChapter>
+  <section className="experiments section-block"><div className="section-heading"><h2>{t.productIndependent}</h2><p>{t.productIndependentBody}</p></div><div className="two-projects">{['duzz','worldofbooth'].map(id=><ProjectCard key={id} locale={locale} project={projects.find(p=>p.id===id)}/>)}</div></section>
+  <ContactStrip locale={locale}/>
+ </Shell>;
+}
 function Services({locale}){const t=copy[locale];return <Shell locale={locale} route="services"><Masthead locale={locale} page="services"/><section className="service-detail-list"><ServicesIndex locale={locale} full/></section><section className="reel wide"><div className="reel-stage"><h2>{t.processTitle}</h2><ol>{t.process.map(([title,desc],i)=><li key={title}><span aria-hidden="true">{i+1}</span><h3>{title}</h3><p>{desc}</p></li>)}</ol><div className="reel-line" aria-hidden="true"/></div></section><section className="reel-note"><p>{t.scopeNote}</p><a className="inline-link" href={pathFor(locale,'pricing')}>{t.pricing.servicesLink}<span aria-hidden="true">↗︎</span></a></section><ContactStrip locale={locale}/></Shell>;}
 function Studio({locale}){
  const t=copy[locale];

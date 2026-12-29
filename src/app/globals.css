@@ -111,11 +111,6 @@
 .product-overview-card>p{font-size:18px;max-width:560px;margin-top:14px}
 .product-overview-card .product-overview-model{padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .product-overview-card:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-.sporta-feature{--product-color:#06192b;background:#06192b;color:#f4efe6;scroll-margin-top:35px}
-.sporta-screen{margin:0;overflow:hidden;border-radius:3px;background:#e8f3fb}
-.sporta-screen img{display:block;width:100%;height:auto}
-.sporta-feature .product-purchase>strong{font-size:clamp(38px,4vw,60px)}
-.phera-product{scroll-margin-top:25px}
 @media(max-width:720px){
  .product-overview{grid-template-columns:1fr;gap:40px;margin-bottom:45px}
  .product-overview-card>p{font-size:17px}

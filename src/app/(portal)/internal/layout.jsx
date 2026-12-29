@@ -10,5 +10,5 @@ export const metadata = {
 
 // Root layout for the private portal (separate from the public site's root layouts).
 export default function PortalRoot({ children }) {
-  return <html lang="id"><body>{children}</body></html>;
+  return <html lang="id"><body suppressHydrationWarning>{children}</body></html>;
 }

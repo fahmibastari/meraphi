@@ -36,6 +36,12 @@ const browser=await chromium.launch({channel:'chrome'});try{const context=await 
   await expect(page.locator('.product-overview-card')).toHaveCount(2);
   await expect(page.locator('#sporta a[href="https://pakai-sporta.vercel.app/"]')).toBeVisible();
   await expect(page.locator('#phera a[href="https://phera-whitelabel.vercel.app"]')).toHaveCount(1);
+  await expect(page.locator('.product-chapter')).toHaveCount(2);
+  await expect(page.locator('#sporta .lane li')).toHaveCount(4);
+  await expect(page.locator('#phera .stack li')).toHaveCount(5);
+  await page.goto(base+pathFor(locale,''));
+  await expect(page.locator('.film-lead img')).toHaveAttribute('src','/images/phera/cover-cashier-'+locale+'.webp');
+  await expect(page.locator('.film-pair img')).toHaveAttribute('src','/images/work/sporta-cover.webp');
   await page.goto(base+pathFor(locale,'work/sporta'));
   await expect(page.locator('.gallery-trigger')).toHaveCount(4);
   await page.goto(base+pathFor(locale,'work/trigon'));

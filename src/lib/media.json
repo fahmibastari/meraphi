@@ -389,7 +389,8 @@
         "caption": {
           "en": "Club owner workspace",
           "id": "Ruang kerja pemilik klub"
-        }
+        },
+        "phone": "/images/work/sporta-owner-390.webp"
       },
       {
         "src": "/images/work/sporta-absensi-1280.webp",
@@ -398,7 +399,8 @@
         "caption": {
           "en": "Coach attendance",
           "id": "Absensi pelatih"
-        }
+        },
+        "phone": "/images/work/sporta-absensi-390.webp"
       },
       {
         "src": "/images/work/sporta-keuangan-1280.webp",
@@ -407,7 +409,8 @@
         "caption": {
           "en": "Club financial report",
           "id": "Rekap keuangan klub"
-        }
+        },
+        "phone": "/images/work/sporta-keuangan-390.webp"
       },
       {
         "src": "/images/work/sporta-wali-390.webp",

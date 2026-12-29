@@ -25,7 +25,7 @@ Preview (`next start`) juga memakai port 4180. Development dan preview lokal mem
 ## Halaman
 
 - Beranda, karya, produk, layanan, harga mulai, studio, kontak dan privasi.
-- Dua produk studio: Phera untuk kedai dan SPORTA untuk manajemen klub renang. Sorotan beranda dan halaman Produk menautkan keduanya.
+- Dua produk studio: Phera untuk kedai dan SPORTA untuk manajemen klub renang. Keduanya membuka beranda dengan cover masing-masing, dan halaman Produk memberi tiap produk satu bab dengan susunan yang sama.
 - Tiga belas detail proyek: SPORTA, Trigon Swimming, Phera, PT Sinar Sakti Sampoerna, GJLS Entertainment, Flamboys, SiCater, Magic Pin, 2Watuju, DIGIVASS, World of Booth, DUZZ dan UBM Storage.
 - Semua halaman konten memiliki pasangan Inggris/Indonesia. Pergantian bahasa mempertahankan halaman proyek yang sedang dibuka.
 - Filter karya, galeri dengan pembesaran dan keyboard, FAQ, serta menu mobile.
@@ -43,7 +43,7 @@ Preview (`next start`) juga memakai port 4180. Development dan preview lokal mem
 | Susunan halaman | `src/components/site.jsx` |
 | Pembuka beranda (scroll sinematik) | `src/components/pull-back.jsx`, `src/components/pull-back.css` |
 | Animasi bersama, transisi halaman, cover dan proses layanan | `src/components/motion.css`, `src/components/motion.jsx` |
-| Lapisan Phera di halaman Produk | `src/components/phera-stack.jsx` |
+| Adegan scroll di halaman Produk: lintasan SPORTA, lapisan Phera | `src/components/sporta-lane.jsx`, `src/components/phera-stack.jsx` |
 | Potret pendiri dan prinsip di halaman Tentang | `src/components/founder.jsx`, `src/components/founder.css` |
 | Tangkapan layar tiap adegan | `node scripts/motion-capture.mjs <folder> 390x844 .55 home products` |
 | Form kontak | `src/components/contact-form.jsx` |
@@ -52,7 +52,7 @@ Preview (`next start`) juga memakai port 4180. Development dan preview lokal mem
 
 Build tidak membutuhkan folder referensi di komputer pembuat. Gambar serta font yang diperlukan sudah tersedia di proyek ini. `npm run assets` adalah alat persiapan ulang dari folder referensi lokal; tidak perlu dijalankan di Vercel atau komputer lain. Lokasi referensi mesin pembuat disimpan pada `internal/source-config.json`, yang tidak ikut Git.
 
-Thumbnail Phera mempunyai tiga komposisi layar dalam dua bahasa. `npm run assets:phera` membangun ulang keenam thumbnail dari screenshot yang sudah ada dalam proyek. Preview Work, hero dan Products memakai transisi saat pointer berpindah; Products juga menyediakan tombol layar untuk sentuhan. Keyboard pada tautan Work tetap dapat membuka detail proyek dan memilih preview dengan tombol arah.
+Thumbnail Phera mempunyai tiga komposisi layar dalam dua bahasa. `npm run assets:phera` membangun ulang keenam thumbnail dari screenshot yang sudah ada dalam proyek. Preview Work memakai transisi saat pointer berpindah. Keyboard pada tautan Work tetap dapat membuka detail proyek dan memilih preview dengan tombol arah.
 
 Repository lokal memakai identitas khusus folder: `fahmibastari` / `fahmibastari549@gmail.com`, dengan remote `https://github.com/fahmibastari/meraphi.git`. Config global tidak diubah. Gunakan config lokal folder saat membuat commit.
 

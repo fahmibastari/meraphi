@@ -5,7 +5,7 @@ import{scrub,clamp,ease}from'../lib/scrub';
 
 // Phera taken apart: the screens tilt into a stack, the top one lifts away to show the next while its
 // name lights up, and the stack closes again. Units are screens of scroll. The stylesheet holds the open, still version.
-const OPEN=.5,STEP=.55,CLOSE=.5;
+const OPEN=.4,STEP=.42,CLOSE=.4;
 export default function PheraStack({locale,shots}){
  const t=copy[locale].stack,root=useRef(null);
  useEffect(()=>{
@@ -21,8 +21,8 @@ export default function PheraStack({locale,shots}){
    clear(){track.classList.remove('is-live');for(const el of[pile,...layers,...names])el.removeAttribute('style');},
   });
  },[]);
- return <section className="stack wide" ref={root} aria-labelledby="stack-title"><div className="stack-stage">
-  <div className="stack-copy"><h2 id="stack-title" className="page-label">{t.title}</h2><ol>{t.layers.map(([name,body])=><li key={name}><h3>{name}</h3><p>{body}</p></li>)}</ol></div>
+ return <section className="stack" ref={root} aria-labelledby="stack-title"><div className="stack-stage">
+  <div className="stack-copy"><p id="stack-title" className="page-label">{t.title}</p><ol>{t.layers.map(([name,body])=><li key={name}><h3>{name}</h3><p>{body}</p></li>)}</ol></div>
   <div className="stack-view" aria-hidden="true"><div className="stack-pile">{shots.map((image,i)=><div key={image.src} className="stack-layer" data-i={i}><img src={image.src} width={image.width} height={image.height} alt="" loading="lazy" draggable="false"/></div>)}</div></div>
  </div></section>;
 }

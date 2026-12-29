@@ -34,10 +34,74 @@ main:has(>.next-project)+.site-footer{border-top:0}
 .reel-note{display:flex;justify-content:space-between;align-items:end;gap:30px 60px;flex-wrap:wrap;padding-block:55px;border-bottom:1px solid var(--line)}
 .reel-note p{font-size:17px;color:var(--muted);max-width:620px}
 
+/* Products: one full-width chapter per product, built from the same parts. Only the scene in the middle differs. */
+.product-chapter{background:var(--product-color);color:var(--ivory)}
+.product-chapter .page-label{color:inherit}
+.chapter-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:26px 60px;padding:85px var(--side) 0}
+.chapter-head>.page-label{grid-column:1/-1;margin:0}
+.chapter-head h2{font-size:clamp(110px,22vw,330px);line-height:.84;margin-left:-.03em}
+.chapter-head>p:last-child{font-size:clamp(23px,2.3vw,34px);line-height:1.25;max-width:12em;padding-bottom:.35em}
+.product-chapter .product-information{margin:0;padding:75px var(--side) 100px}
+.product-chapter .product-information>div>p:first-child{font-size:clamp(21px,1.9vw,27px);line-height:1.45}
+.product-chapter .product-purchase>strong{display:block;font-size:clamp(46px,5vw,70px)}
+
+/* SPORTA: the screens pass by like lengths of a pool, one role at a time, and the lane rope counts them.
+   Still version first; .is-live is set by sporta-lane.jsx. */
+.lane-stage{padding:60px var(--side) 0}
+.lane ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:50px 38px}
+.lane li{margin:0}
+.lane figure{margin:0;outline:1px solid #f4efe633;aspect-ratio:1.422;overflow:hidden;border-radius:5px;background:#e8f3fb}
+.lane img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.lane .is-phone figure{background:none}
+.lane:not(.is-live) .is-phone figure{outline:0}
+.lane .is-phone img{object-fit:contain;object-position:left top}
+.lane h3{font-size:clamp(40px,min(6vw,10svh),96px);line-height:1;text-transform:uppercase;letter-spacing:-.02em}
+.lane li p{font-size:19px;line-height:1.5;max-width:370px}
+.lane-text{display:flex;justify-content:space-between;align-items:start;gap:14px 40px;margin-top:22px}
+.lane-rope{display:none}
+.lane.is-live{height:390svh}
+.lane.is-live .lane-stage{--h:min(56svh,43vw);position:sticky;top:0;height:100svh;padding:0;overflow:clip}
+.lane.is-live .page-label{position:absolute;left:var(--side);top:6svh;margin:0}
+.lane.is-live ol{position:absolute;left:0;top:calc(50svh - var(--h)/2 - 7svh);display:flex;width:max-content;gap:9vw;will-change:transform}
+.lane.is-live li{flex:none;width:calc(var(--h)*1.422);opacity:calc(.28 + .72*var(--on,0))}
+.lane.is-live .is-phone{width:auto;display:flex;align-items:end;gap:44px}
+.lane.is-live .is-phone figure{height:calc(var(--h) + 13svh);aspect-ratio:.4621}
+.lane.is-live .is-phone .lane-text{display:block;margin:0;width:350px}
+.lane.is-live .is-phone p{margin-top:16px}
+.lane.is-live .lane-rope{display:block;position:absolute;left:var(--side);right:var(--side);bottom:5svh;height:10px}
+.lane-rope,.lane-rope:after{--float:repeating-linear-gradient(90deg,#000 0 26px,#0000 26px 31px);-webkit-mask:var(--float);mask:var(--float)}
+.lane-rope{background:#f4efe62e}
+.lane-rope:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#5eead4 0 155px,var(--ivory) 155px 310px);clip-path:inset(0 calc(100% - var(--done,0)*100%) 0 0)}
+@media(max-aspect-ratio:1/1){
+ .lane.is-live .lane-stage{--h:55svh}
+ .lane.is-live ol{top:11svh;gap:7vw}
+ .lane.is-live li,.lane.is-live .is-phone{display:block;width:min(78vw,60svh)}
+ .lane.is-live figure,.lane.is-live .is-phone figure{height:var(--h);width:100%;aspect-ratio:auto}
+ .lane.is-live .is-phone img{object-fit:cover}
+ .lane .lane-text,.lane.is-live .is-phone .lane-text{display:block;width:auto;margin-top:18px}
+ .lane li p,.lane.is-live .is-phone p{margin-top:8px;font-size:18px}
+ .lane h3{font-size:min(13vw,7.5svh)}
+}
+@media(max-width:720px){
+ .chapter-head{display:block;padding-top:55px}
+ .chapter-head h2{font-size:35vw;margin-block:22px 16px}
+ .product-chapter .product-information{padding-block:45px 60px}
+ .lane ol{grid-template-columns:1fr}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1){
+ .lane li p{font-size:15px;line-height:1.4}
+ .lane.is-live .lane-stage{--h:62svh}
+ .lane.is-live ol{top:18svh}
+ .lane.is-live li,.lane.is-live .is-phone{width:auto;display:flex;align-items:end;gap:26px}
+ .lane.is-live figure{height:var(--h)}
+ .lane.is-live .is-phone figure{height:var(--h)}
+ .lane.is-live .lane-text,.lane.is-live .is-phone .lane-text{display:block;margin:0;width:230px}
+ .lane.is-live li p,.lane.is-live .is-phone p{margin-top:10px}
+}
+
 /* Products: Phera taken apart. Every layer carries the whole 3D transform, because nested 3D
    (preserve-3d) is flattened in some WebKit builds. Still version first; .is-live is set by phera-stack.jsx. */
-.stack{background:var(--ink);color:var(--ivory);margin-top:35px}
-.stack-stage{position:relative;display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;min-height:100svh;overflow:clip;padding:40px max(var(--gutter),3.8vw)}
+.stack-stage{position:relative;display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;min-height:100svh;overflow:clip;padding:40px var(--side)}
 .stack-copy{position:relative;z-index:2}
 .stack-copy ol{list-style:none;margin:26px 0 0;padding:0}
 .stack-copy li{margin:0 0 20px}
@@ -47,9 +111,9 @@ main:has(>.next-project)+.site-footer{border-top:0}
 .stack-pile{--open:1;--at:2;position:relative;width:var(--w);aspect-ratio:1.44}
 .stack-layer{--gone:0;--dim:0;position:absolute;inset:0;border-radius:5px;overflow:hidden;background:var(--ivory);outline:1px solid #11110f2e;z-index:calc(5 - var(--n));transform:perspective(2400px) scale(calc(1.18 - .22*var(--open))) rotateX(calc(54deg*var(--open))) rotateZ(calc(-34deg*var(--open))) translateZ(calc(((var(--at) - var(--n))*(.004 + .15*var(--open)) + var(--gone)*.34)*var(--w))) translateX(calc(var(--gone)*18%));opacity:calc(1 - var(--gone))}
 .stack-layer[data-i="0"]{--n:0}.stack-layer[data-i="1"]{--n:1}.stack-layer[data-i="2"]{--n:2}.stack-layer[data-i="3"]{--n:3}.stack-layer[data-i="4"]{--n:4}
-.stack-layer:after{content:'';position:absolute;inset:0;background:var(--ink);opacity:var(--dim)}
+.stack-layer:after{content:'';position:absolute;inset:0;background:var(--product-color);opacity:var(--dim)}
 .stack-layer img{width:100%;height:100%;object-fit:cover;object-position:top}
-.stack.is-live{height:480svh}
+.stack.is-live{height:390svh}
 .stack.is-live .stack-stage{position:sticky;top:0;height:100svh}
 .stack.is-live .stack-copy{padding-bottom:110px}
 .stack.is-live li{margin:0}
@@ -80,7 +144,8 @@ main:has(>.next-project)+.site-footer{border-top:0}
  @keyframes screen-up{from{translate:0 46svh}}
  .page-masthead h1,.project-name-line h1,.film-hero h1{animation:title-up .95s cubic-bezier(.16,.8,.2,1) .08s backwards}
  .page-masthead .page-intro,.project-intro,.film-hero-copy{animation:copy-up .8s cubic-bezier(.16,.8,.2,1) .4s backwards}
- .film-lead{animation:screen-up 1.15s cubic-bezier(.16,.8,.2,1) .15s backwards}
+ .film-lead,.film-pair{animation:screen-up 1.15s cubic-bezier(.16,.8,.2,1) .15s backwards}
+ .film-pair{animation-delay:.27s}
 
  @supports(animation-timeline:view()){
   @keyframes open-picture{from{clip-path:inset(16% 11% round 3px)}to{clip-path:inset(0 round 3px)}}
