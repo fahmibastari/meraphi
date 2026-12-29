@@ -195,6 +195,38 @@ try {
   await developer.waitForURL(/\/internal\/login\//);
   check('revoked-session-logged-out', true);
 
+  // Public contact form → inbox → client, with the real endpoint and database
+  const visitor = await session('visitor');
+  await visitor.goto(base + '/id/contact/?service=Aplikasi%20kasir&area=2');
+  await visitor.fill('#brief-name', 'Ayu <b>Uji</b>'); await visitor.fill('#brief-email', 'ayu@example.test'); await visitor.fill('#brief-business', 'Kedai Uji');
+  await visitor.locator('#brief-details').press('End'); await visitor.locator('#brief-details').pressSequentially('Catat pesanan.');
+  await visitor.click('.enquiry-form button[type=submit]');
+  await expect(visitor.locator('.message-sent')).toBeVisible();
+  await visitor.setViewportSize({ width: 390, height: 844 }); await visitor.screenshot({ path: join(shots, 'contact-sent-390.png') });
+  check('contact-form-stored', true);
+  const cross = await fetch(base + '/api/enquiry/', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://evil.test' }, body: '{}' });
+  const none = await fetch(base + '/api/enquiry/', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+  const plain = await fetch(base + '/api/enquiry/', { method: 'POST', headers: { 'content-type': 'text/plain', origin: base }, body: '{}' });
+  const broken = await fetch(base + '/api/enquiry/', { method: 'POST', headers: { 'content-type': 'application/json', origin: base }, body: '{"name":' });
+  const large = await fetch(base + '/api/enquiry/', { method: 'POST', headers: { 'content-type': 'application/json', origin: base }, body: JSON.stringify({ details: 'x'.repeat(20000) }) });
+  const get = await fetch(base + '/api/enquiry/');
+  check('contact-endpoint-refuses', [cross, none, plain, broken, large, get].map(r => r.status).join() === '403,403,415,400,413,405');
+  await owner.goto(base + '/internal/');
+  await owner.click('a:has-text("1 pesan baru")');
+  await owner.click('td a:has-text("Ayu")');
+  const inbox = await owner.locator('main').innerText();
+  check('inbox-shows-message-as-text', inbox.includes('Ayu <b>Uji</b>') && inbox.includes('Catat pesanan.') && inbox.includes('Aplikasi operasional') && inbox.includes('ayu@example.test'));
+  check('reply-link', (await owner.locator('a:has-text("Balas lewat email")').getAttribute('href')).startsWith('mailto:ayu%40example.test?subject=Re'));
+  await shot(owner, 'enquiry-1440.png');
+  await owner.selectOption('[name=status]', 'replied'); await owner.click('button:has-text("Simpan")'); await ok(owner, 'Pesan diperbarui');
+  const enquiryUrl = owner.url();
+  await owner.click('button:has-text("Jadikan client")'); await owner.waitForURL(/\/internal\/clients\/[0-9a-f-]+\/$/);
+  check('enquiry-becomes-client', (await owner.locator('main').innerText()).includes('ayu@example.test'));
+  await owner.setViewportSize({ width: 390, height: 844 }); await owner.goto(enquiryUrl); await shot(owner, 'enquiry-390.png');
+  check('enquiry-mobile-no-overflow', await owner.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1);
+  await owner.click('button:has-text("Hapus permanen")'); await owner.waitForURL(/deleted=1/);
+  check('enquiry-deleted', (await owner.locator('main').innerText()).includes('Belum ada pesan'));
+
   check('no-browser-or-csp-errors', errors.length === 0 || (() => { throw Error(errors.join('\n')); })());
   result.status = 'PASS';
 } catch (e) {

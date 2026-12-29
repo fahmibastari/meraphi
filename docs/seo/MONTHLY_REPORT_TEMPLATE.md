@@ -17,7 +17,8 @@ Periode [28 hari] dibanding [28 hari sebelumnya]. Tulis N/A bila data tidak ters
 | Tayangan non-brand | GSC | | | |
 | Klik brand | GSC | | | |
 | Halaman terindeks / dikirim | GSC | | | |
-| `contact_form_prepared` | Umami | | | Bukan lead |
+| Pesan masuk dari form | Portal | | | |
+| `contact_form_submit` | Umami | | | Cocokkan dengan portal |
 | `product_outbound_click` | Umami | | | Bukan pembelian |
 
 ## Halaman

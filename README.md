@@ -32,7 +32,7 @@ Preview (`next start`) juga memakai port 4180. Development dan preview lokal mem
 - Semua halaman konten memiliki pasangan Inggris/Indonesia. Pergantian bahasa mempertahankan halaman proyek yang sedang dibuka.
 - Filter karya, galeri dengan pembesaran dan keyboard, FAQ, serta menu mobile.
 - Halaman Tentang memperkenalkan Fahmi Bastari sebagai pendiri Meraphi.
-- Form kontak menyiapkan draf secara lokal untuk dibuka di aplikasi email. Pesan dikirim pengunjung ke contactmeraphi@gmail.com dari aplikasi emailnya.
+- Form kontak mengirim pesan ke **Pesan masuk** di portal `/internal/`. Jika server atau database tidak tersedia, form menyiapkan draf email ke contactmeraphi@gmail.com supaya isinya tidak hilang.
 
 ## Mengubah isi
 
@@ -53,7 +53,7 @@ Preview (`next start`) juga memakai port 4180. Development dan preview lokal mem
 | Adegan scroll di halaman Produk: lintasan SPORTA, lapisan Phera | `src/components/sporta-lane.jsx`, `src/components/phera-stack.jsx` |
 | Potret pendiri dan prinsip di halaman Tentang | `src/components/founder.jsx`, `src/components/founder.css` |
 | Tangkapan layar tiap adegan | `node scripts/motion-capture.mjs <folder> 390x844 .55 home products` |
-| Form kontak | `src/components/contact-form.jsx` |
+| Form kontak | `src/components/contact-form.jsx`, `src/app/api/enquiry/route.js`, `src/server/domain/enquiries.js` |
 | Berkas gambar | `public/images/` |
 | Gambar pratinjau saat tautan dibagikan | `npm run assets:og` (jalankan setelah mengganti cover) |
 | Versi kecil gambar untuk HP, foto pendiri | `npm run assets:small` (jalankan setelah mengganti cover, thumbnail atau `PP.png`) |

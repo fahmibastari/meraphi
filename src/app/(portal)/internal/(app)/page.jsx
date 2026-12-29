@@ -18,6 +18,7 @@ export default async function Dashboard() {
         {can(actor, 'docs.draft') && <a className="btn" href="/internal/proposals/?new=1">+ Proposal</a>}
         {can(actor, 'docs.draft') && <a className="btn btn-primary" href="/internal/quotations/?new=1">+ Quotation</a>}
       </PageHeader>
+      {d.newEnquiries > 0 && <Notice tone="warn"><a href="/internal/enquiries/?status=new">{d.newEnquiries} pesan baru</a> dari form kontak belum dibalas.</Notice>}
       {d.counts && (
         <div className="stats">
           <Stat label="Quotation draft" value={d.counts.draft} href="/internal/quotations/?status=draft" />

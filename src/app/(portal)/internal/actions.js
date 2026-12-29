@@ -8,6 +8,7 @@ import * as catalog from '../../../server/domain/catalog.js';
 import * as rates from '../../../server/domain/rates.js';
 import * as admin from '../../../server/domain/admin.js';
 import * as clients from '../../../server/domain/clients.js';
+import * as enquiries from '../../../server/domain/enquiries.js';
 import * as estimates from '../../../server/domain/estimates.js';
 import * as proposals from '../../../server/domain/proposals.js';
 import * as quotations from '../../../server/domain/quotations.js';
@@ -40,6 +41,10 @@ const ops = {
   'client.update': { run: (a, id, f) => clients.updateClient(a, id, f), then: self, message: 'Client disimpan.' },
   'client.contact': { run: (a, id, f) => clients.addContact(a, id, f), then: self },
   'client.contact.archive': { run: (a, id) => clients.archiveContact(a, id), then: self },
+
+  'enquiry.update': { run: (a, id, f) => enquiries.updateEnquiry(a, id, f), then: self, message: 'Pesan diperbarui.' },
+  'enquiry.client': { run: (a, id) => enquiries.enquiryToClient(a, id), then: r => `/internal/clients/${r.id}/` },
+  'enquiry.delete': { run: (a, id) => enquiries.deleteEnquiry(a, id), then: go('/internal/enquiries/?deleted=1') },
 
   'estimate.create': { run: (a, _, f) => estimates.createEstimate(a, f), then: r => `/internal/estimates/${r.id}/` },
   'estimate.save': { run: (a, id, f) => estimates.saveEstimate(a, id, f), then: self, message: 'Estimate disimpan.' },

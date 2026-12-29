@@ -1,6 +1,7 @@
 import { query, one } from '../db.js';
 import { assertCan, can } from '../rbac.js';
 import { upcomingRenewals } from './maintenance.js';
+import { countNewEnquiries } from './enquiries.js';
 import { getSettings, effectivePolicy } from './admin.js';
 
 // Every figure is derived from stored records; nothing is estimated or illustrative.
@@ -37,6 +38,7 @@ export async function dashboard(actor) {
     { done: published.n > 0, label: 'Harga publik diterbitkan', href: '/internal/services/' },
   ];
   return {
+    newEnquiries: can(actor, 'enquiries.read') ? await countNewEnquiries(actor) : null,
     counts, awaiting, pendingPublish: pendingPublish.n,
     outstanding: outstanding ? { ...outstanding, balance: outstanding.accepted_total - outstanding.verified } : null,
     renewals: await upcomingRenewals(actor), setup,

@@ -672,4 +672,30 @@ UPDATE maintenance_plans SET scope = 'Pengelolaan infrastruktur sesuai scope yan
 UPDATE maintenance_plans SET exclusions = 'Gangguan layanan pihak ketiga, biaya infrastruktur dan lisensi di luar paket. Tidak ada paket yang menjamin keamanan absolut.', exclusions_en = 'Third-party downtime, infrastructure and licence costs are outside the plans. No plan guarantees absolute security.' WHERE exclusions = 'Bukan layanan 24/7. Response target bukan jaminan waktu penyelesaian. Downtime pihak ketiga, infrastruktur dan lisensi di luar paket. Tidak ada jaminan keamanan absolut.';
 `,
   },
+  {
+    // Messages from the public contact form. request_id makes a repeated send harmless.
+    id: '005_enquiries',
+    sql: `
+CREATE TABLE enquiries (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  org_id uuid NOT NULL REFERENCES organizations(id),
+  request_id uuid NOT NULL UNIQUE,
+  locale text NOT NULL CHECK (locale IN ('en','id')),
+  name text NOT NULL,
+  email text NOT NULL,
+  business text,
+  area text NOT NULL,
+  details text NOT NULL,
+  budget text,
+  status text NOT NULL DEFAULT 'new' CHECK (status IN ('new','replied','qualified','closed')),
+  notes text,
+  client_id uuid REFERENCES clients(id),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  updated_by uuid REFERENCES users(id),
+  lock_version integer NOT NULL DEFAULT 1
+);
+CREATE INDEX enquiries_inbox_idx ON enquiries(org_id, status, created_at DESC);
+`,
+  },
 ];

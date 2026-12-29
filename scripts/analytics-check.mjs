@@ -14,7 +14,7 @@ const check = (id, ok, info) => { assert.ok(ok, id + ' ' + JSON.stringify(info ?
 const SECRET = ['Ayu Rahasia', 'Kedai Rahasia', 'isi rahasia 08123456789', 'Rp99 juta'];
 const browser = await chromium.launch({ channel: 'chrome' });
 /** One visitor. script: 'ok' | 'blocked' | 'slow'. Calls are kept outside the page, so they survive navigation. */
-async function visitor({ script = 'ok', init, mobile = false } = {}) {
+async function visitor({ script = 'ok', init, mobile = false, server = 503 } = {}) {
   const context = await browser.newContext(mobile ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } : {}), page = await context.newPage(), events = [], outside = [];
   await page.exposeFunction('__record', (name, data) => events.push({ name, data }));
   if (init) await page.addInitScript(init);
@@ -25,12 +25,14 @@ async function visitor({ script = 'ok', init, mobile = false } = {}) {
     if (script === 'slow') await new Promise(r => setTimeout(r, 700));
     return route.fulfill({ contentType: 'text/javascript', body: 'window.umami={track:(n,d)=>window.__record(n,d)};' });
   });
+  // Stand-in for the contact endpoint: accepts the message or is unavailable.
+  await page.route('**/api/enquiry/', route => route.fulfill({ status: server, json: server === 201 ? { ok: true, created: true } : { error: { code: 'unavailable' } } }));
   page.on('pageerror', e => errors.push(e.message));
   return { page, events, outside, count: n => events.filter(e => e.name === n).length, go: async p => { await page.goto(base + p, { waitUntil: 'load' }); await page.waitForTimeout(250); }, done: () => context.close() };
 }
 const stay = page => page.evaluate(() => document.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); }));
 async function fill(page, t) {
-  await page.getByLabel(t.formName, { exact: true }).fill(SECRET[0]); await page.getByLabel(t.formBusiness, { exact: true }).fill(SECRET[1]);
+  await page.getByLabel(t.formName, { exact: true }).fill(SECRET[0]); await page.getByLabel(t.formBusiness, { exact: true }).fill(SECRET[1]); await page.getByLabel(t.formEmail, { exact: true }).fill('ayu@rahasia.test');
   await page.getByLabel(t.formService, { exact: true }).selectOption(t.formOptions[2]); await page.getByLabel(t.formDetails, { exact: true }).fill(SECRET[2]); await page.getByLabel(t.formBudget, { exact: true }).fill(SECRET[3]);
 }
 const prepare = (page, t) => page.getByRole('button', { name: t.formSubmit, exact: true }).click();
@@ -69,12 +71,19 @@ try {
       await fill(v.page, t); await prepare(v.page, t); await expect(v.page.locator('.message-preview')).toBeVisible();
       await expect.poll(() => v.count('contact_form_prepared')).toBe(1);
       check('form-start-once', v.count('contact_form_start') === 1);
-      check('never-called-a-lead', v.count('contact_form_submit') === 0);
+      check('failed-send-is-not-a-lead', v.count('contact_form_submit') === 0);
       await stay(v.page); await v.page.locator('[data-email=draft]').click(); await expect.poll(() => v.count('email_click')).toBe(1);
       check('draft-click-location', v.events.at(-1).data.cta_location === 'form_draft');
       const sent = JSON.stringify(v.events); check('nothing-personal-sent', ![...SECRET, 'Uji Rahasia', 'utm_', '@'].some(s => sent.includes(s)), v.events);
       check('only-known-fields', v.events.every(e => Object.keys(e.data).every(k => ['locale', 'service_id', 'product_id', 'cta_location', 'area'].includes(k))));
       await v.done();
+    },
+    async () => {
+      const v = await visitor({ server: 201 }), t = copy.en;
+      await v.go('/contact/'); await fill(v.page, t); await prepare(v.page, t); await expect(v.page.locator('.message-sent')).toBeVisible();
+      await expect.poll(() => v.count('contact_form_submit')).toBe(1); await v.page.waitForTimeout(200);
+      check('stored-message-is-one-lead', v.count('contact_form_submit') === 1 && v.count('contact_form_prepared') === 0 && v.events.at(-1).data.area === 2);
+      check('nothing-personal-in-lead', !/ahasia|@/.test(JSON.stringify(v.events))); await v.done();
     },
     ...[['gpc', () => Object.defineProperty(navigator, 'globalPrivacyControl', { value: true })], ['dnt', () => Object.defineProperty(navigator, 'doNotTrack', { value: '1' })]].map(([name, init]) => async () => {
       const v = await visitor({ init }); await v.go('/services/api-integration/'); check(name + '-not-counted', v.outside.length === 0 && v.events.length === 0, v.outside); await v.done();

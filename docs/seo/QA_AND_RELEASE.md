@@ -1,19 +1,19 @@
 # QA dan rilis
 
-**Belum di-push, belum di-deploy.** Semua hasil di bawah berasal dari build production lokal, 29 Desember 2026.
+SEO dirilis 29 Desember 2026 (`dab4e62`). Hasil di bawah berasal dari build production lokal pada hari yang sama, kecuali disebut lain.
 
 ## Hasil pemeriksaan
 
 | Perintah | Sebelum | Sesudah |
 |---|---|---|
-| `npm test` | 31/31 | 31/31 |
+| `npm test` | 31/31 | 38/38 (7 untuk form kontak) |
 | `npm run build` | Berhasil | Berhasil |
 | `npm run check` (HTTP, isi, dua bahasa, pengaman portal) | 827 | 1.061 lulus, 60 halaman |
 | `npm run check:seo` | Belum ada | 1.299 lulus, 60 URL |
-| `npm run test:browser` | 533 | 760 lulus, 360/768/1440 px |
+| `npm run test:browser` | 533 | 764 lulus, 360/768/1440 px |
 | `npm run check:analytics` | Belum ada | Lulus, nonaktif dan aktif (Umami tiruan) |
 | `node scripts/phera-preview-check.mjs` | 25 | 25 |
-| `node scripts/portal-browser-check.mjs` | | 33/33, database sekali pakai |
+| `node scripts/portal-browser-check.mjs` | | 40/40 termasuk form ke portal, database sekali pakai. Jalankan sendirian; bersama suite lain bisa melewati batas waktu |
 | Lint, typecheck | Tidak ada di repository | Tidak ada |
 
 `check:seo` juga dijalankan ke production lama dan benar menemukan masalah di sana (judul generik, urutan heading, breadcrumb), jadi pemeriksanya memang bisa gagal.
@@ -23,6 +23,15 @@ Diperiksa terpisah:
 - Deployment preview Vercel menghasilkan `noindex` dan `robots.txt` tertutup. Diuji lewat environment lokal, belum pada deployment sebenarnya.
 - Fokus keyboard terlihat dan setiap tautan bernama pada tiga template baru; FAQ terbuka dengan Enter; tidak ada teks tersembunyi pada reduced motion.
 - JSON-LD diuji dapat dibaca dan cocok dengan isi. Validator Google belum dijalankan karena butuh alamat publik.
+
+## Production
+
+| Pemeriksaan setelah rilis `dab4e62` | Hasil |
+|---|---|
+| CI dan deployment Vercel | Berhasil |
+| `check:seo` ke https://www.meraphi.online | 1.299 lulus, semua kategori harga tersedia |
+| `/api/health/` | Database terhubung |
+| `/internal/` | Mengarah ke login |
 
 ## Tampilan
 
@@ -63,13 +72,13 @@ Cara membacanya:
 - [ ] CI hijau dan preview ditinjau di ponsel dan desktop, EN dan ID
 - [ ] Catat deployment production yang sedang aktif untuk rollback
 
-Tidak ada migrasi database. Tidak ada alamat yang dihapus atau dipindah. Alamat baru: 18 (9 per bahasa). Redirect baru: `/solutions/` dan `/id/solutions/` ke layanan (307).
+Rilis SEO tidak memakai migrasi database. Form kontak memakai migrasi `005_enquiries`, yang hanya menambah tabel. Tidak ada alamat yang dihapus atau dipindah. Alamat baru: 18 (9 per bahasa). Redirect baru: `/solutions/` dan `/id/solutions/` ke layanan (307).
 
 ## Setelah deploy
 
 - [ ] `PREVIEW_URL=https://www.meraphi.online npm run check:seo` lulus dari commit yang dirilis
 - [ ] Buka `/id/`, satu layanan, harga, satu produk dan kontak di ponsel
-- [ ] Tombol di halaman layanan mengisi form; draf email terbuka
+- [ ] Tombol di halaman layanan mengisi form; pesan uji masuk ke **Pesan masuk** (sebelum migrasi: draf email terbuka)
 - [ ] `/internal/` tetap meminta login
 - [ ] Uji satu layanan dan produk Phera di [Rich Results Test](https://search.google.com/test/rich-results)
 - [ ] Catat tanggal rilis di `STATUS.md`

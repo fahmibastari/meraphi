@@ -25,15 +25,15 @@ Mematikan: hapus kedua variabel, lalu deploy ulang. Jangan memasang pelacak kedu
 | `pricing_view` | Halaman harga dibuka | | Minat |
 | `contact_cta_click` | Tautan ke kontak diklik | `cta_location` | Langkah awal |
 | `contact_form_start` | Isian pertama pada form, sekali per halaman | | Langkah awal |
-| `contact_form_prepared` | Form valid dan pratinjau pesan tampil | `area` | Langkah awal. **Bukan lead** |
+| `contact_form_submit` | Server menyatakan pesan baru tersimpan. Kirim ulang pesan yang sama tidak dihitung | `area` | **Lead** |
+| `contact_form_prepared` | Pengiriman gagal dan draf email ditampilkan | `area` | Bukan lead. Bila sering muncul, periksa server |
 | `email_click` | Tautan email diklik; `form_draft` jika dari draf form | `cta_location` | Langkah awal |
 | `product_outbound_click` | Menuju situs Phera atau SPORTA | `product_id`, `cta_location` | Bukan pembelian |
 
 Semua event membawa `locale`. `src/components/analytics.jsx` membuang data lain di luar daftar itu.
 
-Belum ada:
+Tidak ada:
 
-- `contact_form_submit`: form hanya menyiapkan email di perangkat pengunjung, jadi situs tidak tahu apakah pesan terkirim. Event ini baru boleh ada setelah form dikirim lewat server.
 - `whatsapp_click`: tidak ada nomor WhatsApp resmi di situs.
 
 ## Privasi
@@ -51,7 +51,8 @@ Belum ada:
 |---|---|
 | Nonaktif: tidak ada permintaan ke luar, teks privasi lama | Lulus |
 | Satu event per halaman; muat ulang dihitung sebagai kunjungan baru | Lulus |
-| Form gagal tidak dihitung; mulai mengisi hanya sekali | Lulus |
+| Form gagal tidak dihitung sebagai lead; mulai mengisi hanya sekali | Lulus |
+| Pesan tersimpan dihitung tepat satu kali | Lulus |
 | Tidak ada isi form, query atau UTM di event (mobile) | Lulus |
 | DNT, GPC, tombol berhenti dan mulai lagi | Lulus |
 | Script diblokir: form dan tautan tetap bekerja | Lulus |
@@ -60,7 +61,7 @@ Belum ada:
 
 ## Mencatat lead
 
-Sampai form punya pengiriman server, inbox contactmeraphi@gmail.com adalah sumber lead yang benar. Catat di alat yang sudah dipakai (portal `/internal/` atau spreadsheet privat), bukan di repository:
+Sumber lead yang benar adalah **Pesan masuk** di portal, ditambah email yang datang langsung ke contactmeraphi@gmail.com. Pakai status Baru, Dibalas, Prospek dan Selesai, dan tulis sisanya di catatan internal pesan:
 
 | Kolom | Isi |
 |---|---|

@@ -10,7 +10,7 @@ Rencana lengkap: [`docs/MERAPHI_SEO_MASTERPLAN.md`](../MERAPHI_SEO_MASTERPLAN.md
 | Logistik, travel | Ditunda | Belum ada bukti proyek |
 | Tambahan `/solutions/field-data-collection/` | Dibuat | Dua pengalaman nyata: SiCater dan DIGIVASS |
 | Judul produk "Produk Digital & Aplikasi Kasir Offline" | "SPORTA & Phera: Aplikasi Klub Renang dan Kasir Kedai" | Dua produk dengan porsi setara |
-| `contact_form_submit` | Tidak diaktifkan | Form belum punya pengiriman ke server |
+| `contact_form_submit` | Dihitung setelah server menyimpan pesan | Form sekarang masuk ke portal |
 | Artikel awal | Draf, tanpa alamat publik | Menunggu persetujuan pemilik |
 
 Dokumen lain: `STATUS.md` (progres), `BASELINE_AUDIT.md`, `KEYWORD_MAP.md`, `ARCHITECTURE.md`, `CONTENT_BRIEFS.md`, `ANALYTICS_TRACKING.md`, `OFFPAGE_PLAYBOOK.md`, `EDITORIAL_CALENDAR.md`, `QA_AND_RELEASE.md`, `MONTHLY_REPORT_TEMPLATE.md`.

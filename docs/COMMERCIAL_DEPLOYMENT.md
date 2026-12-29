@@ -54,6 +54,15 @@ Supabase is used **only as managed PostgreSQL**. The app does not use Supabase A
 4. Deploy the app (`npm run build`). Verify `/internal/` redirects to login, `/api/internal/dashboard` returns 401, `/pricing/` shows the neutral message.
 5. Owner gates before any client-facing use (dashboard checklist): legal identity, tax status (PKP/non-PKP and rate), commercial policy activation, billing rate card approval, actual cost rates, published prices.
 
+## Contact messages
+
+`POST /api/enquiry/` stores messages from the public form in `enquiries` (migration `005_enquiries`); owner and commercial read them at `/internal/enquiries/`.
+
+- Deploy order does not matter. Before the migration the endpoint answers 503, the form offers an email draft and the inbox says it is not active yet. The migration only adds a table.
+- Same-origin JSON only, 16 KB, a hidden field for bots, 5 messages per visitor per 15 minutes and 60 per hour in total. The visitor's address is not stored, only a hash used for counting; hashes older than a day are removed when the next message arrives.
+- `ENQUIRY_WEBHOOK_URL` (optional, Discord/Slack-compatible) announces the area of a new message and links to the inbox. It never sends the name, email or text.
+- Message contents are not written to the server log or audit log. **Hapus permanen** removes the row, for spam and for deletion requests; backups keep it until they expire. A client created from the message is a separate record.
+
 ## Migrations & rollback
 
 - Add a new entry to `src/server/migrations.js`; never edit an applied one.

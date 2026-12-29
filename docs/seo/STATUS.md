@@ -1,28 +1,28 @@
 # Status SEO
 
-Diperbarui 29 Desember 2026. Branch `seo-masterplan`. **Belum di-push, belum di-deploy.** Production masih versi sebelumnya.
+Diperbarui 29 Desember 2026. **Pekerjaan SEO dirilis ke production 29 Desember 2026** (`dab4e62`, atas permintaan pemilik). `check:seo` terhadap https://www.meraphi.online: 1.299 lulus, 60 halaman. Form kontak ke portal menyusul pada hari yang sama dan baru aktif setelah migrasi `005_enquiries` dijalankan.
 
 | Fase | Status | Bukti | Yang tersisa |
 |---|---|---|---|
 | 0 Audit dan baseline | DONE untuk repository dan situs; **BLOCKED** untuk GSC | `BASELINE_AUDIT.md`, commit `3d6a763` | Pemilik membuka akses GSC |
 | 1 Riset dan arsitektur | DONE dengan data terbatas | `KEYWORD_MAP.md`, `ARCHITECTURE.md` | Volume `N/A` sampai ada GSC atau Keyword Planner |
 | 2 Teknis dan on-page | DONE | `npm run check:seo`, `QA_AND_RELEASE.md` | Data lapangan Core Web Vitals setelah rilis |
-| 3 Halaman layanan | IN PROGRESS: dibuat dan diuji | 5 layanan × 2 bahasa | Tinjauan pemilik; halaman Lampung DEFERRED |
-| 4 Pengukuran | IN PROGRESS: terpasang nonaktif dan diuji dengan pengganti | `ANALYTICS_TRACKING.md`, `npm run check:analytics` | **BLOCKED:** akun Umami. Lead terkirim butuh form server |
-| 5 Karya, produk, solusi | IN PROGRESS: dibuat dan diuji | 13 studi kasus, 2 produk, 2 solusi | Tinjauan pemilik; logistik dan travel DEFERRED |
+| 3 Halaman layanan | IN PROGRESS: sudah live | 5 layanan × 2 bahasa | Tinjauan isi oleh pemilik; halaman Lampung DEFERRED |
+| 4 Pengukuran | IN PROGRESS: terpasang nonaktif dan diuji dengan pengganti | `ANALYTICS_TRACKING.md`, `npm run check:analytics` | **BLOCKED:** akun Umami dan migrasi database untuk form |
+| 5 Karya, produk, solusi | IN PROGRESS: sudah live | 13 studi kasus, 2 produk, 2 solusi | Tinjauan pemilik; logistik dan travel DEFERRED |
 | 6 Off-page | IN PROGRESS: playbook siap | `OFFPAGE_PLAYBOOK.md` | **BLOCKED:** kelayakan GBP, izin menghubungi pihak lain |
 | 7 Wawasan | IN PROGRESS: sistem siap, 2 artikel draf | `EDITORIAL_CALENDAR.md` | Persetujuan artikel |
-| 8 QA dan rilis | IN PROGRESS: QA lokal lulus | `QA_AND_RELEASE.md` | Preview, rilis dan smoke test setelah izin |
+| 8 QA dan rilis | IN PROGRESS: dirilis, `check:seo` live lulus | `QA_AND_RELEASE.md` | Kirim sitemap di GSC, Rich Results Test, uji form setelah migrasi |
 
 ## Keputusan yang ditunggu dari pemilik
 
 | No | Keputusan | Menghambat |
 |---|---|---|
-| 1 | Isi 9 halaman baru, EN dan ID: cakupan, FAQ, fakta produk, izin proyek | Rilis |
-| 2 | Push dan deploy | Semua hasil |
+| 1 | Isi 9 halaman baru, EN dan ID: cakupan, FAQ, fakta produk, izin proyek | Halaman sudah live tanpa tinjauan terpisah; koreksi secepatnya bila ada yang keliru |
+| 2 | Jalankan migrasi `005_enquiries` (`docs/COMMERCIAL_DEPLOYMENT.md`) | Pesan form masuk ke portal; sampai itu form memakai draf email |
 | 3 | Verifikasi GSC, langkah di `QA_AND_RELEASE.md` | Data query dan indeks |
 | 4 | Memakai Umami atau tidak, dan teks privasinya | Pengukuran |
-| 5 | Form dikirim lewat server atau tetap email | Menghitung lead terkirim |
+| 5 | Notifikasi pesan baru (`ENQUIRY_WEBHOOK_URL`) atau cukup melihat dashboard | Kecepatan membalas |
 | 6 | Dua artikel: setujui, ubah, atau simpan | Bagian Wawasan |
 | 7 | Bertemu klien langsung atau tidak, dan di kota mana | GBP dan halaman Lampung |
 | 8 | Siapa yang boleh dihubungi untuk tautan | Off-page |

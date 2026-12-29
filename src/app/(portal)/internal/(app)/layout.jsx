@@ -10,6 +10,7 @@ export default async function AppLayout({ children }) {
   if (!actor) redirect('/internal/login/');
   const items = [
     ['Dashboard', '/internal/', true],
+    ['Pesan masuk', '/internal/enquiries/', can(actor, 'enquiries.read')],
     ['Layanan & harga', '/internal/services/', can(actor, 'services.read')],
     ['Rate card', '/internal/rate-cards/', can(actor, 'rates.read')],
     ['Cost rate', '/internal/cost-rates/', can(actor, 'costs.read')],

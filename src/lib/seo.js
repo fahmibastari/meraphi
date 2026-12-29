@@ -9,7 +9,7 @@ export const coreSeo={
   services:['Website & Custom Application Development Services','Company websites, custom web applications, mobile apps, API integration and process digitalisation, with the scope agreed in writing before the build.'],
   pricing:['Website & Application Development Pricing','Starting prices in rupiah for websites, custom applications, integrations and maintenance, with what each one includes and leaves out.'],
   studio:['About the Studio & Fahmi Bastari','Meraphi is an independent software studio founded by Fahmi Bastari, a full-stack developer working on business websites, web platforms, mobile apps and operational tools.'],
-  contact:['Discuss a Website or Application Project','Tell Meraphi what you are making, who will use it and what needs to change. The form prepares an email for you to review before sending.'],
+  contact:['Discuss a Website or Application Project','Tell Meraphi what you are making, who will use it and what needs to change. The message goes straight to the studio.'],
   privacy:['Privacy','How this site, the contact flow and client projects handle personal information.'],
  },
  id:{
@@ -19,7 +19,7 @@ export const coreSeo={
   services:['Jasa Pembuatan Website & Aplikasi Custom','Website perusahaan, aplikasi web custom, aplikasi mobile, integrasi API dan digitalisasi proses bisnis. Cakupan disepakati tertulis sebelum pengerjaan.'],
   pricing:['Harga Pembuatan Website, Aplikasi & Sistem Bisnis','Harga mulai pembuatan website, aplikasi custom, integrasi dan maintenance dalam rupiah, lengkap dengan yang termasuk dan tidak termasuk.'],
   studio:['Tentang Studio & Fahmi Bastari','Meraphi adalah studio software independen yang didirikan Fahmi Bastari, developer full-stack untuk website usaha, platform web, aplikasi mobile dan tools operasional.'],
-  contact:['Konsultasi Proyek Website atau Aplikasi','Ceritakan yang ingin dibuat, siapa yang memakai dan apa yang perlu berubah. Form menyiapkan email yang bisa kamu tinjau sebelum dikirim.'],
+  contact:['Konsultasi Proyek Website atau Aplikasi','Ceritakan yang ingin dibuat, siapa yang memakai dan apa yang perlu berubah. Pesannya langsung masuk ke studio.'],
   privacy:['Privasi','Cara website ini, alur kontak dan proyek client menangani informasi pribadi.'],
  },
 };

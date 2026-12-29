@@ -187,3 +187,5 @@ tfoot td{font-weight:700;border-top:1px solid var(--ink);border-bottom:0}
 .table-filter label{font-size:13px;color:var(--muted)}
 .table-filter input{max-width:320px;flex:1 1 200px}
 .table-filter [role=status]{font-size:13px;color:var(--muted)}
+.enquiry-text{white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch;margin-top:20px}
+.enquiry-actions{margin-top:20px}
