@@ -53,8 +53,7 @@ main>.related-links+.contact-strip{border-top:1px solid var(--line)}
 .article-body>*+p,.article-body>*+ul,.article-body>*+div,.article-body>*+dl{margin-top:22px}
 .article-body h2{font-size:clamp(34px,3.6vw,46px);margin-top:58px}
 .article-body li{padding-left:4px}
-.article-table{overflow-x:auto;margin-block:28px}
-.article-table table{border-collapse:collapse;width:100%;min-width:620px;font-size:17px;text-align:left}
+.article-table{border-collapse:collapse;width:100%;margin-block:28px;font-size:17px;text-align:left}
 .article-table :is(th,td){border-bottom:1px solid var(--line);padding:14px 20px 14px 0;vertical-align:top;font-weight:400}
 .article-table thead th{border-color:var(--ink);font-size:14px;color:var(--muted)}
 .article-table tbody th{font:700 22px/1.2 var(--display)}
@@ -85,4 +84,12 @@ main>.related-links+.contact-strip{border-top:1px solid var(--line)}
  .article-body>p,.article-body>ul{font-size:18px}
  .article-body h2{margin-top:44px}
  .article-prices>div{font-size:17px}
+}
+/* Phones: one block per row with the column name above each cell. The roles in article.jsx keep it a table for screen readers. */
+@media(max-width:640px){
+ .article-table :is(tbody,tr,th,td){display:block}
+ .article-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .article-table tbody tr{border-top:1px solid var(--ink);padding-block:16px}
+ .article-table tbody :is(th,td){border:0;padding:0 0 10px}
+ .article-table td::before{content:attr(data-label);display:block;font-size:14px;color:var(--muted)}
 }

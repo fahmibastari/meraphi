@@ -19,7 +19,7 @@ function Block({block:[type,a,b],locale,services}){
  if(type==='h2')return <h2>{a}</h2>;
  if(type==='p')return <p>{cell(a)}</p>;
  if(type==='ul')return <ul>{a.map(item=><li key={item}>{cell(item)}</li>)}</ul>;
- if(type==='table')return <div className="article-table" role="region" aria-label={a[0]} tabIndex={0}><table><thead><tr>{a.map(v=><th key={v} scope="col">{v}</th>)}</tr></thead><tbody>{b.map(([first,...rest])=><tr key={first}><th scope="row">{first}</th>{rest.map(v=><td key={v}>{v}</td>)}</tr>)}</tbody></table></div>;
+ if(type==='table')return <table className="article-table" role="table"><thead role="rowgroup"><tr role="row">{a.map(v=><th key={v} scope="col" role="columnheader">{v}</th>)}</tr></thead><tbody role="rowgroup">{b.map(([first,...rest])=><tr key={first} role="row"><th scope="row" role="rowheader">{first}</th>{rest.map((v,i)=><td key={v} role="cell" data-label={a[i+1]}>{v}</td>)}</tr>)}</tbody></table>;
  if(type==='prices'){
   const list=a.map(code=>services.find(s=>s.code===code)).filter(s=>s&&s.startingPrice!==null);
   return list.length?<dl className="article-prices">{list.map(s=><div key={s.code}><dt>{s.name}</dt><dd>{h.starting} {rupiah(s.startingPrice)}</dd></div>)}</dl>:<p><a className="text-link" href={pathFor(locale,'pricing')}>{h.priceless}</a></p>;
