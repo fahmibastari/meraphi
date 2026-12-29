@@ -1,4 +1,5 @@
 import{copy}from'./content.js';
+import{catalogRoutes,demoSeo}from'../concepts/collection.js';
 import{routeNames,pathFor}from'./slugs.js';
 import{projects}from'./projects.js';
 import{coreSeo,projectSeo}from'./seo.js';
@@ -6,7 +7,7 @@ import{detailPages,detailLabels}from'./pages.js';
 import{articles,insightsHub,visibleArticles,isPublished}from'./insights.js';
 const publishedArticles=visibleArticles.filter(isPublished);
 // Indexable addresses, used by the sitemap and the checks. Drafts never appear here.
-export const routes=['',...routeNames,...Object.keys(detailPages),...projects.map(p=>'work/'+p.id),...(publishedArticles.length?['insights',...publishedArticles]:[])];
+export const routes=['',...routeNames,...catalogRoutes,...Object.keys(detailPages),...projects.map(p=>'work/'+p.id),...(publishedArticles.length?['insights',...publishedArticles]:[])];
 // Rendered by their own route files instead of the static catch-all.
 export const dynamicRoutes=['pricing'];
 export const staticRoutes=[...routes.filter(r=>r&&!dynamicRoutes.includes(r)&&!r.startsWith('insights')),...(visibleArticles.length?['insights']:[])];
@@ -15,6 +16,7 @@ export const origin=process.env.SITE_URL?.replace(/\/$/,'')||(process.env.VERCEL
 export const isPreview=Boolean(process.env.VERCEL_ENV)&&process.env.VERCEL_ENV!=='production';
 export const absolute=path=>origin?origin+path:path;
 function seoFor(locale,route){
+ if(catalogRoutes.includes(route))return demoSeo(locale,route);
  if(route==='insights')return insightsHub[locale].seo;
  if(articles[route])return articles[route][locale].seo;
  if(detailPages[route])return detailPages[route][locale].seo;

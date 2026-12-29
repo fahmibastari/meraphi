@@ -1,0 +1,729 @@
+/* Additional industries. Cover proportions follow the preview container. */
+.catalog-filter {
+  gap: 0 clamp(12px, 1.7vw, 27px);
+  align-items: center;
+}
+.catalog-filter button {
+  font-size: 16px;
+  min-height: 50px;
+}
+.catalog-filter .sector-select {
+  display: none;
+}
+@media (max-width: 1280px) {
+  .catalog-filter button:not(:last-child) {
+    display: none;
+  }
+  .catalog-filter .sector-select {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+  }
+  .sector-select select {
+    max-width: 100%;
+    min-width: 0;
+    font-size: 16px;
+    min-height: 52px;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .catalog-filter button:last-child {
+    margin-left: auto;
+  }
+}
+@media (max-width: 500px) {
+  .sector-select span {
+    display: none;
+  }
+  .catalog-filter button:last-child {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .sector-select select {
+    font-size: 15px;
+  }
+}
+.edition {
+  font: 400 1.5cqw/1.3 var(--body);
+  height: 62.5cqw;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.edition-bar {
+  position: absolute;
+  top: 0;
+  inset-inline: 5%;
+  height: 14%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.edition-bar b {
+  font-size: 3cqw;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.edition-bar > :last-child {
+  font-size: 1.05em;
+  padding: 0.5em 0;
+  border-bottom: 1px solid;
+}
+.edition-photo,
+.paper-print,
+.edition-title,
+.nara-index {
+  position: absolute;
+}
+.edition-photo {
+  z-index: -1;
+  inset: 0;
+}
+.edition-photo img,
+.paper-print img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.edition-title {
+  left: 5%;
+  bottom: 9%;
+}
+.edition-title > span {
+  letter-spacing: 0.17em;
+  font-size: 0.85em;
+}
+.edition-title :is(h1, strong) {
+  display: block;
+  font:
+    400 7.8cqw/0.98 Georgia,
+    serif;
+  letter-spacing: -0.055em;
+  margin: 0.27em 0 0.45em;
+}
+.edition-title em {
+  display: block;
+}
+.edition-title > :last-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2em;
+  padding: 0.9em 1.4em;
+}
+.edition-title i,
+.edition-bar i {
+  font-style: normal;
+}
+.edition-title a {
+  transition: transform 0.3s;
+}
+.edition-title a:hover {
+  transform: translateY(-4px);
+}
+.sample .edition {
+  font-size: clamp(16px, 1.5cqw, 22px);
+  height: clamp(470px, 59cqw, 780px);
+}
+.sample .edition-title > :last-child {
+  min-height: 44px;
+}
+.sample .edition-bar b {
+  font-size: clamp(28px, 3cqw, 47px);
+}
+.sample .edition :focus-visible {
+  outline: 3px double currentColor;
+}
+.sample .sector-picks {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.sector-picks button {
+  background: transparent;
+  color: inherit;
+  padding: 0.65em 0.9em;
+  min-height: 44px;
+  border: 1px solid;
+  line-height: 1.2;
+}
+.sector-picks button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sector-picks button[aria-pressed='true'] {
+  background: var(--c);
+  color: var(--b);
+  border-color: var(--c);
+}
+.sample output {
+  min-width: 0;
+}
+.sample .home-types,
+.sample .wedding-plan,
+.sample .clinic-plan,
+.sample .practice,
+.sample .site-log {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+/* Nara */
+.sample-nara {
+  --c: #183b28;
+  --b: #f4f3e8;
+}
+.cover-nara {
+  color: #fcfff2;
+  background: #183b28;
+}
+.cover-nara .edition-photo:after,
+.cover-pilar .edition-photo:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(165deg, #0a1b15a6, transparent 42%), linear-gradient(20deg, #0b2116d9, transparent 69%);
+}
+.cover-nara .edition-bar {
+  border-bottom: 1px solid #fff8;
+}
+.cover-nara .edition-bar > :last-child {
+  border: none;
+}
+.cover-nara .edition-bar b:before {
+  content: '';
+  display: inline-block;
+  border: 1px solid;
+  border-radius: 100% 0;
+  width: 0.74em;
+  height: 0.74em;
+  margin-right: 0.3em;
+  box-shadow: inset 0.3em 0 #d9eca2;
+}
+.cover-nara .edition-title :is(h1, strong) {
+  font: 400 8.6cqw/0.94 var(--body);
+  letter-spacing: -0.07em;
+}
+.cover-nara em {
+  font-style: normal;
+}
+.cover-nara .edition-title > :last-child {
+  background: #ddf2a2;
+  color: #123621;
+  border-radius: 2px;
+}
+.nara-index {
+  bottom: 10%;
+  right: 5%;
+  font: 1.25em monospace;
+}
+.sample-nara h2 {
+  font-family: var(--body);
+  letter-spacing: -0.05em;
+}
+.home-types output,
+.home-types output span {
+  display: block;
+}
+.home-types output {
+  margin-top: 1.7em;
+  padding-top: 1.5em;
+  border-top: 1px solid;
+}
+.home-types output b {
+  display: block;
+  font-size: 1.3em;
+  margin-bottom: 0.4em;
+}
+.home-plan {
+  background: #e1ebc8;
+  padding: 4%;
+  text-align: center;
+  font: 14px monospace;
+}
+.home-plan svg {
+  display: block;
+  width: 100%;
+  margin-bottom: 1em;
+}
+.home-story {
+  background: #183b28;
+  color: #f4f3e8;
+}
+/* Sesaat */
+.sample-sesaat {
+  --b: #fcf3e5;
+  --c: #6b1822;
+}
+.cover-sesaat {
+  color: #6b1822;
+  background: #fcf3e5;
+}
+.cover-sesaat .edition-bar b {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 4.8cqw;
+}
+.cover-sesaat .edition-photo {
+  inset: 16% 5% 9% 46%;
+  rotate: 3deg;
+  border: 1.4cqw solid #fffcf4;
+  box-shadow: 0 0.4cqw 1.5cqw #582d2924;
+}
+.cover-sesaat .edition-photo img {
+  object-position: 51% center;
+}
+.paper-print {
+  bottom: 3%;
+  right: 39%;
+  width: 22%;
+  height: 30%;
+  rotate: -9deg;
+  border: 0.9cqw solid white;
+  box-shadow: 0 0.7cqw 1.5cqw #37202033;
+}
+.cover-sesaat .edition-title {
+  bottom: 24%;
+  max-width: 41%;
+}
+.cover-sesaat .edition-title :is(h1, strong) {
+  font-size: 7.65cqw;
+  margin: 0.22em 0 0.25em;
+}
+.cover-sesaat .edition-title > :last-child {
+  padding: 0.72em 0;
+  border-bottom: 1px solid;
+  gap: 1.6em;
+}
+.sample-sesaat h2,
+.sample-praba h2 {
+  font:
+    400 clamp(40px, 5.2cqw, 80px)/1.02 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+}
+.sample-sesaat h2 {
+  font-style: italic;
+}
+.wedding-plan output {
+  border: 1px solid;
+  padding: 8%;
+  outline: 1px solid;
+  outline-offset: 5px;
+}
+.wedding-plan output b {
+  font:
+    italic 1.65em Georgia,
+    serif;
+  display: block;
+  text-align: center;
+  margin-bottom: 1em;
+}
+.wedding-plan output span {
+  display: flex;
+  gap: 2em;
+  padding: 0.6em 0;
+  border-top: 1px solid #6b182244;
+}
+.wedding-plan output i {
+  font-family: Georgia, serif;
+}
+.wedding-story {
+  background: #591a20;
+  color: #fff5e6;
+}
+.sample .wedding-story {
+  gap: 2em 5%;
+  padding-block: 6%;
+}
+.wedding-story h2 {
+  grid-column: 1/-1;
+  text-align: center;
+}
+.sample .wedding-story img {
+  min-height: 0;
+  height: auto;
+}
+.wedding-story figcaption {
+  margin-top: 0.8em;
+}
+/* Lumi */
+.sample-lumi {
+  --b: #f8f4fb;
+  --c: #392842;
+}
+.cover-lumi {
+  background: #e7dbef;
+  color: #392842;
+}
+.cover-lumi .edition-photo {
+  inset: 12% 5% 6% 51%;
+  border-radius: 50% 50% 5% 5%/42% 42% 4% 4%;
+}
+.cover-lumi .edition-bar b {
+  font: 400 4.6cqw/0.9 var(--body);
+  letter-spacing: -0.09em;
+}
+.cover-lumi .edition-bar i {
+  font-size: 0.78em;
+  margin-right: 0.2em;
+}
+.cover-lumi .edition-title {
+  bottom: 22%;
+}
+.cover-lumi .edition-title :is(h1, strong) {
+  font: 400 8.25cqw/1 var(--body);
+  letter-spacing: -0.065em;
+}
+.cover-lumi .edition-title em {
+  font-family: Georgia, serif;
+}
+.cover-lumi .edition-title > :last-child,
+.sample-lumi button {
+  border-radius: 80px;
+}
+.cover-lumi .edition-title > :last-child {
+  background: #392842;
+  color: #faf6ff;
+}
+.sample-lumi h2 {
+  font-family: var(--body);
+  letter-spacing: -0.04em;
+}
+.clinic-book {
+  padding: 7%;
+  background: #ede2f6;
+  border-radius: 30px;
+}
+.clinic-book .sector-picks {
+  margin-bottom: 1em;
+}
+.clinic-book button {
+  flex: 1;
+  font-size: 0.92em;
+  padding-inline: 0.45em;
+}
+.clinic-book output {
+  display: block;
+  border-top: 1px solid #39284244;
+  padding-top: 1em;
+  text-align: center;
+}
+.sample .clinic-story img {
+  border-radius: 90px 5px;
+}
+/* Pilar */
+.sample-pilar {
+  --b: #1e2121;
+  --c: #ffd72c;
+}
+.cover-pilar {
+  background: #1e2121;
+  color: #fff;
+}
+.cover-pilar .edition-photo:after {
+  background:
+    linear-gradient(90deg, #141515c2, #14151526), linear-gradient(180deg, #141515a8, transparent 40%);
+}
+.cover-pilar .edition-bar b {
+  background: #ffd72c;
+  color: #151615;
+  padding: 0.2em 0.55em;
+  font: 700 3.2cqw/0.9 var(--display);
+  letter-spacing: -0.02em;
+}
+.cover-pilar .edition-title {
+  bottom: 12%;
+}
+.cover-pilar .edition-title :is(h1, strong) {
+  text-transform: uppercase;
+  font: 700 10cqw/0.86 var(--display);
+  letter-spacing: -0.04em;
+  margin: 0.18em 0 0.28em;
+}
+.cover-pilar em {
+  color: #ffd72c;
+  font-style: normal;
+}
+.cover-pilar .edition-title > :last-child {
+  background: #ffd72c;
+  color: #191911;
+}
+.pillar-stripe {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3%;
+  background: repeating-linear-gradient(-45deg, #ffd72c 0 1cqw, #1e2121 1cqw 2cqw);
+}
+.site-log .sector-picks,
+.practice .sector-picks {
+  flex-direction: column;
+  gap: 0;
+}
+.site-log button,
+.practice button {
+  display: flex;
+  justify-content: space-between;
+  border-width: 1px 0 0;
+  text-align: left;
+}
+.site-log button:after,
+.practice button:after {
+  content: '↗';
+}
+.site-log output b {
+  font: 700 clamp(80px, 10cqw, 150px)/1 var(--display);
+}
+.log-track {
+  display: flex;
+  gap: 6px;
+  margin: 1em 0 2em;
+}
+.log-track i {
+  height: 9px;
+  flex: 1;
+  background: #494c46;
+}
+.log-track i.filled {
+  background: var(--c);
+}
+.site-log output strong {
+  font: 700 2em var(--display);
+  text-transform: uppercase;
+}
+.site-log p,
+.site-finish p {
+  color: #fff;
+}
+.sample .site-finish {
+  padding: 0;
+  gap: 0;
+}
+.site-finish > div {
+  padding: 12%;
+}
+/* Praba */
+.sample-praba {
+  --c: #142740;
+  --b: #faf8f0;
+}
+.cover-praba {
+  color: #fff9eb;
+  background: #142740;
+}
+.cover-praba .edition-bar {
+  border-bottom: 1px solid #dec79780;
+}
+.cover-praba .edition-bar b {
+  font:
+    400 2.8cqw Georgia,
+    serif;
+  color: #f5dcaa;
+}
+.cover-praba .edition-photo {
+  inset: 14% 0 0 57%;
+}
+.cover-praba .edition-title {
+  bottom: 21%;
+}
+.cover-praba .edition-title > span {
+  color: #e2c992;
+}
+.cover-praba .edition-title :is(h1, strong) {
+  font:
+    400 7.1cqw/1.05 Georgia,
+    serif;
+}
+.cover-praba .edition-title > :last-child {
+  border: 1px solid #e2c992;
+  color: #fbe6ba;
+}
+.practice output {
+  background: #142740;
+  color: #fcf5e7;
+  padding: 10%;
+  border-top: 5px solid #d0b97f;
+}
+.practice output b {
+  font:
+    400 1.85em Georgia,
+    serif;
+  display: block;
+  margin: 1em 0;
+}
+.law-office {
+  background: #eee7d7;
+}
+
+@media (max-width: 800px) {
+  .sample .home-types,
+  .sample .wedding-plan,
+  .sample .clinic-plan,
+  .sample .practice,
+  .sample .site-log {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sample .edition-bar {
+    height: 15%;
+  }
+  .sample .edition {
+    font-size: clamp(14px, 2.4cqw, 18px);
+  }
+  .sample .edition-title > span {
+    font-size: 0.77em;
+  }
+  .sample .cover-sesaat .edition-title {
+    bottom: 30%;
+  }
+  .sample .edition-bar b {
+    font-size: clamp(26px, 5.5cqw, 42px);
+  }
+  .sample .site-finish > div {
+    padding: 8%;
+  }
+  .sample .wedding-story {
+    padding-block: 10%;
+  }
+  .site-log output {
+    min-height: 310px;
+  }
+  .sample .sector-picks button {
+    font-size: 16px;
+  }
+}
+@media (max-width: 560px) {
+  .sample .edition {
+    height: clamp(484px, 133cqw, 640px);
+  }
+  .sample .edition-bar {
+    height: 13%;
+  }
+  .sample .edition-title {
+    left: 6%;
+  }
+  .sample .edition-title :is(h1, strong) {
+    font-size: 13cqw;
+  }
+  .sample .cover-nara .edition-photo img {
+    object-position: 56% center;
+  }
+  .sample .cover-nara .edition-title {
+    bottom: 8%;
+  }
+  .sample .nara-index {
+    font-size: 0.9em;
+  }
+  .sample .cover-sesaat .edition-photo {
+    inset: 14% 7% 39% 19%;
+  }
+  .sample .paper-print {
+    width: 28%;
+    height: 20%;
+    bottom: 33%;
+    right: 68%;
+  }
+  .sample .cover-sesaat .edition-title {
+    inset: auto 5% 4%;
+    text-align: center;
+    max-width: none;
+  }
+  .sample .cover-sesaat .edition-title :is(h1, strong) {
+    font-size: 10.1cqw;
+    margin: 0.15em 0 0.04em;
+  }
+  .sample .cover-sesaat .edition-title em {
+    display: inline;
+  }
+  .sample .cover-sesaat .edition-title > span {
+    font-size: 10px;
+  }
+  .sample .cover-sesaat .edition-bar b,
+  .sample .cover-lumi .edition-bar b {
+    font-size: 36px;
+  }
+  .sample .cover-lumi .edition-photo {
+    inset: 14% 8% 35%;
+    border-radius: 50% 50% 2% 2%/80% 80% 3% 3%;
+  }
+  .sample .cover-lumi .edition-title,
+  .sample .cover-praba .edition-title {
+    bottom: 4%;
+    right: 5%;
+  }
+  .sample .cover-lumi .edition-title :is(h1, strong),
+  .sample .cover-praba .edition-title :is(h1, strong) {
+    font-size: 9.7cqw;
+    margin: 0.23em 0 0.42em;
+  }
+  .sample .cover-lumi em,
+  .sample .cover-praba em {
+    display: inline;
+  }
+  .sample .cover-praba .edition-photo {
+    inset: 13% 0 37%;
+  }
+  .sample .cover-pilar .edition-title :is(h1, strong) {
+    font-size: 16cqw;
+  }
+  .sample .cover-pilar .edition-photo img {
+    object-position: 62% center;
+  }
+  .sample .clinic-book {
+    padding: 6% 4%;
+  }
+  .sample .clinic-book button {
+    font-size: 14px;
+  }
+  .sample .sector-picks {
+    gap: 5px;
+  }
+  .sample .home-types button,
+  .sample .wedding-plan button {
+    padding-inline: 0.67em;
+  }
+  .sample .wedding-story h2 {
+    font-size: 38px;
+  }
+  .sample .wedding-plan output span {
+    gap: 1.3em;
+  }
+  .sample .edition-bar > :last-child {
+    font-size: 14px;
+  }
+  .practice output {
+    padding: 8%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sample .edition-photo img {
+    animation: edition-reveal 1.5s ease-out both;
+  }
+  .sample .edition-title {
+    animation: title-reveal 0.7s ease-out both;
+  }
+  .sample .edition-photo {
+    overflow: hidden;
+  }
+  @keyframes edition-reveal {
+    from {
+      transform: scale(1.06);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @keyframes title-reveal {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+    to {
+      opacity: 1;
+      translate: 0;
+    }
+  }
+}

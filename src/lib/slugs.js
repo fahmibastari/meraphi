@@ -2,6 +2,11 @@
 // so the language switch, canonical, hreflang, sitemap and internal links all read the same table.
 // Changing a published address needs a permanent redirect in next.config.mjs.
 export const SLUGS={
+ 'concepts':{en:'concepts',id:'katalog'},
+ ...Object.fromEntries(['nara','sesaat','pilar','lumi','praba','laju','nadi','timur','sumi','raut'].map(id=>['concepts/'+id,{en:'concepts/'+id,id:'katalog/'+id}])),
+ 'concepts/sela':{en:'concepts/sela',id:'katalog/sela'},
+ 'concepts/lintas':{en:'concepts/lintas',id:'katalog/lintas'},
+ 'concepts/takar':{en:'concepts/takar',id:'katalog/takar'},
  'services/website':{en:'services/website-development',id:'services/pembuatan-website'},
  'services/custom-app':{en:'services/custom-web-applications',id:'services/pembuatan-aplikasi-custom'},
  'services/process':{en:'services/business-process-digitalisation',id:'services/digitalisasi-bisnis'},
