@@ -1,13 +1,12 @@
 'use client';
 import{useEffect,useRef}from'react';
-import{copy}from'../lib/content';
 import{scrub,clamp,ease,mix}from'../lib/scrub';
 
 // SPORTA seen by everyone who uses it: each role's screen swims past, rests in the middle, then makes room
 // for the next. LENGTH is the scroll per role, in screens. The stylesheet holds the still version.
 const LENGTH=.88,REST=.13;
-export default function SportaLane({locale,shots}){
- const t=copy[locale].lane,root=useRef(null);
+export default function SportaLane({locale,t,shots}){
+ const root=useRef(null);
  useEffect(()=>{
   const track=root.current,stage=track.firstElementChild,list=stage.querySelector('ol'),items=[...list.children],rope=stage.querySelector('.lane-rope'),last=items.length-1;let W,H,centres;
   return scrub({stage,

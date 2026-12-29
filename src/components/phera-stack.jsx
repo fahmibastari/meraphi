@@ -1,13 +1,12 @@
 'use client';
 import{useEffect,useRef}from'react';
-import{copy}from'../lib/content';
 import{scrub,clamp,ease}from'../lib/scrub';
 
 // Phera taken apart: the screens tilt into a stack, the top one lifts away to show the next while its
 // name lights up, and the stack closes again. Units are screens of scroll. The stylesheet holds the open, still version.
 const OPEN=.4,STEP=.42,CLOSE=.4;
-export default function PheraStack({locale,shots}){
- const t=copy[locale].stack,root=useRef(null);
+export default function PheraStack({t,shots}){
+ const root=useRef(null);
  useEffect(()=>{
   const track=root.current,stage=track.firstElementChild,pile=stage.querySelector('.stack-pile'),layers=[...pile.children],names=[...stage.querySelectorAll('li')],end=OPEN+STEP*layers.length;let H;
   return scrub({stage,

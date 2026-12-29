@@ -11,9 +11,9 @@
 .film-hero,.film-caption{pointer-events:none;visibility:hidden}
 .film-hero{position:absolute;inset:0;visibility:visible;opacity:var(--in,1)}
 .film-hero a,.film-end a{pointer-events:auto}
-.film-hero h1{position:absolute;left:0;right:0;top:3svh;text-align:center;font-size:min(32.5vw,50svh);line-height:.9;letter-spacing:-.035em;transform:translateY(calc(var(--rise,0)*30%))}
+.film-wordmark{position:absolute;max-width:none;font-family:var(--display);font-weight:700;left:0;right:0;top:3svh;text-align:center;font-size:min(32.5vw,50svh);line-height:.9;letter-spacing:-.035em;transform:translateY(calc(var(--rise,0)*30%))}
 .film-hero-copy{position:absolute;left:var(--pad);top:51svh;width:min(400px,41vw)}
-.film-hero-copy>p{max-width:min(370px,34vw);font-size:23px;line-height:1.45;margin-bottom:26px}
+.film-hero-copy>h1{font-family:var(--body);font-weight:400;letter-spacing:0;max-width:min(370px,34vw);font-size:23px;line-height:1.45;margin-bottom:26px}
 .film-link{font-size:16px;border-bottom:1px solid currentColor;padding-block:6px 3px}
 .film-link:focus-visible{outline-color:currentColor}
 .film-caption{position:absolute;left:var(--pad);right:var(--pad)}
@@ -34,9 +34,9 @@
  .film-tile.film-lead,.film-tile.film-pair{--k:min(88vw,44svh)}
  .film-tile.film-lead{left:6vw;top:53svh}
  .film-tile.film-pair{left:auto;right:-6vw;top:73svh}
- .film-hero h1{font-size:33vw;top:2svh}
+ .film-wordmark{font-size:33vw;top:2svh}
  .film-hero-copy{top:calc(2svh + 33vw);width:auto;right:var(--pad);max-width:480px}
- .film-hero-copy>p{max-width:none;font-size:21px;margin-bottom:22px}
+ .film-hero-copy>h1{max-width:none;font-size:21px;margin-bottom:22px}
  .film-caption-1,.film-caption-2,.film-caption-3,.film-end{display:block;top:auto;bottom:6svh;right:var(--pad);width:auto;transform:none}
  .film-caption h2,.film-caption-1 h2,.film-end h2{font-size:min(15.4vw,10.5svh)}
  .film-caption>p,.film-caption-1>p{margin-top:14px;font-size:18px}
@@ -47,10 +47,10 @@
 @media(max-width:720px){.film{margin-top:0}.film-hero-copy .button,.film-end .button{font-size:15px;padding:12px 15px;gap:14px}.film-hero-copy .actions,.film-end .actions{gap:18px}.film-link,.film-end .inline-link{font-size:15px;padding-block:9px}.film-end .inline-link{gap:12px}}
 @media(max-width:400px){.film-end .button{font-size:14px;padding:11px 12px;gap:8px}.film-end .actions{gap:14px}.film-end .inline-link{font-size:14px;gap:8px}}
 @media(max-height:520px) and (min-aspect-ratio:1/1){
- .film-hero h1{font-size:36svh}
+ .film-wordmark{font-size:36svh}
  .film-hero-copy{top:37svh;width:40vw}
- .film-hero-copy>p,.film-caption>p{font-size:16px;line-height:1.4}
- .film-hero-copy>p{margin-bottom:12px}
+ .film-hero-copy>h1,.film-caption>p{font-size:16px;line-height:1.4}
+ .film-hero-copy>h1{margin-bottom:12px}
  .film-end h2{font-size:min(7vw,15svh)}
  .film-end>p{margin-block:10px 14px}
  .film-hero-copy .button,.film-end .button{font-size:14px;padding:10px 12px;gap:10px}

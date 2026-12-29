@@ -142,7 +142,7 @@ main:has(>.next-project)+.site-footer{border-top:0}
  @keyframes title-up{from{clip-path:inset(0 0 100% 0);translate:0 .42em}to{clip-path:inset(-10% -5%);translate:0 0}}
  @keyframes copy-up{from{opacity:0;translate:0 22px}}
  @keyframes screen-up{from{translate:0 46svh}}
- .page-masthead h1,.project-name-line h1,.film-hero h1{animation:title-up .95s cubic-bezier(.16,.8,.2,1) .08s backwards}
+ .page-masthead h1,.project-name-line h1,.film-wordmark{animation:title-up .95s cubic-bezier(.16,.8,.2,1) .08s backwards}
  .page-masthead .page-intro,.project-intro,.film-hero-copy{animation:copy-up .8s cubic-bezier(.16,.8,.2,1) .4s backwards}
  .film-lead,.film-pair{animation:screen-up 1.15s cubic-bezier(.16,.8,.2,1) .15s backwards}
  .film-pair{animation-delay:.27s}

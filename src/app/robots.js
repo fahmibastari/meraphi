@@ -1,4 +1,5 @@
-import{origin}from'../lib/routes';
+import{origin,isPreview}from'../lib/routes';
 export const dynamic='force-static';
 // The staff portal and JSON endpoints are private (also noindex); keep crawlers on the public site.
-export default function robots(){return{rules:{userAgent:'*',allow:'/',disallow:['/internal/','/api/']},...(origin?{sitemap:origin+'/sitemap.xml',host:origin}:{})};}
+// Preview deployments are closed completely.
+export default function robots(){return isPreview?{rules:{userAgent:'*',disallow:'/'}}:{rules:{userAgent:'*',allow:'/',disallow:['/internal/','/api/']},...(origin?{sitemap:origin+'/sitemap.xml',host:origin}:{})};}

@@ -1,6 +1,6 @@
 'use client';
 import{useEffect,useRef}from'react';
-import{copy,pathFor}from'../lib/content';
+import{pathFor}from'../lib/slugs';
 import{sources}from'../lib/pictures';
 import{scrub,clamp,ease,mix}from'../lib/scrub';
 
@@ -52,8 +52,8 @@ const WINDOWS=[[-2,-1,.12,.6],[.72,1.05,1.45,1.75],[2.05,2.35,2.75,3.05],[3.35,3
 
 const PAIR=['phera','sporta'];
 
-export default function PullBack({locale,projects}){
- const t=copy[locale],film=t.film,root=useRef(null);
+export default function PullBack({locale,projects,t}){
+ const film=t.film,root=useRef(null);
  useEffect(()=>{
   const track=root.current,stage=track.firstElementChild,panel=stage.querySelector('.film-panel'),wall=stage.querySelector('.film-wall'),tiles=[...stage.querySelectorAll('.film-tile')],scenes=[...stage.querySelectorAll('[data-scene]')],lead=tiles.find(el=>el.dataset.id==='phera');
   let W,H,hero,shots,portrait,rest;
@@ -90,8 +90,8 @@ export default function PullBack({locale,projects}){
  },[]);
  return <section className="film wide" ref={root}><div className="film-stage">
   <div className="film-panel" aria-hidden="true"/>
-  <div className="film-wall" aria-hidden="true">{projects.map(p=><a key={p.id} data-id={p.id} className={'film-tile'+(p.id==='phera'?' film-lead':p.id==='sporta'?' film-pair':'')} href={pathFor(locale,'work/'+p.id)} tabIndex={-1} data-morph="" draggable="false"><img {...sources(p.image,PAIR.includes(p.id)?'(max-aspect-ratio:1/1) 88vw, 46vw':'(max-aspect-ratio:1/1) 56vw, 30vw')} width={p.image.width} height={p.image.height} alt="" fetchPriority={PAIR.includes(p.id)?'high':'low'} decoding="async" draggable="false"/></a>)}</div>
-  <div className="film-hero" data-scene=""><h1>MERAPHI</h1><div className="film-hero-copy"><p>{t.hero}</p><div className="actions"><a className="button button-cream" href={pathFor(locale,'contact')}>{t.discuss}<span aria-hidden="true">↗︎</span></a><a className="film-link" href={pathFor(locale,'work')}>{t.explore}</a></div></div></div>
+  <div className="film-wall" aria-hidden="true">{projects.map(p=><a key={p.id} data-id={p.id} className={'film-tile'+(p.id==='phera'?' film-lead':p.id==='sporta'?' film-pair':'')} href={pathFor(locale,'work/'+p.id)} tabIndex={-1} data-morph="" draggable="false"><img {...sources(p.image,PAIR.includes(p.id)?'(max-aspect-ratio:1/1) 88vw, 46vw':'(max-aspect-ratio:1/1) 56vw, 30vw')} width={p.image.width} height={p.image.height} alt={p.name} fetchPriority={PAIR.includes(p.id)?'high':'low'} decoding="async" draggable="false"/></a>)}</div>
+  <div className="film-hero" data-scene=""><p className="film-wordmark">MERAPHI</p><div className="film-hero-copy"><h1>{t.hero}</h1><div className="actions"><a className="button button-cream" href={pathFor(locale,'contact')}>{t.discuss}<span aria-hidden="true">↗︎</span></a><a className="film-link" href={pathFor(locale,'work')}>{t.explore}</a></div></div></div>
   {film.scenes.map(([title,body],n)=><div key={title} className={'film-caption film-caption-'+(n+1)} data-scene=""><h2><span>{title.replace('{n}',projects.length)}</span></h2><p>{body}</p></div>)}
   <div className="film-caption film-end" data-scene=""><h2><span>{film.end}</span></h2><p>{film.endBody}</p><div className="actions"><a className="button button-brick" href={pathFor(locale,'contact')}>{t.discuss}<span aria-hidden="true">↗︎</span></a><a className="inline-link" href={pathFor(locale,'work')}>{t.allWork}<span aria-hidden="true">↗︎</span></a></div></div>
  </div></section>;

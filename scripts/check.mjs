@@ -5,10 +5,15 @@ import assert from 'node:assert/strict';
 import { readdirSync, existsSync, writeFileSync } from 'node:fs';
 import { resolve, join, relative } from 'node:path';
 import { projects } from '../src/lib/projects.js';
-import { copy, pathFor, routeNames } from '../src/lib/content.js';
+import { copy, pathFor } from '../src/lib/content.js';
+import { routes } from '../src/lib/routes.js';
+import { detailPages, detailLabels } from '../src/lib/pages.js';
+import { articles, insightsHub } from '../src/lib/insights.js';
+import { coreSeo, projectSeo } from '../src/lib/seo.js';
+import { analyticsText } from '../src/lib/analytics.js';
 
 const root = resolve(import.meta.dirname, '..'), base = process.env.PREVIEW_URL || 'http://127.0.0.1:4180';
-const routes = ['', ...routeNames, ...projects.map(p => 'work/' + p.id)], results = [];
+const results = [];
 const check = (id, ok) => { assert.ok(ok, id); results.push(id); };
 const walk = p => readdirSync(p, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(p, e.name)) : [join(p, e.name)]);
 const get = async path => { const r = await fetch(base + path, { redirect: 'manual' }); return { status: r.status, headers: r.headers, text: await r.text() }; };
@@ -33,7 +38,9 @@ for (const [path, from] of assets) { const r = await fetch(base + path, { method
 for (const file of walk(join(root, 'public'))) check('public-file:' + relative(root, file), !/(^|[\/\\])(internal|node_modules|\.env[^\/\\]*|AGENTS\.md|\.data)([\/\\]|$)/.test(relative(join(root, 'public'), file)));
 for (const p of projects) for (const locale of ['en', 'id']) for (const field of ['summary', 'title', 'context', 'contribution', 'scope', 'note', 'role', 'type']) check('translation:' + p.id + ':' + locale + ':' + field, Boolean(p[field][locale]?.length));
 function shape(value) { if (Array.isArray(value)) return value.map(shape); if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map(k => [k, shape(value[k])])); return typeof value; }
-check('copy-language-parity', JSON.stringify(shape(copy.en)) === JSON.stringify(shape(copy.id)));
+for (const [name, v] of Object.entries({ copy, coreSeo, insightsHub, detailLabels, analyticsText, ...detailPages, ...articles, ...projectSeo })) check('language-parity:' + name, JSON.stringify(shape(v.en)) === JSON.stringify(shape(v.id)));
+check('project-seo-complete', projects.every(p => projectSeo[p.id]));
+check('formOptions-cover-areas', Object.values(detailPages).every(p => copy.en.formOptions[p.area] && copy.id.formOptions[p.area]));
 const missing = await get('/page-that-is-not-here/');
 check('custom-404', missing.status === 404 && missing.text.includes('Meraphi'));
 check('social-preview', existsSync(join(root, 'public/images/meraphi-social.png')));
