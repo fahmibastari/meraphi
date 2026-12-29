@@ -4,7 +4,7 @@ import{useEffect}from'react';
 // view transition, declared in motion.css). Browsers without support simply open the page.
 export default function Motion(){
  useEffect(()=>{
-  const all=()=>document.querySelectorAll('[data-morph],.project-cover');
+  const all=()=>document.querySelectorAll('[data-morph],.project-cover,.sample>:first-child');
   const click=e=>{
    if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
    const link=e.target.closest?.('a'),picture=link?.matches('[data-morph]')?link:link?.querySelector('[data-morph]');if(!picture)return;

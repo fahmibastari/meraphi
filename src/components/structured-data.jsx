@@ -1,21 +1,21 @@
 import{origin,absolute,breadcrumbs}from'../lib/routes';
-import{contactEmail,copy}from'../lib/content';
+import{contactEmail,mapsUrl,copy}from'../lib/content';
 import{pathFor}from'../lib/slugs';
 import{detailPages}from'../lib/pages';
 import{articles,isPublished}from'../lib/insights';
-// JSON-LD. Only facts that are visible on the page itself; no ratings, reviews or addresses.
+// JSON-LD. Only facts that are visible on the site; no ratings or reviews, and never a street address.
 export function JsonLd({data}){return <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(data).replace(/</g,'\\u003c')}}/>;}
 const studio=()=>({'@type':'Organization','@id':origin+'/#organization',name:'Meraphi',url:origin+'/'});
 export function SiteSchema({locale}){
  if(!origin)return null;
  return <JsonLd data={{'@context':'https://schema.org','@graph':[
-  {...studio(),logo:origin+'/apple-touch-icon.png',email:contactEmail,areaServed:'ID',
+  {...studio(),alternateName:'Meraphi Software Studio',address:{'@type':'PostalAddress',addressLocality:'Bandar Lampung',addressRegion:'Lampung',addressCountry:'ID'},sameAs:[mapsUrl],logo:origin+'/apple-touch-icon.png',email:contactEmail,areaServed:'ID',
    founder:{'@type':'Person',name:'Fahmi Bastari',url:'https://fahmibastari.online/',sameAs:['https://www.linkedin.com/in/fahmibastari/']}},
   {'@type':'WebSite','@id':origin+'/#website',name:'Meraphi',url:origin+pathFor(locale,''),inLanguage:locale==='id'?'id-ID':'en',publisher:{'@id':origin+'/#organization'}}]}}/>;
 }
 function service(locale,route){
  const p=detailPages[route],t=p[locale];
- return{'@type':'Service',name:t.name,description:t.seo[1],url:absolute(pathFor(locale,route)),provider:studio(),areaServed:{'@type':'Country',name:'Indonesia'}};
+ return{'@type':'Service',name:t.name,description:t.seo[1],url:absolute(pathFor(locale,route)),provider:studio(),areaServed:p.type==='location'?{'@type':'AdministrativeArea',name:'Lampung, Indonesia'}:{'@type':'Country',name:'Indonesia'}};
 }
 function software(locale,route){
  const p=detailPages[route],t=p[locale],phera=p.project==='phera';

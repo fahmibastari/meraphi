@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { sectors, collection, moods, moodFor, additions } from './collection'
 import { StudioHero } from './studio'
 import { SectorHero } from './sectors'
@@ -62,10 +62,14 @@ export function DemoSave({ code, id }) {
 export function Gallery({ id, links, contact }) {
   const { saved, save } = useBookmarks()
   const [key, setKey] = useState('all')
+  const list = useRef(null)
   useEffect(() => {
     const restore = () => {
       const hash = window.location.hash.slice(1)
-      setKey(Object.hasOwn(sectors, hash) || Object.hasOwn(moods, hash) || hash === 'saved' ? hash : 'all')
+      const known = Object.hasOwn(sectors, hash) || Object.hasOwn(moods, hash) || hash === 'saved'
+      setKey(known ? hash : 'all')
+      // The opening scene comes first on the page, so a shared filter has to bring the visitor to the list.
+      if (known) requestAnimationFrame(() => list.current?.scrollIntoView())
     }
     restore()
     window.addEventListener('hashchange', restore)
@@ -84,7 +88,7 @@ export function Gallery({ id, links, contact }) {
     .map((c) => c.name)
     .join(', ')
   return (
-    <section className="catalog-list" aria-label={id ? 'Katalog konsep website' : 'Website concept catalog'}>
+    <section className="catalog-list" id="list" ref={list} aria-label={id ? 'Katalog konsep website' : 'Website concept catalog'}>
       <div className="catalog-filter" role="group" aria-label={id ? 'Pilih sektor' : 'Select a sector'}>
         <label className="sector-select">
           <span>{id ? 'Sektor' : 'Sector'}</span>
@@ -106,7 +110,7 @@ export function Gallery({ id, links, contact }) {
         </label>
         <div className="mood-strip" role="group" aria-label={id ? 'Gaya visual' : 'Visual style'}>
           {Object.entries({ all: sectors.all, ...moods }).map(([mood, text]) => (
-            <button key={mood} aria-pressed={key === mood} onClick={() => filter(mood)}>
+            <button key={mood} id={mood === 'all' ? undefined : mood} aria-pressed={key === mood} onClick={() => filter(mood)}>
               {text[+id]}
               <sup>{mood === 'all' ? collection.length : text[2].length}</sup>
             </button>
@@ -150,7 +154,7 @@ export function Gallery({ id, links, contact }) {
                 href={href}
                 {...(swim ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               >
-                <div className="catalog-window" aria-hidden="true">
+                <div className="catalog-window" aria-hidden="true" data-morph={swim ? undefined : ''}>
                   {swim ? (
                     <img
                       loading="lazy"

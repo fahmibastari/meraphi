@@ -73,7 +73,11 @@ function Products({locale}) {
   <ContactStrip locale={locale}/>
  </Shell>;
 }
-function Services({locale}){const t=copy[locale];return <Shell locale={locale} route="services"><Masthead locale={locale} page="services"/><section className="service-detail-list"><ServicesIndex locale={locale} full/></section><section className="reel wide"><div className="reel-stage"><h2>{t.processTitle}</h2><ol>{t.process.map(([title,desc],i)=><li key={title}><span aria-hidden="true">{i+1}</span><h3>{title}</h3><p>{desc}</p></li>)}</ol><div className="reel-line" aria-hidden="true"/></div></section><section className="reel-note"><p>{t.scopeNote}</p><a className="inline-link" href={pathFor(locale,'pricing')}>{t.pricing.servicesLink}<span aria-hidden="true">↗︎</span></a></section><SolutionRows locale={locale} keys={solutionKeys}/><ContactStrip locale={locale}/></Shell>;}
+function Services({locale}){const t=copy[locale];return <Shell locale={locale} route="services"><Masthead locale={locale} page="services"/><section className="service-detail-list"><ServicesIndex locale={locale} full/></section><section className="reel wide"><div className="reel-stage"><h2>{t.processTitle}</h2><ol>{t.process.map(([title,desc],i)=><li key={title}><span aria-hidden="true">{i+1}</span><h3>{title}</h3><p>{desc}</p></li>)}</ol><div className="reel-line" aria-hidden="true"/></div></section><section className="reel-note"><p>{t.scopeNote}</p><a className="inline-link" href={pathFor(locale,'pricing')}>{t.pricing.servicesLink}<span aria-hidden="true">↗︎</span></a></section><SolutionRows locale={locale} title={detailLabels[locale].solutionsLead} keys={solutionKeys} short/><ContactStrip locale={locale}/></Shell>;}
+function Solutions({locale}){
+ const l=detailLabels[locale],group=name=>solutionKeys.filter(key=>detailPages[key].group===name);
+ return <Shell locale={locale} route="solutions"><Masthead locale={locale} page="solutions"/><SolutionRows locale={locale} title={l.byIndustry} keys={group('industry')}/><SolutionRows locale={locale} title={l.byWork} keys={group('work')}/><ContactStrip locale={locale}/></Shell>;
+}
 function Studio({locale}){
  const t=copy[locale];
  return <Shell locale={locale} route="studio">
@@ -105,7 +109,7 @@ export function SitePage({locale='en',route=''}){
  if(detailPages[route])return <DetailPage locale={locale} route={route}/>;
  if(route==='insights')return <InsightsPage locale={locale}/>;
  if(route.startsWith('work/')){const p=projects.find(p=>p.id===route.slice(5));return p?<Project locale={locale} project={p}/>:null;}
- const pages={work:Work,products:Products,services:Services,studio:Studio,contact:Contact,privacy:Privacy},Page=pages[route];return Page?<Page locale={locale}/>:null;
+ const pages={work:Work,products:Products,services:Services,solutions:Solutions,studio:Studio,contact:Contact,privacy:Privacy},Page=pages[route];return Page?<Page locale={locale}/>:null;
 }
 
 // Starting prices from the published snapshot only. Never internal rates, costs, margins or drafts.

@@ -27,8 +27,16 @@ Favorit hanya menyimpan ID konsep pada localStorage meraphi.concepts. Saat penyi
 
 Untuk membagikan sektor gunakan akhiran #property, #wedding, #building, #clinic, #law, #hotel, #freight, #coffee, #swim, #garage, #scent, #tour, #dining atau #furniture. Filter gaya memakai #cinematic, #soft, #editorial, #bold atau #playful. Memilih gaya akan menghapus filter sektor dan sebaliknya.
 
+## Gerak saat digulir
+
+Halaman katalog dibuka dengan adegan terbang melewati website: lima konsep, satu untuk tiap gaya, berhenti di depan pengunjung lalu berjejer menjadi pilihan gaya. Tautan "Langsung ke semua konsep" melewatinya, dan alamat dengan akhiran filter langsung menuju daftar. Demo dibuka dengan sampul yang bergerak sesuai isinya, lalu ditutup dengan penjelasan konsep dan pratinjau demo berikutnya.
+
+Kode ada di src/concepts/flight.jsx dan cinema.css. Panjang adegan (LENGTH) harus cocok dengan tinggi .flight di cinema.css. Dengan pengaturan gerak dikurangi, tanpa JavaScript, atau browser tanpa scroll timeline, halaman tampil diam dan lengkap.
+
+Tujuan, fitur, judul pencarian dan tautan layanan tiap demo ada di src/concepts/briefs.js. Gambar pratinjau media sosial dibuat dengan node scripts/concept-og.mjs saat build produksi berjalan di port 4180.
+
 ## Perluasan
 
 1. Tambah nama, sektor, satu grup gaya di moods, dan deskripsi dua bahasa di src/concepts/collection.js. Pertahankan ID yang sudah terbit agar favorit dan tautan lama tetap berfungsi. Lima konsep terbaru terdaftar di additions dan memakai studio.jsx serta studio.css.
-2. Untuk demo baru, daftarkan slug EN dan ID di src/lib/slugs.js. Hubungkan tampilan pembuka dan simulasi di src/concepts/sectors.jsx dan src/concepts/pages.jsx. Gunakan komponen hero yang sama untuk pratinjau dan demo. Batasi gaya ke komponen di src/concepts/sectors.css. Tiga konsep awal dan galeri ada di showcase.jsx dan catalog.css.
+2. Untuk demo baru, isi src/concepts/briefs.js, buat gambar pratinjaunya, lalu daftarkan slug EN dan ID di src/lib/slugs.js. Hubungkan tampilan pembuka dan simulasi di src/concepts/sectors.jsx dan src/concepts/pages.jsx. Gunakan komponen hero yang sama untuk pratinjau dan demo. Batasi gaya ke komponen di src/concepts/sectors.css. Tiga konsep awal dan galeri ada di showcase.jsx dan catalog.css.
 3. Periksa metadata, sitemap, tampilan desktop dan ponsel, serta alur ke formulir tanpa mengirim pesan. Jalankan npm test, npm run build, lalu node scripts/catalog-check.mjs dengan Chromium Playwright tersedia atau BROWSER_BIN mengarah ke Chromium lokal. Bukti pengujian tersimpan di internal/catalog dan tidak dipublikasikan.

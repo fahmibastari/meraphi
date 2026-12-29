@@ -13,6 +13,14 @@
 | `services/mobile` | `/services/mobile-app-development/` | `/id/services/pembuatan-aplikasi-mobile/` |
 | `solutions/field` | `/solutions/field-data-collection/` | `/id/solutions/pencatatan-lapangan/` |
 | `solutions/roastery` | `/solutions/coffee-roastery/` | `/id/solutions/roastery-kopi/` |
+| `solutions` | `/solutions/` | `/id/solutions/` |
+| `services/maintenance` | `/services/website-maintenance/` | `/id/services/maintenance-website/` |
+| `solutions/pos` | `/solutions/custom-pos/` | `/id/solutions/aplikasi-kasir-custom/` |
+| `solutions/coffee` | `/solutions/coffee-shop/` | `/id/solutions/coffee-shop/` |
+| `solutions/sports` | `/solutions/sports-club/` | `/id/solutions/klub-olahraga/` |
+| `solutions/logistics` | `/solutions/logistics/` | `/id/solutions/logistik/` |
+| `solutions/hotel` | `/solutions/hotel/` | `/id/solutions/hotel/` |
+| `locations/lampung` | `/locations/lampung/` | `/id/lokasi/lampung/` |
 | `products` | `/products/` | `/id/products/` |
 | `products/phera` | `/products/phera-pos/` | `/id/products/phera-pos/` |
 | `products/sporta` | `/products/sporta/` | `/id/products/sporta/` |
@@ -20,7 +28,7 @@
 | `pricing`, `studio`, `contact`, `privacy` | sama | `/id/…` |
 | `insights`, `insights/<artikel>` | hanya jika terbit | hanya jika terbit |
 
-Semua alamat lama tetap. Tidak ada URL yang dipindah, jadi tidak ada redirect konten baru. `/solutions/` dan `/id/solutions/` mengarah sementara (307) ke halaman layanan karena hub solusi belum dibuat.
+Semua alamat lama tetap. Tidak ada URL yang dipindah, jadi tidak ada redirect konten baru. Pengalihan sementara (307) dari `/solutions/` sudah dicabut karena hub solusi sekarang ada.
 
 ## Satu sumber untuk semua sinyal
 
@@ -51,7 +59,7 @@ Semua alamat lama tetap. Tidak ada URL yang dipindah, jadi tidak ada redirect ko
 ## Tautan internal
 
 - Beranda: baris layanan menuju halaman detail; kartu produk menuju halaman produk.
-- Hub layanan: setiap layanan menuju detail, studi kasus dan harga; bagian solusi menautkan dua halaman solusi.
+- Hub layanan: setiap layanan menuju detail, studi kasus dan harga; bagian solusi menautkan semua solusi dan hub `/solutions/`. Hub mengelompokkan menurut bidang usaha dan jenis pekerjaan. Halaman Lampung ditautkan dari footer; demo katalog menautkan layanan dan bidang usahanya.
 - Halaman detail: breadcrumb, dua studi kasus, harga, halaman terkait, kontak dengan konteks.
 - Studi kasus: tautan ke layanan atau solusi yang didukungnya. Eksperimen tidak dipaksakan punya tautan layanan.
 

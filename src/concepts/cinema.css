@@ -1,0 +1,152 @@
+/* Scroll scenes of the catalog. Everything outside the motion query is the still version, which also
+   serves browsers without scroll timelines, without JavaScript, or with reduced motion. */
+.flight { position: relative; }
+.flight-stage { padding-inline: var(--side); }
+.flight-sky, .flight-scene, .flight-end { display: none; }
+.flight-opening { display: grid; grid-template-columns: 1fr 29%; gap: 4%; align-items: end; padding: clamp(44px, 5vw, 76px) 0 3.2vw; }
+.flight-opening h1 { font: 700 clamp(60px, 8.55vw, 128px)/0.9 var(--display); letter-spacing: -0.04em; }
+.flight-opening h1 span { color: var(--brick); }
+.flight-opening p { line-height: 1.4; font-size: clamp(17px, 1.4vw, 20px); }
+.flight-skip { display: none; }
+.catalog-list { scroll-margin-top: 20px; }
+
+/* Concept notes and the next demo, under each fictional website. */
+.concept-brief { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 100px; padding-block: 70px; }
+.concept-brief h2 { font-size: clamp(38px, 4.2vw, 60px); }
+.concept-brief > div > p { margin-top: 22px; font-size: 20px; line-height: 1.5; }
+.concept-brief ul { list-style: none; margin: 0 0 28px; padding: 0; font-size: 19px; }
+.concept-brief li { border-top: 1px solid var(--line); padding: 14px 0; margin: 0; }
+.concept-brief li:first-child { border-color: var(--ink); }
+.next-demo { display: grid; grid-template-columns: 0.72fr 1fr; align-items: center; gap: 5vw; padding: 80px var(--side); background: var(--ink); color: var(--ivory); overflow: clip; }
+.next-demo > div strong { display: block; font: 700 clamp(52px, 7.4vw, 118px)/0.92 var(--display); letter-spacing: -0.035em; margin: 18px 0 26px; }
+.next-demo > div em { font-style: normal; font-size: 17px; border-bottom: 1px solid; padding-bottom: 5px; }
+.next-demo .page-label { color: inherit; }
+.next-demo figure { container-type: inline-size; aspect-ratio: 1.6; overflow: hidden; border-radius: 3px; }
+main:has(> .next-demo) + .site-footer { border-top: 0; }
+@media (max-width: 800px) {
+  .flight-opening { grid-template-columns: 1fr; gap: 22px; }
+  .flight-opening h1 { font-size: 15.4vw; }
+  .concept-brief, .next-demo { grid-template-columns: 1fr; }
+  .concept-brief { padding-block: 48px; gap: 30px; }
+  .next-demo { padding-block: 48px 56px; gap: 34px; }
+  .next-demo figure { order: -1; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .flight { height: 610vh; height: 610svh; }
+  .flight-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; overflow: hidden; --pad: max(var(--gutter), 4.4vw); background: var(--ivory); }
+  .flight-sky { display: block; position: absolute; inset: 0; }
+  .flight-window { position: absolute; left: 0; top: 0; display: none; width: min(26vw, 44svh); aspect-ratio: 1.6; container-type: inline-size; overflow: hidden; border-radius: 3px; background: var(--paper); will-change: transform; }
+  .flight-window.is-lead { width: min(51vw, 118svh); }
+  .flight-window.is-near { width: min(40vw, 70svh); }
+  .flight-window > img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+  .flight-opening, .flight-scene, .flight-end { position: absolute; z-index: 200; pointer-events: none; opacity: var(--in, 0); }
+  .flight-stage a { pointer-events: auto; }
+  .flight-opening { --in: 1; display: block; left: var(--pad); top: 7svh; width: 46vw; padding: 0; transform-origin: 0 40%; transform: scale(calc(1 + var(--near, 0) * 0.9)); }
+  .flight-opening h1 { font-size: min(17.6vw, 33svh); line-height: 0.83; width: min-content; text-transform: uppercase; animation: title-up 0.95s cubic-bezier(0.16, 0.8, 0.2, 1) 0.08s backwards; }
+  .flight-opening > div { margin-top: 4svh; max-width: 390px; animation: copy-up 0.8s cubic-bezier(0.16, 0.8, 0.2, 1) 0.4s backwards; }
+  .flight-skip { display: inline-flex; margin-top: 22px; }
+  .flight.is-live .flight-sky { animation: sky-in 0.9s ease-out backwards; }
+  @keyframes sky-in { from { opacity: 0; scale: 0.86; } }
+
+  .flight-scene { display: block; top: 50%; width: min(36vw, 560px); left: var(--pad); transform: translateY(-50%); }
+  .flight-scene:is(.scene-2, .scene-4) { left: calc(50% + 8vw); }
+  .flight-scene h2 { overflow: hidden; font-size: min(8.7vw, 20svh); line-height: 0.95; padding-block: 0.04em; text-transform: uppercase; }
+  .flight-scene h2 > span { display: block; transform: translateY(calc(var(--rise, 1) * 108%)); }
+  .flight-scene p { font-size: clamp(18px, 1.55vw, 24px); line-height: 1.4; margin: 2.4svh 0 3.4svh; max-width: 21em; }
+  .flight-scene .inline-link:hover { color: inherit; border-bottom-width: 2px; }
+  :is(.scene-1, .scene-4) { color: var(--ivory); }
+  :is(.scene-1, .scene-4) :focus-visible { outline-color: currentColor; }
+
+  .flight-end { display: block; inset: 0 var(--pad); display: flex; flex-direction: column; justify-content: center; gap: 6svh; }
+  .flight-end h2 { font-size: min(9.4vw, 21svh); line-height: 0.92; text-align: center; text-wrap: balance; }
+  .flight-pick { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.8vw; }
+  .flight-pick i { display: block; aspect-ratio: 1.6; margin-bottom: 14px; }
+  .flight-pick b { display: block; font: 700 clamp(24px, 2.3vw, 36px)/1 var(--display); }
+  .flight-pick span { font-size: 15px; color: var(--muted); }
+  .flight-pick a:hover b { color: var(--brick); }
+
+  @media (max-aspect-ratio: 1/1) {
+    .flight-window { width: 46vw; }
+    .flight-window.is-near { width: 78vw; }
+    .flight-window.is-lead { width: min(88vw, 72svh); }
+    .flight-opening { top: 4svh; width: calc(100% - var(--pad) * 2); transform: scale(calc(1 + var(--near, 0) * 0.25)); }
+    .flight-opening h1 { font-size: min(25vw, 17svh); }
+    .flight-opening > div { margin-top: 2.4svh; max-width: 340px; }
+    .flight-opening p { font-size: 17px; }
+    .flight-skip { margin-top: 12px; }
+    .flight-scene, .flight-scene:is(.scene-2, .scene-4) { left: var(--pad); width: calc(100% - var(--pad) * 2); top: 60%; transform: none; }
+    .flight-scene:is(.scene-2, .scene-4) { top: 12%; }
+    .flight-scene h2 { font-size: min(21vw, 13svh); }
+    .flight-scene p { font-size: 18px; margin: 1.4svh 0 2svh; }
+    .flight-end { justify-content: space-evenly; gap: 2svh; padding-block: 3svh; }
+    .flight-end h2 { font-size: min(14.5vw, 9svh); text-align: left; }
+    .flight-pick { grid-template-columns: 1fr; gap: 1.5svh; }
+    .flight-pick a { display: grid; grid-template-columns: min(38vw, 19.5svh) 1fr; column-gap: 20px; align-content: center; }
+    .flight-pick i { grid-row: 1 / 3; margin: 0; }
+    .flight-pick b { align-self: end; font-size: 28px; }
+  }
+
+  /* A demo opens behind a curtain: its cover stays in place while the next part slides over it, and each
+     cover moves in the way its subject does. */
+  @supports (animation-timeline: scroll()) {
+    .sample > :is(.concept-hero, .atelier, .edition) { position: sticky; top: 58px; max-height: calc(100svh - 58px); }
+    .sample > :is(section, footer) { position: relative; z-index: 1; }
+    :where(.sample > section, .sample > footer) { background-color: var(--b); }
+    .sample :is(.at-image, .edition-photo, .concept-photo) > img { animation: cover-in linear both; animation-timeline: scroll(root); animation-range: 0 90svh; }
+    @keyframes cover-in { from { scale: 1; } to { scale: 1.16; } }
+    .sample > :is(.concept-hero, .atelier, .edition) :is(.at-copy, .edition-title, .concept-headline) { animation: copy-away linear both; animation-timeline: scroll(root); animation-range: 12svh 82svh; }
+    @keyframes copy-away { to { translate: 0 -7cqw; opacity: 0; } }
+
+    /* Laju pulls away. */
+    .sample .at-laju .at-image img { animation-name: drive; }
+    @keyframes drive { from { scale: 1.04; } to { scale: 1.3; translate: -13% 3%; } }
+    .sample .at-laju .at-copy { animation-name: speed-away; }
+    @keyframes speed-away { to { translate: -34cqw 0; skew: 0deg; opacity: 0; } }
+    /* Nadi: the bottle's light spreads over the paper. */
+    .sample .at-nadi .at-image { animation: spread linear both; animation-timeline: scroll(root); animation-range: 8svh 80svh; }
+    @keyframes spread { to { left: 0; } }
+    /* Timur: from night to sunrise. */
+    .sample .at-timur .at-image img { animation-name: sunrise; }
+    @keyframes sunrise { from { filter: brightness(0.62) saturate(0.7); scale: 1.12; } to { filter: brightness(1.18) saturate(1.1); scale: 1; } }
+    .sample .at-timur .at-compass span { animation: turn linear both; animation-timeline: scroll(root); animation-range: 0 90svh; }
+    @keyframes turn { to { rotate: 205deg; } }
+    /* Sumi: the embers catch. */
+    .sample .at-sumi .at-image img { animation-name: embers; }
+    @keyframes embers { from { filter: brightness(0.78); transform-origin: 80% 80%; scale: 1.02; } to { filter: brightness(1.35) saturate(1.2); transform-origin: 80% 80%; scale: 1.3; } }
+    /* Raut and Takar: the picture's shape opens. */
+    .sample .at-raut .at-image { animation: corner-open linear both; animation-timeline: scroll(root); animation-range: 8svh 80svh; }
+    @keyframes corner-open { to { left: 0; border-radius: 0; } }
+    .sample .hero-takar .concept-photo { animation: cup-open linear both; animation-timeline: scroll(root); animation-range: 8svh 80svh; }
+    @keyframes cup-open { to { inset: 0; width: 100%; height: 100%; border-radius: 0; } }
+    .sample .roast-seal { animation: roll linear both; animation-timeline: scroll(root); animation-range: 0 90svh; }
+    @keyframes roll { to { rotate: 320deg; } }
+    /* Sesaat: the prints straighten and part. */
+    .sample .cover-sesaat .edition-photo { animation: print-straight linear both; animation-timeline: scroll(root); animation-range: 0 80svh; }
+    @keyframes print-straight { to { rotate: 0deg; scale: 1.14; translate: -5% 2%; } }
+    .sample .cover-sesaat .paper-print { animation: print-part linear both; animation-timeline: scroll(root); animation-range: 0 80svh; }
+    @keyframes print-part { to { rotate: -22deg; translate: -70% -18%; } }
+    /* Pilar: up the building. */
+    .sample .cover-pilar .edition-photo img { animation-name: lift; }
+    @keyframes lift { from { scale: 1.2; translate: 0 -8%; } to { scale: 1.2; translate: 0 8%; } }
+    /* Lintas drives off along its route. */
+    .sample .hero-lintas .concept-photo img { animation-name: haul; }
+    @keyframes haul { from { scale: 1.02; } to { scale: 1.16; translate: 14% 0; } }
+    .sample .manifest i:after { animation: route linear both; animation-timeline: scroll(root); animation-range: 0 80svh; }
+    @keyframes route { from { right: 100%; } to { right: 0; } }
+
+    .sample section#story > img { animation: open-picture linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+    .sample section > div, .sample section > output { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+    .next-demo figure { animation: open-picture linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .next-demo > div strong, .concept-brief h2 { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+
+    .catalog-window { animation: open-picture linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+    .teaser-prints img:nth-child(1) { animation: fan-left linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+    .teaser-prints img:nth-child(3) { animation: fan-right linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+    @keyframes fan-left { from { translate: 88% 0; rotate: 10deg; } to { translate: 0; rotate: 0deg; } }
+    @keyframes fan-right { from { translate: -88% 0; rotate: -12deg; } to { translate: 0; rotate: 0deg; } }
+  }
+  /* The clicked picture becomes the cover of the demo it opens. */
+  .sample > :is(.concept-hero, .atelier, .edition) { view-transition-name: project-cover; }
+}

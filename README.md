@@ -66,7 +66,7 @@ Repository lokal memakai identitas khusus folder: `fahmibastari` / `fahmibastari
 
 ## SEO
 
-Rencana ada di `docs/MERAPHI_SEO_MASTERPLAN.md`. Mulai dari `docs/seo/STATUS.md` untuk progres dan tindakan pemilik, lalu `docs/seo/QA_AND_RELEASE.md` sebelum merilis. Penghitungan kunjungan nonaktif sampai `UMAMI_SRC` dan `UMAMI_WEBSITE_ID` diisi; lihat `docs/seo/ANALYTICS_TRACKING.md`.
+Rencana ada di `docs/MERAPHI_SEO_MASTERPLAN.md` dan `docs/MERAPHI_SEO_KEYWORD_MASTERPLAN.md`. Mulai dari `docs/seo/STATUS.md` untuk progres dan tindakan pemilik, lalu `docs/seo/QA_AND_RELEASE.md` sebelum merilis. Penghitungan kunjungan nonaktif sampai `UMAMI_SRC` dan `UMAMI_WEBSITE_ID` diisi; lihat `docs/seo/ANALYTICS_TRACKING.md`.
 
 ## Vercel nanti
 

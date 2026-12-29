@@ -1,5 +1,6 @@
 import{copy}from'./content.js';
-import{catalogRoutes,demoSeo}from'../concepts/collection.js';
+import{catalogRoutes,localDemos}from'../concepts/collection.js';
+import{demoSeo}from'../concepts/briefs.js';
 import{routeNames,pathFor}from'./slugs.js';
 import{projects}from'./projects.js';
 import{coreSeo,projectSeo}from'./seo.js';
@@ -15,8 +16,9 @@ export const origin=process.env.SITE_URL?.replace(/\/$/,'')||(process.env.VERCEL
 // Vercel preview deployments stay out of search results.
 export const isPreview=Boolean(process.env.VERCEL_ENV)&&process.env.VERCEL_ENV!=='production';
 export const absolute=path=>origin?origin+path:path;
+const conceptOf=route=>localDemos.find(c=>route==='concepts/'+c.id);
 function seoFor(locale,route){
- if(catalogRoutes.includes(route))return demoSeo(locale,route);
+ if(catalogRoutes.includes(route))return demoSeo(locale,route,conceptOf(route));
  if(route==='insights')return insightsHub[locale].seo;
  if(articles[route])return articles[route][locale].seo;
  if(detailPages[route])return detailPages[route][locale].seo;
@@ -25,6 +27,7 @@ function seoFor(locale,route){
 }
 // Social pictures are made by scripts/og-images.mjs from the project covers.
 function socialImage(locale,route){
+ if(conceptOf(route))return{url:'/images/og/concept-'+conceptOf(route).id+'.jpg',alt:conceptOf(route).name+' / '+(locale==='id'?'Konsep website fiktif oleh Meraphi':'Fictional website concept by Meraphi')};
  const id=route.startsWith('work/')?route.slice(5):detailPages[route]?.cover;
  return id?{url:'/images/og/'+id+(id==='phera'?'-'+locale:'')+'.jpg',alt:projects.find(p=>p.id===id).name+' / Meraphi'}:{url:'/images/meraphi-social.png',alt:'Meraphi / Websites, products and working systems'};
 }
@@ -40,8 +43,9 @@ export function pageMetadata(locale,route=''){
 /** [label, path|null] from the section hub to the page itself. The hub is null when it does not exist yet. */
 export function breadcrumbs(locale,route){
  const l=detailLabels[locale],[section]=route.split('/');
- const name=detailPages[route]?.[locale].name??articles[route]?.[locale].name??projects.find(p=>'work/'+p.id===route)?.name;
- // Solutions have no hub of their own; the services page lists them.
- const hub=section==='solutions'?'services':section;
+ const name=detailPages[route]?.[locale].name??articles[route]?.[locale].name??projects.find(p=>'work/'+p.id===route)?.name??conceptOf(route)?.name;
+ // Location pages describe the services on offer there.
+ const hub=section==='locations'?'services':section;
+ if(hub==='concepts')return[[copy[locale].nav.concepts,pathFor(locale,hub)],[name,pathFor(locale,route)]];
  return[[copy[locale].page[hub]?.[0]&&hub!=='work'?copy[locale].page[hub][0]:l[hub],pathFor(locale,hub)],[name,pathFor(locale,route)]];
 }

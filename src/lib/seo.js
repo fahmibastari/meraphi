@@ -3,20 +3,22 @@
 // Targets per page are recorded in docs/seo/KEYWORD_MAP.md; keep one main intent per address.
 export const coreSeo={
  en:{
-  '':['Business Websites, Custom Apps & Internal Tools','Meraphi is an independent software studio in Indonesia building business websites, custom web and mobile applications, and internal tools around the way your team works.'],
+  '':['Business Websites, Custom Apps & Internal Tools','Meraphi is a software studio in Bandar Lampung, Indonesia. We build business websites, custom web and mobile applications, and internal tools around how your team works.'],
   work:['Website, App & Operations Projects','Company website concepts, operational systems, mobile apps and studio products. Each case study states the role, the scope and what was built.'],
   products:['SPORTA & Phera: Software for Swim Clubs and Cafés','Two products by Meraphi: SPORTA manages a swimming club’s schedules, attendance and payments, and Phera is an offline point of sale for a single café.'],
   services:['Website & Custom Application Development Services','Company websites, custom web applications, mobile apps, API integration and process digitalisation, with the scope agreed in writing before the build.'],
+  solutions:['Website & Software Solutions by Industry','Websites and custom systems for coffee shops, sports clubs, logistics, hotels, cashiers, roasteries and field teams, with concepts and case studies you can open.'],
   pricing:['Website & Application Development Pricing','Starting prices in rupiah for websites, custom applications, integrations and maintenance, with what each one includes and leaves out.'],
   studio:['About the Studio & Fahmi Bastari','Meraphi is an independent software studio founded by Fahmi Bastari, a full-stack developer working on business websites, web platforms, mobile apps and operational tools.'],
   contact:['Discuss a Website or Application Project','Tell Meraphi what you are making, who will use it and what needs to change. The message goes straight to the studio.'],
   privacy:['Privacy','How this site, the contact flow and client projects handle personal information.'],
  },
  id:{
-  '':['Jasa Pembuatan Website, Aplikasi & Sistem Bisnis','Meraphi mengembangkan website perusahaan, aplikasi custom, aplikasi mobile dan sistem internal mengikuti cara kerja usahamu. Studio software independen di Indonesia.'],
+  '':['Jasa Pembuatan Website, Aplikasi & Sistem Bisnis','Meraphi mengembangkan website perusahaan, aplikasi custom, aplikasi mobile dan sistem internal mengikuti cara kerja usahamu. Software studio di Bandar Lampung.'],
   work:['Portofolio Website, Aplikasi & Sistem Operasional','Konsep website perusahaan, sistem operasional, aplikasi mobile dan produk studio. Setiap studi kasus menjelaskan peran, cakupan dan yang dikerjakan.'],
   products:['SPORTA & Phera: Aplikasi Klub Renang dan Kasir Kedai','Dua produk Meraphi: SPORTA untuk jadwal, absensi dan pembayaran klub renang, serta Phera, aplikasi kasir offline untuk satu kedai.'],
   services:['Jasa Pembuatan Website & Aplikasi Custom','Website perusahaan, aplikasi web custom, aplikasi mobile, integrasi API dan digitalisasi proses bisnis. Cakupan disepakati tertulis sebelum pengerjaan.'],
+  solutions:['Solusi Website & Aplikasi per Bidang Usaha','Website dan aplikasi custom untuk coffee shop, klub olahraga, logistik, hotel, kasir, roastery dan tim lapangan, lengkap dengan konsep dan studi kasusnya.'],
   pricing:['Harga Pembuatan Website, Aplikasi & Sistem Bisnis','Harga mulai pembuatan website, aplikasi custom, integrasi dan maintenance dalam rupiah, lengkap dengan yang termasuk dan tidak termasuk.'],
   studio:['Tentang Studio & Fahmi Bastari','Meraphi adalah studio software independen yang didirikan Fahmi Bastari, developer full-stack untuk website usaha, platform web, aplikasi mobile dan tools operasional.'],
   contact:['Konsultasi Proyek Website atau Aplikasi','Ceritakan yang ingin dibuat, siapa yang memakai dan apa yang perlu berubah. Pesannya langsung masuk ke studio.'],
@@ -42,8 +44,8 @@ export const projectSeo={
 
 // Service or solution pages a case study supports. Experiments without a matching offer stay unlinked.
 export const relatedPages={
- sporta:['products/sporta','services/custom-app'],trigon:['services/website'],phera:['products/phera','services/custom-app'],
- 'sinar-sakti-sampoerna':['services/website'],'gjls-concept':['services/website','services/api'],
- flamboys:['solutions/roastery','services/mobile'],sicater:['solutions/field','services/mobile'],magicpin:['services/mobile'],
- '2watuju':['services/website'],digivass:['solutions/field','services/mobile'],ubmstorage:['services/website'],
+ sporta:['products/sporta','solutions/sports'],trigon:['solutions/sports','services/website'],phera:['products/phera','solutions/pos'],
+ 'sinar-sakti-sampoerna':['solutions/logistics','services/website'],'gjls-concept':['services/website','services/api'],
+ flamboys:['solutions/roastery','locations/lampung'],sicater:['solutions/field','services/mobile'],magicpin:['services/mobile'],
+ '2watuju':['services/website'],digivass:['solutions/field','services/mobile'],ubmstorage:['services/website','locations/lampung'],
 };

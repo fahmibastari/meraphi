@@ -24,7 +24,9 @@ check('robots-names-sitemap', robots.text.includes('Sitemap: ' + site + '/sitema
 check('sitemap-complete', entries.length === routes.length * 2 && ['en', 'id'].every(l => routes.every(r => entries.some(e => e.loc === site + pathFor(l, r)))));
 check('sitemap-clean', entries.every(e => e.loc.startsWith(site + '/') && e.loc.endsWith('/') && !/[?#]|\/internal|\/api\//.test(e.loc)) && new Set(entries.map(e => e.loc)).size === entries.length);
 
-const pages = new Map(await Promise.all(entries.map(async e => [e.loc, { ...e, ...await get(path(e.loc)) }])));
+// Twelve at a time, so a busy computer does not drop connections.
+const pages = new Map();
+for (let i = 0; i < entries.length; i += 12) for (const p of await Promise.all(entries.slice(i, i + 12).map(async e => [e.loc, { ...e, ...await get(path(e.loc)) }]))) pages.set(...p);
 const seen = { title: new Map(), description: new Map(), h1: new Map() }, linked = new Map(), images = new Set();
 for (const [url, p] of pages) {
   const at = path(url), head = p.text.split('</head>')[0], locale = at === '/id/' || at.startsWith('/id/') ? 'id' : 'en';
@@ -58,7 +60,7 @@ for (const [url, p] of pages) {
   if (at.replace('/id/', '/').split('/').length > 3) {
     const crumb = nodes.find(n => n['@type'] === 'BreadcrumbList')?.itemListElement ?? [];
     check('breadcrumb:' + at, crumb.length === 2 && crumb[1].item === url && pages.has(crumb[0].item));
-    if (/\/(services|solutions)\//.test(at)) check('service-schema:' + at, nodes.some(n => n['@type'] === 'Service' && n.url === url && n.provider.name === 'Meraphi'));
+    if (/\/(services|solutions|locations|lokasi)\//.test(at)) check('service-schema:' + at, nodes.some(n => n['@type'] === 'Service' && n.url === url && n.provider.name === 'Meraphi'));
     if (/\/products\//.test(at)) check('product-schema:' + at, nodes.some(n => n['@type'] === 'SoftwareApplication' && n.url === url && (!n.offers || body.includes(new Intl.NumberFormat(locale === 'id' ? 'id-ID' : 'en-US').format(n.offers.price)))));
   }
   check('no-invented-ratings:' + at, !/AggregateRating|"Review"|streetAddress/.test(JSON.stringify(nodes)));
@@ -69,7 +71,7 @@ const emptyPrices = new Set();
 await Promise.all([...linked].map(async ([to, uses]) => {
   const p = pages.get(to);
   if (!p) { const r = await get(path(to)); check('link:' + path(to), r.status === 200, r.status + ' from ' + uses[0].from); return; }
-  for (const u of uses) if (u.hash && u.hash !== '#main') { const id = decodeURIComponent(u.hash.slice(1)); if (p.ids.has(id)) continue; if (/^pricing-(website|application|integration|design|support)$/.test(id)) emptyPrices.add(id); else check('anchor:' + path(to) + u.hash, false, 'from ' + u.from); }
+  for (const u of uses) if (u.hash && u.hash !== '#main') { const id = decodeURIComponent(u.hash.slice(1)); if (p.ids.has(id)) continue; if (/^pricing-(website|application|integration|design|support|maintenance)$/.test(id)) emptyPrices.add(id); else check('anchor:' + path(to) + u.hash, false, 'from ' + u.from); }
 }));
 for (const url of pages.keys()) check('not-orphan:' + path(url), (linked.get(url) ?? []).some(u => !u.alternate && u.from !== path(url)));
 for (const image of images) check('og-file:' + image, (await get(image, { method: 'HEAD' })).status === 200);
@@ -79,7 +81,6 @@ const gone = ['/en/', '/id/page-that-is-not-here/', '/services/pembuatan-website
 for (const at of gone) { const r = await get(at); const draft = Object.keys(articles).some(k => ['en', 'id'].some(l => pathFor(l, k) === at)); check('not-public:' + at, r.status === 404 || (draft && process.env.MERAPHI_PREVIEW_DRAFTS === '1' && /<meta name="robots" content="noindex/.test(r.text)), String(r.status)); }
 const query = await get('/id/contact/?service=Uji&area=1&utm_source=x'); check('query-canonical', query.status === 200 && query.text.includes('rel="canonical" href="' + site + '/id/contact/"'));
 const slash = await get('/id/services/pembuatan-website'); check('trailing-slash', slash.status === 308 && slash.headers.get('location').endsWith('/id/services/pembuatan-website/'));
-for (const l of ['', '/id']) { const r = await get(l + '/solutions/'); check('solutions-redirect:' + l, r.status === 307 && r.headers.get('location').includes(l + '/services/')); }
 const portal = await get('/internal/login/'); check('portal-noindex', /noindex/.test(portal.headers.get('x-robots-tag') ?? '')); check('slugs-differ', Object.values(SLUGS).every(s => s.en && s.id));
 
 const result = { status: problems.length ? 'FAIL' : 'PASS', checkedOn: new Date().toISOString(), base, site, pages: pages.size, passed: passed.length, unpublishedPriceCategories: [...emptyPrices].sort(), problems };

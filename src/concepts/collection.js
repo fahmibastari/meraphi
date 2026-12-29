@@ -156,21 +156,3 @@ export const collection = [
 
 export const localDemos = collection.filter((c) => c.sector !== 'swim')
 export const catalogRoutes = ['concepts', ...localDemos.map((c) => 'concepts/' + c.id)]
-export const catalogSeo = {
-  en: [
-    'Company Website Concept Catalog',
-    'Explore interactive company website concepts by industry or visual style. Save your favourites and discuss your selection with Meraphi.',
-  ],
-  id: [
-    'Katalog Konsep Website Perusahaan',
-    'Cari inspirasi website perusahaan berdasarkan sektor atau gaya visual. Coba demonya, simpan favoritmu dan diskusikan pilihanmu dengan Meraphi.',
-  ],
-}
-export function demoSeo(locale, route) {
-  const item = localDemos.find((c) => route === 'concepts/' + c.id)
-  if (!item) return catalogSeo[locale]
-  return [
-    item.name + (locale === 'id' ? ' — Demo website' : ' — Website demo'),
-    locale === 'id' ? item.idText : item.en,
-  ]
-}

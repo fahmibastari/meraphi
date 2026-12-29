@@ -12,13 +12,20 @@ export const SLUGS={
  'services/process':{en:'services/business-process-digitalisation',id:'services/digitalisasi-bisnis'},
  'services/api':{en:'services/api-integration',id:'services/integrasi-api'},
  'services/mobile':{en:'services/mobile-app-development',id:'services/pembuatan-aplikasi-mobile'},
+ 'services/maintenance':{en:'services/website-maintenance',id:'services/maintenance-website'},
+ 'solutions/pos':{en:'solutions/custom-pos',id:'solutions/aplikasi-kasir-custom'},
+ 'solutions/coffee':{en:'solutions/coffee-shop',id:'solutions/coffee-shop'},
+ 'solutions/sports':{en:'solutions/sports-club',id:'solutions/klub-olahraga'},
+ 'solutions/logistics':{en:'solutions/logistics',id:'solutions/logistik'},
+ 'solutions/hotel':{en:'solutions/hotel',id:'solutions/hotel'},
+ 'locations/lampung':{en:'locations/lampung',id:'lokasi/lampung'},
  'solutions/field':{en:'solutions/field-data-collection',id:'solutions/pencatatan-lapangan'},
  'solutions/roastery':{en:'solutions/coffee-roastery',id:'solutions/roastery-kopi'},
  'products/phera':{en:'products/phera-pos',id:'products/phera-pos'},
  'insights/website-cost':{en:'insights/company-website-cost',id:'insights/biaya-pembuatan-website-perusahaan'},
  'insights/excel-to-app':{en:'insights/when-to-replace-spreadsheets',id:'insights/kapan-beralih-dari-excel-ke-aplikasi'},
 };
-export const routeNames=['work','products','services','pricing','studio','contact','privacy'];
+export const routeNames=['work','products','services','solutions','pricing','studio','contact','privacy'];
 /** Public path for a route key. A key may carry a #hash or ?query, which is kept. */
 export function pathFor(locale,route=''){
  const[,key,rest]=/^([^?#]*)(.*)$/.exec(route),clean=key.replace(/^\/+|\/+$/g,'');

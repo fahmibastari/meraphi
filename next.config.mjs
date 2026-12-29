@@ -6,10 +6,6 @@ const nextConfig = {
   poweredByHeader: false,
   experimental: { globalNotFound: true },
   serverExternalPackages: ['@electric-sql/pglite', 'pg'],
-  // Solutions have no hub yet; the services page lists them. Temporary, so the address can be used later.
-  async redirects() {
-    return ['', '/id'].map(prefix => ({ source: prefix + '/solutions/', destination: prefix + '/services/#solutions', permanent: false }));
-  },
   async headers() {
     const privateHeaders = [
       { key: 'Cache-Control', value: 'private, no-store, max-age=0' },

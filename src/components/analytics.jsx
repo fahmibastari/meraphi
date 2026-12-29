@@ -34,7 +34,7 @@ export default function Analytics({src,websiteId,locale,route}){
    Object.assign(script.dataset,{websiteId,excludeSearch:'true',excludeHash:'true',doNotTrack:'true'});
    document.head.append(script);
    // One view event per page load, even when effects run twice in development.
-   if(/^(services|solutions)\//.test(route))track('service_view',{service_id:route});
+   if(/^(services|solutions|locations)\//.test(route))track('service_view',{service_id:route});
    if(route==='pricing')track('pricing_view');
   }
   script.addEventListener('load',flush);

@@ -1,5 +1,7 @@
 # Masterplan SEO: rujukan dan penyesuaian
 
+Masterplan kedua, [`docs/MERAPHI_SEO_KEYWORD_MASTERPLAN.md`](../MERAPHI_SEO_KEYWORD_MASTERPLAN.md), dikerjakan 30 Desember 2026. Hasil dan padanan nama dokumennya ada di `SEO_IMPLEMENTATION_REPORT.md`. Tabel di bawah mencatat keputusan pada masterplan pertama; coffee shop, klub olahraga, logistik dan Lampung sudah dibuka pada masterplan kedua.
+
 Rencana lengkap: [`docs/MERAPHI_SEO_MASTERPLAN.md`](../MERAPHI_SEO_MASTERPLAN.md). File itu tidak disalin supaya hanya ada satu sumber. Penyesuaian yang diambil saat implementasi:
 
 | Rencana | Yang dilakukan | Alasan |

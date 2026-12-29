@@ -6,6 +6,11 @@ import { Gallery, Hero, Stay, Shipping, Coffee, DemoSave } from './showcase'
 import './catalog.css'
 import './sectors.css'
 import './studio.css'
+import './cinema.css'
+import { Flight } from './flight'
+import { briefs } from './briefs'
+import { detailPages } from '../lib/pages'
+import { PageSchema } from '../components/structured-data'
 import { Garage, Fragrance, Trip, Dinner, Chair } from './studio'
 import { Property, Wedding, Clinic, Construction, Law } from './sectors'
 
@@ -39,17 +44,16 @@ export function Catalog({ locale }) {
   }))
   return (
     <Shell locale={locale} route="concepts">
-      <section className="catalog-intro">
-        <h1>
-          {id ? 'KATALOG KONSEP' : 'CONCEPT CATALOG'}
-          <span>.</span>
-        </h1>
-        <p>
-          {id
-            ? 'Coba websitenya seperti pelangganmu. Kalau ada yang cocok, pilih “Bahas konsep” untuk membawanya ke Meraphi.'
-            : 'Try the websites as a customer would. Found a direction you like? Choose “Discuss concept” to bring it to Meraphi.'}
-        </p>
-      </section>
+      <Flight
+        id={id}
+        title={id ? 'KATALOG KONSEP' : 'CONCEPT CATALOG'}
+        intro={
+          id
+            ? 'Contoh desain website untuk 14 bidang usaha. Coba seperti pelangganmu, lalu pilih “Bahas konsep” kalau ada yang cocok.'
+            : 'Website design concepts for 14 lines of business. Try them as a customer would, then choose “Discuss concept” if one fits.'
+        }
+        hrefs={Object.fromEntries(collection.map((item, i) => [item.id, links[i].href]))}
+      />
       <Gallery id={id} links={links} contact={contactLink(locale, '', 0)} />
       <ContactStrip
         locale={locale}
@@ -88,9 +92,11 @@ export function Demo({ locale, route }) {
   const id = locale === 'id'
   const item = localDemos.find((d) => route === 'concepts/' + d.id)
   const Feature = sections[item.id]
+  const brief = briefs[item.id]
   const next = localDemos[(localDemos.indexOf(item) + 1) % localDemos.length]
   return (
     <Shell locale={locale} route={route}>
+      <PageSchema locale={locale} route={route} />
       <div className="demo-rail">
         <a href={pathFor(locale, 'concepts') + '#' + item.id}>← {id ? 'Katalog' : 'Catalog'}</a>
         <span>
@@ -111,12 +117,27 @@ export function Demo({ locale, route }) {
           </span>
         </footer>
       </article>
-      <div className="demo-next">
-        <p>{id ? item.idText : item.en}</p>
-        <a className="inline-link" href={pathFor(locale, 'concepts/' + next.id)}>
-          {id ? 'Berikutnya' : 'Next'} · {next.name} →
-        </a>
-      </div>
+      <section className="concept-brief">
+        <div>
+          <h2>{id ? 'Tentang konsep ini' : 'About this concept'}</h2>
+          <p>{brief.goal[+id]}</p>
+        </div>
+        <div>
+          <ul>
+            {brief.features[+id].map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+          <div className="link-row">
+            {brief.links.map((key) => (
+              <a key={key} className="inline-link" href={pathFor(locale, key)}>
+                {detailPages[key][locale].name}
+                <span aria-hidden="true">↗︎</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
       <ContactStrip
         locale={locale}
         title={id ? 'COCOK UNTUK USAHAMU?' : 'A FIT FOR YOUR BUSINESS?'}
@@ -131,6 +152,16 @@ export function Demo({ locale, route }) {
         }
         href={discuss(locale, item)}
       />
+      <a className="next-demo wide" href={pathFor(locale, 'concepts/' + next.id)}>
+        <div>
+          <span className="page-label">{id ? 'Konsep berikutnya' : 'Next concept'}</span>
+          <strong>{next.name}</strong>
+          <em>{id ? 'Coba demonya' : 'Try the demo'} →</em>
+        </div>
+        <figure data-morph="" aria-hidden="true">
+          <Hero code={next.id} id={id} />
+        </figure>
+      </a>
     </Shell>
   )
 }
