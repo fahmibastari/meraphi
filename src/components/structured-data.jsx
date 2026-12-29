@@ -25,7 +25,7 @@ function software(locale,route){
 function article(locale,route){
  const a=articles[route],t=a[locale];
  return{'@type':'Article',headline:t.name,description:t.seo[1],inLanguage:locale==='id'?'id-ID':'en',mainEntityOfPage:absolute(pathFor(locale,route)),datePublished:a.published,dateModified:a.updated??a.published,image:absolute('/images/meraphi-social.png'),
-  author:a.author==='Meraphi'?studio():{'@type':'Person',name:a.author},publisher:studio()};
+  author:a.author==='Meraphi'?studio():{'@type':'Person',name:a.author,...(a.author==='Fahmi Bastari'?{url:'https://fahmibastari.online/'}:{})},publisher:studio()};
 }
 /** Breadcrumbs for every page below a section, plus the entity the page is about. */
 export function PageSchema({locale,route}){

@@ -11,7 +11,7 @@ Diperbarui 29 Desember 2026. **Pekerjaan SEO dirilis ke production 29 Desember 2
 | 4 Pengukuran | IN PROGRESS: terpasang nonaktif dan diuji dengan pengganti | `ANALYTICS_TRACKING.md`, `npm run check:analytics` | **BLOCKED:** akun Umami dan migrasi database untuk form |
 | 5 Karya, produk, solusi | IN PROGRESS: sudah live | 13 studi kasus, 2 produk, 2 solusi | Tinjauan pemilik; logistik dan travel DEFERRED |
 | 6 Off-page | IN PROGRESS: playbook siap | `OFFPAGE_PLAYBOOK.md` | **BLOCKED:** kelayakan GBP, izin menghubungi pihak lain |
-| 7 Wawasan | IN PROGRESS: sistem siap, 2 artikel draf | `EDITORIAL_CALENDAR.md` | Persetujuan artikel |
+| 7 Wawasan | IN PROGRESS: artikel biaya terbit, artikel Excel masih draf | `EDITORIAL_CALENDAR.md` | Persetujuan artikel Excel |
 | 8 QA dan rilis | IN PROGRESS: dirilis, `check:seo` live lulus | `QA_AND_RELEASE.md` | Kirim sitemap di GSC, Rich Results Test, uji form setelah migrasi |
 
 ## Keputusan yang ditunggu dari pemilik
@@ -23,7 +23,7 @@ Diperbarui 29 Desember 2026. **Pekerjaan SEO dirilis ke production 29 Desember 2
 | 3 | Verifikasi GSC, langkah di `QA_AND_RELEASE.md` | Data query dan indeks |
 | 4 | Memakai Umami atau tidak, dan teks privasinya | Pengukuran |
 | 5 | Notifikasi pesan baru (`ENQUIRY_WEBHOOK_URL`) atau cukup melihat dashboard | Kecepatan membalas |
-| 6 | Dua artikel: setujui, ubah, atau simpan | Bagian Wawasan |
+| 6 | Artikel Excel: setujui, ubah, atau simpan | Artikel kedua |
 | 7 | Bertemu klien langsung atau tidak, dan di kota mana | GBP dan halaman Lampung |
 | 8 | Siapa yang boleh dihubungi untuk tautan | Off-page |
 

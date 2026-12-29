@@ -2,7 +2,7 @@
 
 | Urutan | Topik | Intent | Mendukung | Status | Syarat |
 |---|---|---|---|---|---|
-| 1 | Berapa biaya pembuatan website perusahaan? | Membandingkan biaya | Website, harga | Draf EN + ID siap ditinjau | Persetujuan pemilik |
+| 1 | Berapa biaya pembuatan website perusahaan? | Membandingkan biaya | Website, harga | **Terbit 29 Desember 2026**, EN + ID, penulis Fahmi Bastari | Tinjau data GSC setelah 28 hari |
 | 2 | Kapan beralih dari Excel ke aplikasi? | Sadar masalah | Digitalisasi, aplikasi custom | Draf EN + ID siap ditinjau | Persetujuan pemilik |
 | 3 | POS offline atau online untuk kedai | Evaluasi produk | Phera | Belum ditulis | Fakta produk terbaru |
 | 4 | Company profile atau landing page | Evaluasi | Website | Ditunda | Sudah dijawab FAQ halaman website; tulis hanya jika GSC menunjukkan query tersendiri |

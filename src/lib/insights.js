@@ -4,7 +4,7 @@
 // Blocks: h2, p, ul, table [head, rows], prices [service codes, read live from the published price list].
 // Text may contain [label](target), where target is a route key such as services/website or an https address.
 export const articles={
-'insights/website-cost':{status:'draft',author:'Meraphi',reviewer:null,published:null,updated:null,area:0,related:['services/website','pricing'],
+'insights/website-cost':{status:'published',author:'Fahmi Bastari',reviewer:'Fahmi Bastari',published:'2026-12-29',updated:null,area:0,related:['services/website','pricing'],
  en:{seo:['How Much Does a Company Website Cost in Indonesia?','What a company website costs, what moves the price up or down, the yearly expenses people forget and the questions to ask before comparing quotations.'],
   name:'What a company website costs',h1:'WHAT DOES A\nCOMPANY WEBSITE\nCOST?',intro:'The price depends less on the number of pages than on what has to be prepared. Here is what you pay for, what comes back every year and how to compare two quotations.',
   body:[

@@ -26,7 +26,7 @@ Preview (`next start`) juga memakai port 4180. Development dan preview lokal mem
 
 - Beranda, karya, produk, layanan, harga mulai, studio, kontak dan privasi.
 - Lima halaman layanan, dua halaman solusi (pencatatan lapangan, roastery kopi) dan halaman produk Phera serta SPORTA, masing-masing dalam dua bahasa.
-- Wawasan: dua artikel masih draf dan belum punya alamat publik.
+- Wawasan: artikel biaya website sudah terbit; artikel Excel masih draf dan belum punya alamat publik.
 - Dua produk studio: Phera untuk kedai dan SPORTA untuk manajemen klub renang. Keduanya membuka beranda dengan cover masing-masing, dan halaman Produk memberi tiap produk satu bab dengan susunan yang sama.
 - Tiga belas detail proyek: SPORTA, Trigon Swimming, Phera, PT Sinar Sakti Sampoerna, GJLS Entertainment, Flamboys, SiCater, Magic Pin, 2Watuju, DIGIVASS, World of Booth, DUZZ dan UBM Storage.
 - Semua halaman konten memiliki pasangan Inggris/Indonesia. Pergantian bahasa mempertahankan halaman proyek yang sedang dibuka.

@@ -55,7 +55,7 @@ Studi kasus sengaja tidak memakai kata "jasa" supaya tidak bersaing dengan halam
 | Sumber | Daftar harga yang terbit; angka dibaca langsung dari database | [Batas Excel, Microsoft](https://support.microsoft.com/en-us/office/excel-specifications-and-limits-1672b34d-7043-467e-8e27-269d656771c3), [BBC 2020](https://www.bbc.com/news/technology-54423988) |
 | Pengalaman | Cara Meraphi menyusun cakupan | Flamboys, SiCater |
 | Tautan dan CTA | Layanan website, harga, kontak | Digitalisasi, aplikasi custom, kontak |
-| Penulis / peninjau | Meraphi / belum ada | Meraphi / belum ada |
-| Status | **Draf**, tidak punya alamat publik | **Draf**, tidak punya alamat publik |
+| Penulis / peninjau | Fahmi Bastari / Fahmi Bastari | Meraphi / belum ada |
+| Status | **Terbit** 29 Desember 2026 | **Draf**, tidak punya alamat publik |
 
 Template brief dan alur terbit ada di `EDITORIAL_CALENDAR.md`.
