@@ -25,7 +25,8 @@ Preview (`next start`) juga memakai port 4180. Development dan preview lokal mem
 ## Halaman
 
 - Beranda, karya, produk, layanan, harga mulai, studio, kontak dan privasi.
-- Sebelas detail proyek: Phera, PT Sinar Sakti Sampoerna, GJLS Entertainment, Flamboys, SiCater, Magic Pin, 2Watuju, DIGIVASS, World of Booth, DUZZ dan UBM Storage.
+- Dua produk studio: Phera untuk kedai dan SPORTA untuk manajemen klub renang. Sorotan beranda dan halaman Produk menautkan keduanya.
+- Tiga belas detail proyek: SPORTA, Trigon Swimming, Phera, PT Sinar Sakti Sampoerna, GJLS Entertainment, Flamboys, SiCater, Magic Pin, 2Watuju, DIGIVASS, World of Booth, DUZZ dan UBM Storage.
 - Semua halaman konten memiliki pasangan Inggris/Indonesia. Pergantian bahasa mempertahankan halaman proyek yang sedang dibuka.
 - Filter karya, galeri dengan pembesaran dan keyboard, FAQ, serta menu mobile.
 - Halaman Tentang memperkenalkan Fahmi Bastari sebagai pendiri Meraphi.

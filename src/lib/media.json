@@ -374,5 +374,104 @@
         }
       ]
     }
+  },
+  "sporta": {
+    "cover": {
+      "src": "/images/work/sporta-cover.webp",
+      "width": 1586,
+      "height": 992
+    },
+    "shots": [
+      {
+        "src": "/images/work/sporta-owner-1280.webp",
+        "width": 1280,
+        "height": 900,
+        "caption": {
+          "en": "Club owner workspace",
+          "id": "Ruang kerja pemilik klub"
+        }
+      },
+      {
+        "src": "/images/work/sporta-absensi-1280.webp",
+        "width": 1280,
+        "height": 900,
+        "caption": {
+          "en": "Coach attendance",
+          "id": "Absensi pelatih"
+        }
+      },
+      {
+        "src": "/images/work/sporta-keuangan-1280.webp",
+        "width": 1280,
+        "height": 900,
+        "caption": {
+          "en": "Club financial report",
+          "id": "Rekap keuangan klub"
+        }
+      },
+      {
+        "src": "/images/work/sporta-wali-390.webp",
+        "width": 390,
+        "height": 844,
+        "caption": {
+          "en": "Parent portal on mobile",
+          "id": "Portal wali di ponsel"
+        }
+      }
+    ]
+  },
+  "trigon": {
+    "cover": {
+      "src": "/images/work/trigon-cover.webp",
+      "width": 1586,
+      "height": 992
+    },
+    "shots": [
+      {
+        "src": "/images/work/trigon-arus.webp",
+        "width": 830,
+        "height": 519,
+        "caption": {
+          "en": "Arus concept",
+          "id": "Konsep Arus"
+        }
+      },
+      {
+        "src": "/images/work/trigon-ciprat.webp",
+        "width": 830,
+        "height": 519,
+        "caption": {
+          "en": "Ciprat concept",
+          "id": "Konsep Ciprat"
+        }
+      },
+      {
+        "src": "/images/work/trigon-hening.webp",
+        "width": 830,
+        "height": 519,
+        "caption": {
+          "en": "Hening concept",
+          "id": "Konsep Hening"
+        }
+      },
+      {
+        "src": "/images/work/trigon-jelajah.webp",
+        "width": 830,
+        "height": 519,
+        "caption": {
+          "en": "Jelajah concept",
+          "id": "Konsep Jelajah"
+        }
+      },
+      {
+        "src": "/images/work/trigon-misi.webp",
+        "width": 830,
+        "height": 519,
+        "caption": {
+          "en": "Misi concept",
+          "id": "Konsep Misi"
+        }
+      }
+    ]
   }
 }

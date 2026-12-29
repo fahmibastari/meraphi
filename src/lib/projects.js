@@ -1,4 +1,118 @@
 export const projects=[
+{
+  "id": "sporta",
+  "name": "SPORTA",
+  "category": "product",
+  "year": "2026",
+  "accent": "#06192B",
+  "type": {
+    "en": "Studio product",
+    "id": "Produk studio"
+  },
+  "role": {
+    "en": "Product design and development",
+    "id": "Desain dan pengembangan produk"
+  },
+  "title": {
+    "en": "The club runs together.",
+    "id": "Satu alur untuk kegiatan klub."
+  },
+  "summary": {
+    "en": "Swimming club management connecting schedules, attendance, session packages and payments for owners, coaches and parents.",
+    "id": "Manajemen klub renang yang menghubungkan jadwal, absensi, paket sesi, dan pembayaran untuk pengelola, pelatih, serta orang tua."
+  },
+  "context": {
+    "en": "A swimming club handles recurring classes, changing session balances and payment checks across branches. Coaches need to record attendance while parents need a clear view of their children’s next class and remaining sessions.",
+    "id": "Klub renang mengelola kelas rutin, sisa sesi yang terus berubah, serta pemeriksaan pembayaran di beberapa cabang. Pelatih perlu mencatat kehadiran, sementara orang tua perlu melihat jadwal berikutnya dan sisa sesi anaknya."
+  },
+  "contribution": {
+    "en": "Meraphi designed and built SPORTA across the club workspace, coach attendance and parent portal. The application connects class schedules, leave and rescheduling requests, package renewals, payment review and financial reports, including coach pay. Each role has access to the work it handles, and clubs can use their own name and logo in the installed app.",
+    "id": "Meraphi merancang dan membangun SPORTA, dari ruang kerja pengelola dan absensi pelatih hingga portal wali. Aplikasi menghubungkan jadwal kelas, pengajuan izin dan pindah jadwal, perpanjangan paket, pemeriksaan pembayaran, serta rekap keuangan termasuk gaji pelatih. Setiap peran mendapat akses sesuai tugasnya, dan aplikasi yang dipasang dapat memakai nama serta logo klub."
+  },
+  "scope": {
+    "en": [
+      "Schedules, students, coaches and branches",
+      "Attendance, session packages and parent access",
+      "Payment review, financial reporting and coach pay",
+      "Club branding and installable web app"
+    ],
+    "id": [
+      "Jadwal, murid, pelatih, dan cabang",
+      "Absensi, paket sesi, dan akses wali",
+      "Pemeriksaan pembayaran, rekap keuangan, dan gaji pelatih",
+      "Identitas klub dan aplikasi web yang dapat dipasang"
+    ]
+  },
+  "tech": [
+    "React",
+    "TypeScript",
+    "Vite",
+    "Go",
+    "PostgreSQL",
+    "PWA"
+  ],
+  "note": {
+    "en": "Product screens show simulated club data. SPORTA is offered as a club subscription, with package and pricing confirmed through a quotation.",
+    "id": "Tampilan produk memakai data klub simulasi. SPORTA ditawarkan sebagai langganan klub, dengan paket dan biaya yang dikonfirmasi melalui penawaran."
+  },
+  "url": "https://pakai-sporta.vercel.app/"
+},
+{
+  "id": "trigon",
+  "name": "Trigon Swimming",
+  "category": "websites",
+  "year": "2026",
+  "accent": "#073D91",
+  "type": {
+    "en": "Company profile concepts",
+    "id": "Konsep company profile"
+  },
+  "role": {
+    "en": "Visual direction and front-end development",
+    "id": "Arah visual dan pengembangan front-end"
+  },
+  "title": {
+    "en": "Five ways into the water.",
+    "id": "Lima cara masuk air."
+  },
+  "summary": {
+    "en": "Five company profile proposals for a swimming club, each with its own visual identity and way to explore classes.",
+    "id": "Lima usulan company profile untuk klub renang, masing-masing dengan identitas visual dan cara menjelajahi kelas yang berbeda."
+  },
+  "context": {
+    "en": "The proposal lets Trigon compare five complete website directions around the same club information. Arus, Ciprat, Hening, Jelajah and Misi each offer a different way for prospective students and parents to discover classes, coaches and training areas.",
+    "id": "Proposal ini membantu Trigon membandingkan lima arah website dengan informasi klub yang sama. Arus, Ciprat, Hening, Jelajah, dan Misi menawarkan cara berbeda bagi calon murid serta orang tua untuk mengenal kelas, pelatih, dan wilayah latihan."
+  },
+  "contribution": {
+    "en": "Meraphi developed the five visual directions and responsive Next.js prototypes. Arus follows the lanes, Ciprat uses a family album, Hening presents a quieter editorial story, Jelajah builds a training plan through postcards, and Misi guides visitors through goals with a pixel duck. The proposal also explores five logo directions and interactive swimming-style demonstrations.",
+    "id": "Meraphi mengembangkan lima arah visual dan prototipe Next.js responsif. Arus mengikuti lintasan, Ciprat memakai album keluarga, Hening menyajikan cerita editorial yang tenang, Jelajah menyusun rencana latihan lewat kartu pos, dan Misi memandu pilihan target bersama bebek piksel. Proposal ini juga mengeksplorasi lima arah logo serta peragaan gaya renang interaktif."
+  },
+  "scope": {
+    "en": [
+      "Five visual and logo directions",
+      "Profiles, programmes, coaches and training areas",
+      "Responsive navigation and enquiry journeys",
+      "Interactive swimming-style demonstrations"
+    ],
+    "id": [
+      "Lima arah visual dan logo",
+      "Profil, program, pelatih, dan wilayah latihan",
+      "Navigasi responsif dan alur pertanyaan",
+      "Peragaan gaya renang interaktif"
+    ]
+  },
+  "tech": [
+    "Next.js",
+    "React",
+    "JavaScript",
+    "CSS"
+  ],
+  "note": {
+    "en": "Company profile proposals by Meraphi. The gallery documents the five concepts for review. Club information and imagery follow the proposal materials.",
+    "id": "Usulan company profile oleh Meraphi. Galeri mendokumentasikan kelima konsep untuk ditinjau. Informasi klub dan gambar mengikuti materi proposal."
+  },
+  "demoUrl": "https://trigon-konsep.vercel.app/"
+},
  {id:'phera',name:'PHERA',category:'product',year:'2026',accent:'#7A2E25',type:{en:'Studio product',id:'Produk studio'},role:{en:'Product development',id:'Pengembangan produk'},title:{en:'A local workspace for the coffee counter.',id:'Ruang kerja lokal untuk operasional kedai.'},summary:{en:'Point of sale, ingredients, shifts and reports in one local application for a single café.',id:'Kasir, bahan, shift dan laporan dalam satu aplikasi lokal untuk satu kedai.'},context:{en:'A café needs more than a payment screen. Menu recipes, ingredient records, staff access and the end-of-day handover all belong to the same working day.',id:'Kedai membutuhkan lebih dari layar pembayaran. Resep menu, catatan bahan, akses staf dan penutupan hari merupakan bagian dari operasional yang sama.'},contribution:{en:'Phera brings those workflows into a local Windows host with browser access. Owners create their account, set up the store and manage cashier permissions. Source code, a bundled runtime and offline installation guidance are delivered together.',id:'Phera menghubungkan alur itu melalui komputer host Windows dan akses browser. Owner membuat akun, menyiapkan toko dan mengatur izin kasir. Source code, runtime serta panduan instalasi offline diserahkan dalam satu paket.'},scope:{en:['Menu, ingredients and recipes','Cashier roles and shifts','Local installation and buyer guidance'],id:['Menu, bahan dan resep','Peran kasir dan shift','Instalasi lokal dan panduan pembeli']},tech:['Next.js','PostgreSQL','Node.js'],note:{en:'Product screens use demonstration data. The delivered package targets Windows 10/11 x64; QRIS and transfer are recorded manually.',id:'Tampilan produk memakai data contoh. Paket menargetkan Windows 10/11 x64; QRIS dan transfer dicatat manual.'},url:'https://phera-whitelabel.vercel.app'},
  {
   id:'sinar-sakti-sampoerna',
