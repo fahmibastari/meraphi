@@ -1,12 +1,17 @@
 import { Shell, ContactStrip, contactLink } from '../components/parts'
 import { pathFor } from '../lib/slugs'
 import { projects } from '../lib/projects'
-import { collection, localDemos } from './collection'
+import { collection, localDemos, sectors } from './collection'
 import { Gallery, Hero, Stay, Shipping, Coffee, DemoSave } from './showcase'
 import './catalog.css'
 import './sectors.css'
 import './studio.css'
 import './cinema.css'
+import './lab.css'
+import './instruments.css'
+import './experiences.css'
+import './portfolios.css'
+import {Planetarium, Press, Reef, Terrarium} from './lab'
 import { Flight } from './flight'
 import { briefs } from './briefs'
 import { detailPages } from '../lib/pages'
@@ -24,7 +29,7 @@ export function CatalogLink({ locale }) {
         <span>{id ? 'Jelajahi semua konsep' : 'Browse all concepts'} ↗</span>
       </div>
       <div className="teaser-prints" aria-hidden="true">
-        {['timur', 'laju', 'nadi'].map((src) => (
+        {['palung', 'laju', 'lumut'].map((src) => (
           <img key={src} loading="lazy" src={'/images/concepts/' + src + '.webp'} alt="" />
         ))}
       </div>
@@ -49,8 +54,8 @@ export function Catalog({ locale }) {
         title={id ? 'KATALOG KONSEP' : 'CONCEPT CATALOG'}
         intro={
           id
-            ? 'Contoh desain website untuk 14 bidang usaha. Coba seperti pelangganmu, lalu pilih “Bahas konsep” kalau ada yang cocok.'
-            : 'Website design concepts for 14 lines of business. Try them as a customer would, then choose “Discuss concept” if one fits.'
+            ? collection.length+' konsep website untuk '+(Object.keys(sectors).length-1)+' bidang usaha. Coba seperti pelangganmu, lalu pilih “Bahas konsep” kalau ada yang cocok.'
+            : collection.length+' website concepts across '+(Object.keys(sectors).length-1)+' industries. Try them as a customer would, then choose “Discuss concept” if one fits.'
         }
         hrefs={Object.fromEntries(collection.map((item, i) => [item.id, links[i].href]))}
       />
@@ -74,6 +79,7 @@ export function Catalog({ locale }) {
 }
 
 const sections = {
+  kala: Planetarium, tindih: Press, palung: Reef, lumut: Terrarium,
   laju: Garage,
   nadi: Fragrance,
   timur: Trip,
@@ -108,7 +114,7 @@ export function Demo({ locale, route }) {
       </div>
       <article className={'sample sample-' + item.id}>
         <Hero code={item.id} id={id} live />
-        <Feature id={id} />
+        {Feature && <Feature id={id} />}
         <footer>
           <b>{item.name}</b>
           <span>
@@ -121,6 +127,9 @@ export function Demo({ locale, route }) {
         <div>
           <h2>{id ? 'Tentang konsep ini' : 'About this concept'}</h2>
           <p>{brief.goal[+id]}</p>
+          {brief.app && <a className="inline-link ops-enquiry" href={contactLink(locale,(id?'Aplikasi ':'App for ')+brief.app[+id]+' · '+item.name,2)}>
+            {id?'Bahas aplikasi '+brief.app[1]:'Discuss an app for '+brief.app[0]} ↗
+          </a>}
         </div>
         <div>
           <ul>

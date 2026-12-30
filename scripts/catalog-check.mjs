@@ -122,7 +122,8 @@ try {
           await p.locator('.sector-select select').selectOption(sector)
           assert.equal(
             await cards.count(),
-            collection.filter((c) => sector === 'all' || c.sector === sector).length,
+            { sports: 9, swim: 6, hotel: 5, tour: 4 }[sector] ??
+              collection.filter((c) => sector === 'all' || c.sector === sector).length,
           )
         }
         await p.setViewportSize({ width: 1366, height: 950 })
@@ -132,7 +133,12 @@ try {
         }
         await filters.first().click()
         if (locale === 'id')
-          await p.screenshot({ fullPage: true, type: 'jpeg', quality: 90, path: out + '/Katalog-18.jpg' })
+          await p.screenshot({
+            fullPage: true,
+            type: 'jpeg',
+            quality: 90,
+            path: out + '/Katalog-' + collection.length + '.jpg',
+          })
         await p.setViewportSize({ width: 390, height: 850 })
         await p.locator('#sela .catalog-links button').click()
         await p.locator('#timur .catalog-links button').click()
@@ -160,92 +166,318 @@ try {
         await save.click()
         assert.equal(await save.getAttribute('aria-pressed'), 'true')
         await save.click()
-        await p.locator('.concept-headline a,.edition-title a,.at-copy a').click()
-        const result = p.locator('output')
-        if (key.endsWith('laju')) {
-          await p.locator('.sector-picks button').last().click()
-          await p.locator('input').fill('3200')
-          assert.match(await result.innerText(), /112/)
-        } else if (key.endsWith('sumi')) {
-          await p.locator('select').selectOption('3')
-          await p.locator('.sector-picks button').last().click()
-          assert.match(await result.innerText(), /552\.000/)
-        } else if (key.endsWith('timur')) {
-          await p.locator('input').fill('3')
-          assert.match(await result.innerText(), /08\.00/)
-        } else if (key.endsWith('nadi')) {
-          await p.locator('.sector-picks button').last().click()
-          assert.match(await result.innerText(), /Cendana|Sandalwood/)
-        } else if (key.endsWith('raut')) {
-          await p.locator('.sector-picks button').last().click()
-          await p.locator('.at-size').click()
-          assert.match(await result.innerText(), /4\.850\.000.*82/s)
-        } else if (key.endsWith('sela')) {
-          await p.locator('.sample-choice button').last().click()
-          await p.locator('select').selectOption('3')
-          assert.match(await result.innerText(), /7\.350\.000/)
-          await p.locator('.villa-extra input').check()
-          assert.match(await result.innerText(), /7\.800\.000/)
-        } else if (key.endsWith('lintas')) {
-          await p.locator('select').selectOption('1')
-          await p.locator('input').fill('30')
-          await p.locator('.sample-choice button').last().click()
-          assert.match(await result.innerText(), /265\.500/)
-          assert.match(await result.innerText(), /88\.500/)
-          await p.locator('input').fill('-1')
-          assert.doesNotMatch(await result.innerText(), /Rp/)
-        } else if (key.endsWith('nara')) {
-          for (const [i, name] of ['Aster', 'Damar', 'Cendana'].entries()) {
-            await p.locator('.sector-picks button').nth(i).click()
-            assert.ok((await result.innerText()).includes(name))
-            assert.equal(await p.locator('.home-plan rect').count(), i + 1)
+        if (await p.locator('.sample .pf').count()) {
+          const panel = p.locator('.sample .pf')
+          const click = (selector, i = 0) => panel.locator(selector).nth(i).click()
+          const result = panel.locator('output')
+          switch (key.split('/')[1]) {
+            case 'rali':
+              await click('.pf-choices button', 1)
+              await click('.pf-choices button', 3)
+              await click('.pf-step button')
+              // Court B in the second club blocks 16.00, so the next slot is peak pricing.
+              assert.equal(
+                await panel.locator('.pf-choices').last().locator('[aria-pressed=true]').innerText(),
+                '17.00',
+              )
+              assert.match(await result.innerText(), /110\.000/)
+              assert.equal(await panel.locator('.pf-choices button:disabled').count(), 1)
+              break
+            case 'serambi':
+              await click('.sr-menu button', 2)
+              assert.match(await panel.locator('img').getAttribute('src'), /kolam/)
+              await click('.pf-step button', 1)
+              assert.equal(await result.innerText(), 'Rp4.350.000')
+              break
+            case 'buih':
+              await click('.pf-choices button', 1)
+              await click('.pf-step button', 1)
+              assert.ok(await panel.locator('.pf-step button').last().isDisabled())
+              await click('.bh-card>button')
+              assert.match(await panel.locator('.bh-pass').innerText(), /09\.00 · 3 pax/)
+              break
+            case 'smash':
+              for (const i of [0, 3, 5]) await click('.sm-match button', i)
+              assert.match(await result.innerText(), /lima/i)
+              await click('.sm-match button', 2)
+              assert.doesNotMatch(await result.innerText(), /lima/i)
+              break
+            case 'kunci':
+              await click('.ku-row button')
+              await click('.pf-choices button', 1)
+              await click('.ku-row button')
+              await click('.ku-row button')
+              await click('.pf-choices button')
+              assert.match(await result.innerText(), /^1 .* 0 /)
+              break
+            case 'jalur':
+              await click('.jl-bus button', 3)
+              assert.equal(await result.innerText(), 'Rp680.000')
+              await click('.pf-choices button', 1)
+              assert.equal(await result.innerText(), 'Rp0')
+              await click('.jl-bus button', 1)
+              assert.equal(await result.innerText(), 'Rp260.000')
+              break
+            case 'napas':
+              await click('.np-graph button', 2)
+              assert.match(await result.innerText(), /Absen/)
+              await click('.pf-choices button', 2)
+              assert.equal(await result.innerText(), '35.12 s')
+              break
+            case 'teduh':
+              await click('.pf-step button', 1)
+              assert.match(await result.innerText(), /Kurang 1|Short by 1/)
+              await click('.pf-step button', 3)
+              assert.match(await result.innerText(), /8/)
+              break
+            case 'kelana':
+              for (let i = 0; i < 3; i++) await click('.pf-step button', 1)
+              await click('.kl-tasks button', 2)
+              assert.match(await panel.locator('.kl-cost').innerText(), /2 bus/i)
+              assert.match(await result.innerText(), /206\.667/)
+              break
+            case 'temu':
+              await click('.tm-join')
+              assert.equal(await result.innerText(), '4/4')
+              await click('.tm-join')
+              assert.equal(await result.innerText(), '3/4')
+              break
+            default:
+              assert.fail('Missing demo coverage: ' + key)
           }
-          await p.locator('.home-compare summary').click()
-          assert.match(await p.locator('tr[data-current=true]').innerText(), /Cendana/)
-        } else if (key.endsWith('sesaat')) {
-          await p.locator('.sector-picks button').last().click()
-          assert.match(await result.innerText(), /21\.00/)
-          await p.evaluate(() =>
-            Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true }),
+          const link = p.locator('.ops-enquiry')
+          const appLink = new URL(await link.getAttribute('href'), origin)
+          assert.equal(appLink.searchParams.get('area'), '2')
+          assert.ok(
+            appLink.searchParams
+              .get('service')
+              .includes(collection.find((c) => 'concepts/' + c.id === key).name),
           )
-          await p.locator('.agenda-copy').click()
-          assert.match(await p.locator('.wedding-plan textarea').inputValue(), /21\.00/)
-        } else if (key.endsWith('lumi')) {
-          const slots = p.locator('.sector-picks').last()
-          await slots.locator('button').first().click()
-          assert.match(await result.innerText(), /10\.00/)
-          await p.locator('.sector-picks').first().locator('button').last().click()
-          assert.doesNotMatch(await result.innerText(), /10\.00/)
-          await slots.locator('button').last().click()
-          assert.match(await result.innerText(), /13\.00/)
-          assert.match(await result.innerText(), /13\.30/)
-          await p.locator('.clinic-reset').click()
-          assert.doesNotMatch(await result.innerText(), /WIB/)
-        } else if (key.endsWith('pilar')) {
-          await p.locator('.sector-picks button').last().click()
-          assert.equal(await p.locator('.log-track .filled').count(), 4)
-          assert.equal(await p.locator('.log-illustration path').count(), 4)
-        } else if (key.endsWith('praba')) {
-          await p.locator('.sector-picks button').last().click()
-          assert.match(await result.innerText(), /sengketa|Dispute/)
-          await p.locator('.law-check input').first().check()
-          await p.locator('.sector-picks button').first().click()
-          assert.equal(await p.locator('.law-check input:checked').count(), 0)
+          if (key.endsWith('rali')) {
+            await link.click()
+            await p.waitForFunction(() => document.querySelector('textarea')?.value.includes('Rali Padel'))
+            assert.equal(await p.locator('select').evaluate((e) => e.selectedIndex), 3)
+          }
+        } else if (key.endsWith('lantai')) {
+          for (const i of [0, 2, 1, 3]) {
+            await p.locator('.lift-side button').nth(i).click()
+            assert.equal(
+              await p
+                .locator('.lift-hall img')
+                .nth(3 - i)
+                .evaluate((el) => el.style.opacity),
+              '1',
+            )
+          }
+        } else if (key.endsWith('sinyal')) {
+          const power = p.locator('.fm-power')
+          assert.equal(await power.getAttribute('aria-pressed'), 'false')
+          await power.click()
+          await p.waitForSelector('.fm-unit[data-on=true]')
+          await p.locator('.fm-track input').fill('95')
+          assert.equal(await p.locator('.fm-presets button[aria-pressed=true]').count(), 0)
+          for (const [i, f] of [90, 98, 106].entries()) {
+            await p.locator('.fm-presets button').nth(i).click()
+            assert.equal(await p.locator('.fm-lcd output').textContent(), f + '.0')
+          }
+          await power.click()
+          await p.waitForSelector('.fm-unit[data-on=false]')
+        } else if (key.endsWith('ctrlz')) {
+          assert.equal(await p.locator('.cz-count output').textContent(), '00/03')
+          await p.locator('.cz-photo input').fill('39')
+          for (const item of await p.locator('.cz-list button[aria-pressed]').all()) await item.click()
+          assert.equal(await p.locator('.cz-count output').textContent(), '03/03')
+          assert.equal(await p.locator('.cz-photo input').inputValue(), '39')
+          await p.locator('.cz-reset').click()
+          assert.equal(await p.locator('.cz-count output').textContent(), '00/03')
+          await p.locator('.cz-reset').click()
+          assert.equal(await p.locator('.cz-count output').textContent(), '03/03')
+        } else if (key.endsWith('sisa')) {
+          await p.locator('.si-pickup').click()
+          assert.ok(await p.locator('.si-info').isVisible())
+          await p.locator('.si-pickup').click()
+          await p.locator('.si-piece').first().click()
+          await p.locator('.si-bins button').last().click()
+          assert.equal(await p.locator('.si-piece').count(), 6)
+          for (const bin of [0, 1, 2, 0, 2, 1]) {
+            await p.locator('.si-piece').first().click()
+            await p.locator('.si-bins button').nth(bin).click()
+          }
+          await p.locator('.si-finish button').click()
+          assert.equal(await p.locator('.si-piece').count(), 6)
+        } else if (key.endsWith('rewind')) {
+          const controls = p.locator('.rw-play button')
+          for (let i = 0; i < 3; i++) {
+            await p.locator('.rw-stack button').nth(i).click()
+            await controls.last().click()
+            assert.ok(
+              (await p.locator('.rw-display img').getAttribute('src')).endsWith('dv' + (i * 3 + 1) + '.webp'),
+            )
+            await controls.first().click()
+            assert.equal(await p.locator('.rw-play input').inputValue(), '0')
+          }
+          await controls.nth(1).click()
+          await p.waitForFunction(() => Number(document.querySelector('.rw-play input').value) > 0)
+          await controls.nth(1).click()
+          await p.locator('.rw-play input').fill('90')
+          assert.ok((await p.locator('.rw-display img').getAttribute('src')).endsWith('dv8.webp'))
+        } else if (key.endsWith('pipit')) {
+          for (const i of [3, 1, 2]) {
+            await p.locator('.pp-pin').nth(i).click()
+            await p.locator('.pp-add').click()
+          }
+          assert.equal(await p.locator('.pp-stub output').textContent(), '105 min')
+          assert.equal(await p.locator('.pp-path path').count(), 3)
+          await p.locator('.pp-add').click()
+          assert.equal(await p.locator('.pp-stub output').textContent(), '60 min')
+          const [ticket] = await Promise.all([
+            p.waitForEvent('download'),
+            p.locator('.pp-stamps button').click(),
+          ])
+          const data = fs.readFileSync(await ticket.path())
+          assert.equal((await sharp(data).metadata()).width, 460)
+          assert.match(data.toString(), /60 MIN/)
+        } else if (key.endsWith('kamar')) {
+          await p.locator('.kr-cell').first().click()
+          await p.locator('.kr-tools button').last().click()
+          assert.equal(await p.locator('.kr-enlarge').getAttribute('data-negative'), 'true')
+          await p.locator('.kr-enlarge').click()
+          assert.equal(await p.locator('.kr-enlarge').getAttribute('aria-pressed'), 'true')
+          await p.locator('.kr-mark').click()
+          await p.locator('.kr-tools button').nth(1).click()
+          await p.locator('.kr-mark').click()
+          await p.locator('.kr-order').click()
+          await p.locator('.kr-bill button').nth(1).click()
+          assert.match(await p.locator('.kr-bill output').innerText(), /36\.000/)
+        } else if (key.endsWith('pijar')) {
+          await p.locator('.pj-controls input').fill('meraphi')
+          await p.locator('.pj-keys button').last().click()
+          await p.locator('.pj-play').click()
+          assert.equal(await p.locator('.pj-case svg').getAttribute('data-run'), 'true')
+          assert.equal(await p.locator('.pj-case path').count(), 7)
+          const [lettering] = await Promise.all([p.waitForEvent('download'), p.locator('.pj-save').click()])
+          assert.equal(lettering.suggestedFilename(), 'Pijar-MERAPHI.svg')
+          assert.equal((await sharp(fs.readFileSync(await lettering.path())).metadata()).height, 450)
         } else {
-          await p.locator('.sample-choice button').nth(1).click()
-          assert.match(await result.innerText(), /Kintamani/)
-          await p.locator('.coffee-dose select').selectOption('3')
-          assert.match(await result.innerText(), /45 g \/ 720 ml/)
+          await p.locator('.sample :is(.concept-headline,.edition-title,.at-copy,.lab-title) a').click()
+          const result = p.locator('.sample output')
+          if (key.endsWith('kala')) {
+            await p.locator('#try input').fill('0')
+            assert.match(await result.innerText(), /Total/)
+            await p.locator('#story button').last().click()
+            assert.match(await p.locator('.show-times').innerText(), /19\.00/)
+          } else if (key.endsWith('tindih')) {
+            await p.locator('.sector-picks button').last().click()
+            await p.locator('.ink-swatches button').last().click()
+            await p.locator('#try input').fill('20')
+            assert.match(await result.innerText(), /Mekar.*03.*20/)
+            const [file] = await Promise.all([
+              p.waitForEvent('download'),
+              p.locator('#try .lab-action').click(),
+            ])
+            assert.equal(file.suggestedFilename(), 'Tindih-Mekar.svg')
+            assert.match(fs.readFileSync(await file.path(), 'utf8'), /72c9d5/)
+          } else if (key.endsWith('palung')) {
+            for (const b of await p.locator('.reef-map button').all()) await b.click()
+            assert.match(await result.innerText(), /3 \/ 3/)
+            await p.locator('#try .lab-action').click()
+            assert.match(await result.innerText(), /0 \/ 3/)
+          } else if (key.endsWith('lumut')) {
+            for (const group of await p.locator('.garden-row').all())
+              await group.locator('button').last().click()
+            assert.match(await result.innerText(), /235\.000/)
+          } else if (key.endsWith('laju')) {
+            await p.locator('.sector-picks button').last().click()
+            await p.locator('input').fill('3200')
+            assert.match(await result.innerText(), /112/)
+          } else if (key.endsWith('sumi')) {
+            await p.locator('select').selectOption('3')
+            await p.locator('.sector-picks button').last().click()
+            assert.match(await result.innerText(), /552\.000/)
+          } else if (key.endsWith('timur')) {
+            await p.locator('input').fill('3')
+            assert.match(await result.innerText(), /08\.00/)
+          } else if (key.endsWith('nadi')) {
+            await p.locator('.sector-picks button').last().click()
+            assert.match(await result.innerText(), /Cendana|Sandalwood/)
+          } else if (key.endsWith('raut')) {
+            await p.locator('.sector-picks button').last().click()
+            await p.locator('.at-size').click()
+            assert.match(await result.innerText(), /4\.850\.000.*82/s)
+          } else if (key.endsWith('sela')) {
+            await p.locator('.sample-choice button').last().click()
+            await p.locator('select').selectOption('3')
+            assert.match(await result.innerText(), /7\.350\.000/)
+            await p.locator('.villa-extra input').check()
+            assert.match(await result.innerText(), /7\.800\.000/)
+          } else if (key.endsWith('lintas')) {
+            await p.locator('select').selectOption('1')
+            await p.locator('input').fill('30')
+            await p.locator('.sample-choice button').last().click()
+            assert.match(await result.innerText(), /265\.500/)
+            assert.match(await result.innerText(), /88\.500/)
+            await p.locator('input').fill('-1')
+            assert.doesNotMatch(await result.innerText(), /Rp/)
+          } else if (key.endsWith('nara')) {
+            for (const [i, name] of ['Aster', 'Damar', 'Cendana'].entries()) {
+              await p.locator('.sector-picks button').nth(i).click()
+              assert.ok((await result.innerText()).includes(name))
+              assert.equal(await p.locator('.home-plan rect').count(), i + 1)
+            }
+            await p.locator('.home-compare summary').click()
+            assert.match(await p.locator('tr[data-current=true]').innerText(), /Cendana/)
+          } else if (key.endsWith('sesaat')) {
+            await p.locator('.sector-picks button').last().click()
+            assert.match(await result.innerText(), /21\.00/)
+            await p.evaluate(() =>
+              Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true }),
+            )
+            await p.locator('.agenda-copy').click()
+            assert.match(await p.locator('.wedding-plan textarea').inputValue(), /21\.00/)
+          } else if (key.endsWith('lumi')) {
+            const slots = p.locator('.sector-picks').last()
+            await slots.locator('button').first().click()
+            assert.match(await result.innerText(), /10\.00/)
+            await p.locator('.sector-picks').first().locator('button').last().click()
+            assert.doesNotMatch(await result.innerText(), /10\.00/)
+            await slots.locator('button').last().click()
+            assert.match(await result.innerText(), /13\.00/)
+            assert.match(await result.innerText(), /13\.30/)
+            await p.locator('.clinic-reset').click()
+            assert.doesNotMatch(await result.innerText(), /WIB/)
+          } else if (key.endsWith('pilar')) {
+            await p.locator('.sector-picks button').last().click()
+            assert.equal(await p.locator('.log-track .filled').count(), 4)
+            assert.equal(await p.locator('.log-illustration path').count(), 4)
+          } else if (key.endsWith('praba')) {
+            await p.locator('.sector-picks button').last().click()
+            assert.match(await result.innerText(), /sengketa|Dispute/)
+            await p.locator('.law-check input').first().check()
+            await p.locator('.sector-picks button').first().click()
+            assert.equal(await p.locator('.law-check input:checked').count(), 0)
+          } else {
+            await p.locator('.sample-choice button').nth(1).click()
+            assert.match(await result.innerText(), /Kintamani/)
+            await p.locator('.coffee-dose select').selectOption('3')
+            assert.match(await result.innerText(), /45 g \/ 720 ml/)
+          }
+          await shot(name + '-try', 340, p.locator('#try'))
         }
-        await shot(name + '-try', 340, p.locator('#try'))
       }
       console.log(name, errors.length)
     }
     await open(locale, '')
     assert.equal(await p.locator('.catalog-teaser').count(), 1)
+    assert.equal(await p.locator('main a[href$="/work/trigon/"]').count(), 0)
+    assert.equal(await p.locator('.film-tile').count(), 12)
     await shot(locale + '-teaser', 350, p.locator('.catalog-teaser'))
     await p.locator('.menu-toggle').click()
     assert.ok(await p.locator('nav a[href="' + pathFor(locale, 'concepts') + '"]').isVisible())
+    await open(locale, 'work')
+    assert.equal(await p.locator('.work-card').count(), 12)
+    assert.equal(await p.locator('main a[href$="/work/trigon/"]').count(), 0)
+    await open(locale, 'work/trigon')
+    assert.equal(await p.locator('a[href="https://trigon-konsep.vercel.app/"]').count(), 1)
   }
   console.log(JSON.stringify(errors.slice(0, 20)))
   assert.equal(errors.length, 0)

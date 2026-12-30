@@ -12,7 +12,7 @@ import { Hero } from './showcase'
 const LENGTH = 0.85
 // Distance between two scenes, where 1 is the distance at which a website fills its resting size.
 const STEP = 1.5
-const LEADS = ['timur', 'sela', 'nadi', 'takar', 'ciprat']
+const LEADS = ['buih', 'serambi', 'kelana', 'rali', 'temu']
 // Resting place [across, down] from the centre, in shares of the stage.
 const REST = {
   landscape: [[0.215, 0.01], [-0.215, -0.01], [0.215, 0.02], [-0.215, 0], [0.215, 0]],
@@ -20,13 +20,13 @@ const REST = {
 }
 // Websites that only pass by. at: position along the flight, x/y as above, open: seen on the first screen.
 const PASSING = [
-  { id: 'laju', at: 0.36, x: 0.4, y: -0.19, tall: [0.3, 0.1], open: true },
+  { id: 'napas', at: 0.36, x: 0.4, y: -0.19, tall: [0.3, 0.1], open: true },
   { id: 'nara', at: 0.56, x: 0.76, y: 0.3, tall: [0.6, 0.5], open: true },
-  { id: 'sumi', at: 0.48, x: 0.05, y: 0.62, tall: [-0.42, 0.5], open: true },
+  { id: 'palung', at: 0.48, x: 0.24, y: 0.62, tall: [-0.42, 0.5], open: true },
   { id: 'sesaat', at: 0.64, x: 0.3, y: 0.31, tall: [0.12, 0.76], open: true },
   { id: 'pilar', at: 1.88, x: -0.66, y: -0.5, tall: [0.6, -0.5] },
   { id: 'raut', at: 2.9, x: 0.62, y: 0.6, tall: [-0.7, 0.4] },
-  { id: 'misi', at: 3.88, x: -0.6, y: 0.62, tall: [0.7, 0.5] },
+  { id: 'ciprat', at: 3.88, x: -0.6, y: 0.62, tall: [0.7, 0.5] },
   { id: 'lintas', at: 4.88, x: 0.66, y: -0.56, tall: [-0.6, -0.55] },
 ]
 const COLOURS = ['#f4efe6', '#11110f', '#e8dfd0', '#f4efe6', '#7a2e25', '#e8dfd0', '#f4efe6'].map((hex) =>
@@ -34,11 +34,11 @@ const COLOURS = ['#f4efe6', '#11110f', '#e8dfd0', '#f4efe6', '#7a2e25', '#e8dfd0
 )
 
 const text = {
-  cinematic: ['One large picture, then a story that moves.', 'Satu gambar besar, lalu cerita yang bergerak.'],
+  cinematic: ['Find a boat to Pahawang.', 'Pilih kapal ke Pahawang.'],
   soft: ['Calm and warm, so the place can speak.', 'Tenang dan hangat, supaya tempatnya yang berbicara.'],
-  editorial: ['Type and white space, paced like a magazine.', 'Huruf dan jeda, seperti membuka majalah.'],
-  bold: ['Straight to the point, in colours you remember.', 'Langsung ke intinya, dengan warna yang diingat.'],
-  playful: ['Play first, sign up later.', 'Main dulu, daftar belakangan.'],
+  editorial: ['Build a study tour, stop by stop.', 'Susun rute kunjungan untuk satu kelas.'],
+  bold: ['Pick a court and split the fee.', 'Pilih lapangan dan bagi biaya main.'],
+  playful: ['One open spot for doubles.', 'Satu tempat tersisa untuk main ganda.'],
 }
 
 function Website({ code, id }) {

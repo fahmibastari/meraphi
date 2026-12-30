@@ -8,12 +8,14 @@ export const ROLE_LABELS = { owner: 'Owner', commercial: 'Commercial', finance: 
 const base = ['portal.access', 'services.read', 'clients.read', 'maintenance.read'];
 const matrix = {
   owner: [
+    'outreach.manage',
     ...base, 'dashboard.money', 'services.draft', 'pricing.publish', 'rates.read', 'rates.draft', 'rates.approve',
     'costs.read', 'costs.edit', 'costs.approve', 'estimates.read', 'estimates.money', 'estimates.edit', 'estimates.approve',
     'clients.edit', 'docs.read', 'docs.draft', 'docs.review', 'docs.approve', 'docs.issue', 'payments.read', 'payments.record',
     'payments.verify', 'invoices.read', 'invoices.issue', 'maintenance.edit', 'enquiries.read', 'enquiries.edit', 'policies.read', 'policies.manage', 'audit.read', 'settings.manage', 'users.manage',
   ],
   commercial: [
+    'outreach.manage',
     ...base, 'dashboard.money', 'services.draft', 'rates.read', 'rates.draft', 'estimates.read', 'estimates.money', 'estimates.edit',
     'clients.edit', 'docs.read', 'docs.draft', 'docs.issue', 'invoices.read', 'maintenance.edit', 'enquiries.read', 'enquiries.edit', 'policies.read',
   ],

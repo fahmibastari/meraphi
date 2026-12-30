@@ -698,4 +698,29 @@ CREATE TABLE enquiries (
 CREATE INDEX enquiries_inbox_idx ON enquiries(org_id, status, created_at DESC);
 `,
   },
+  {
+    id: '006_outreach',
+    sql: `
+CREATE TABLE outreach_leads (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  org_id uuid NOT NULL REFERENCES organizations(id),
+  code text NOT NULL,
+  phone text NOT NULL,
+  profile jsonb NOT NULL,
+  template text NOT NULL,
+  draft text,
+  link_mode text NOT NULL DEFAULT 'catalog' CHECK (link_mode IN ('catalog','id','demo')),
+  status text NOT NULL DEFAULT 'new' CHECK (status IN ('new','sent','replied','followup','interested','declined','skip')),
+  status_at timestamptz,
+  notes text NOT NULL DEFAULT '',
+  follow_up date,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  updated_by uuid REFERENCES users(id),
+  lock_version integer NOT NULL DEFAULT 1,
+  UNIQUE (org_id, code),
+  UNIQUE (org_id, phone)
+);
+ALTER TABLE outreach_leads ENABLE ROW LEVEL SECURITY;
+`,
+  },
 ];

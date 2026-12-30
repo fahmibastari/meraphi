@@ -8,9 +8,9 @@ import{scrub,clamp,ease,mix}from'../lib/scrub';
 // all projects hang on one wall, and ends with that wall as a small picture on the ivory page.
 // Scroll position is the only input, so scrolling up plays the same shot in reverse.
 
-// Wall position [along, across] from the centre. Landscape is 5-5-3; portrait swaps the axes.
+// Wall position [along, across] from the centre. Landscape is 3-5-4; portrait swaps the axes.
 // SPORTA hangs directly above Phera in both, so the two products can share the second shot.
-const WALL={sporta:[0,-1],trigon:[2,-1],phera:[0,0],'sinar-sakti-sampoerna':[-1,-1],'gjls-concept':[-2,-1],flamboys:[1,-1],sicater:[-1,0],magicpin:[1,0],digivass:[-2,0],'2watuju':[2,0],duzz:[-1,1],worldofbooth:[0,1],ubmstorage:[1,1]};
+const WALL={sporta:[0,-1],phera:[0,0],'sinar-sakti-sampoerna':[-1,-1],'gjls-concept':[1.5,1],flamboys:[1,-1],sicater:[-1,0],magicpin:[1,0],digivass:[-2,0],'2watuju':[2,0],duzz:[-1.5,1],worldofbooth:[-.5,1],ubmstorage:[.5,1]};
 const TALL={...WALL,sporta:[-1,0],sicater:[0,-1]};
 const PITCH_X=1.06,PITCH_Y=.685,RATIO=.625;
 

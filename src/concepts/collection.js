@@ -1,6 +1,19 @@
 export const sectors = {
   all: ['All', 'Semua'],
-  hotel: ['Hotels', 'Hotel'],
+  sports: ['Sports clubs & venues', 'Klub & venue olahraga'],
+  hotel: ['Hotels & villas', 'Hotel & vila'],
+  tour: ['Travel & tours', 'Travel & wisata'],
+  restoration: ['Photo restoration', 'Restorasi foto'],
+  radio: ['Radio studios', 'Studio radio'],
+  waste: ['Waste management', 'Kelola sampah'],
+  creative: ['Creative agencies', 'Agensi kreatif'],
+  park: ['Adventure parks', 'Taman wisata'],
+  analog: ['Photo labs', 'Lab foto'],
+  type: ['Type foundries', 'Studio huruf'],
+  stars: ['Planetariums', 'Planetarium'],
+  printing: ['Print studios', 'Percetakan'],
+  ocean: ['Marine conservation', 'Konservasi laut'],
+  garden: ['Terrariums', 'Terarium'],
   freight: ['Logistics', 'Logistik'],
   coffee: ['Coffee shops', 'Kedai kopi'],
   property: ['Property', 'Properti'],
@@ -11,27 +24,192 @@ export const sectors = {
   swim: ['Swim schools', 'Sekolah renang'],
   garage: ['Automotive', 'Otomotif'],
   scent: ['Fragrance', 'Parfum'],
-  tour: ['Travel', 'Wisata'],
   dining: ['Restaurants', 'Restoran'],
   furniture: ['Furniture', 'Furnitur'],
 }
 
 export const moods = {
-  cinematic: ['Cinematic', 'Sinematik', ['laju', 'timur', 'arus', 'sumi']],
-  soft: ['Natural', 'Natural', ['nara', 'sela', 'hening', 'raut']],
-  editorial: ['Editorial', 'Editorial', ['lumi', 'nadi', 'sesaat', 'praba']],
-  bold: ['Bold', 'Tegas', ['pilar', 'lintas', 'takar']],
-  playful: ['Playful', 'Ceria', ['jelajah', 'ciprat', 'misi']],
+  cinematic: [
+    'Cinematic',
+    'Sinematik',
+    ['buih', 'napas', 'lantai', 'laju', 'timur', 'arus', 'sumi', 'kala', 'palung'],
+  ],
+  soft: ['Natural', 'Natural', ['serambi', 'nara', 'sela', 'hening', 'raut', 'lumut']],
+  editorial: [
+    'Editorial',
+    'Editorial',
+    ['teduh', 'kelana', 'ctrlz', 'kamar', 'lumi', 'nadi', 'sesaat', 'praba'],
+  ],
+  bold: [
+    'Bold',
+    'Tegas',
+    ['rali', 'smash', 'jalur', 'rewind', 'sinyal', 'pijar', 'pilar', 'lintas', 'takar'],
+  ],
+  playful: ['Playful', 'Ceria', ['kunci', 'temu', 'sisa', 'pipit', 'jelajah', 'ciprat', 'misi', 'tindih']],
 }
 export const moodFor = (code) => Object.keys(moods).find((key) => moods[key][2].includes(code))
 export const additions = ['laju', 'nadi', 'timur', 'sumi', 'raut']
 export const collection = [
+  [
+    'rali',
+    'Rali Padel',
+    'sports',
+    'Pick a branch and time, then split the court fee with your group.',
+    'Pilih cabang dan jam bermain, lalu bagi biaya lapangan dengan teman.',
+  ],
+  [
+    'serambi',
+    'Serambi Cabin',
+    'hotel',
+    'Explore a hillside cabin through three photographs. Switch rooms to see the amenities and plan a stay.',
+    'Jelajahi kabin di perbukitan lewat tiga foto. Pindah ruang untuk melihat fasilitas dan merencanakan waktu menginap.',
+  ],
+  [
+    'buih',
+    'Buih Island Club',
+    'tour',
+    'Find a Pahawang departure with enough places for everyone, then build a boarding pass.',
+    'Cari jadwal Pahawang yang masih muat untuk rombonganmu, lalu buat pas naik kapal.',
+  ],
+  [
+    'smash',
+    'Smash Arena',
+    'sports',
+    'Run a four-team knockout tournament. Pick the winners and watch the final take shape.',
+    'Jalankan turnamen gugur empat tim. Pilih pemenang setiap laga hingga muncul sang juara.',
+  ],
+  [
+    'kunci',
+    'Kunci 07',
+    'hotel',
+    'Ask for towels or a room refresh and switch to the hotel team’s view to resolve the request.',
+    'Minta handuk atau layanan kamar, lalu pindah ke tampilan staf untuk menyelesaikan permintaan tamu.',
+  ],
+  [
+    'jalur',
+    'Jalur Shuttle',
+    'tour',
+    'Choose a destination and available seats on a shuttle. See the fare before boarding.',
+    'Pilih tujuan dan kursi yang masih kosong di denah kendaraan. Cek total ongkos sebelum berangkat.',
+  ],
+  [
+    'napas',
+    'Napas Aquatics',
+    'sports',
+    'Open the swim log, review attendance and follow a swimmer’s times across practice sessions.',
+    'Buka buku latihan perenang untuk melihat kehadiran dan perkembangan catatan waktu setiap sesi.',
+  ],
+  [
+    'teduh',
+    'Teduh House',
+    'hotel',
+    'Arrange rooms for a group and see whether everyone fits before asking the host for a quote.',
+    'Atur kombinasi kamar untuk rombongan dan cek kapasitasnya sebelum meminta penawaran.',
+  ],
+  [
+    'kelana',
+    'Kelana Study Tours',
+    'tour',
+    'Arrange a day in Central Java, add stops and estimate transport and admission costs for the group.',
+    'Susun agenda sehari di Jawa Tengah. Tambahkan tujuan dan hitung biaya transportasi serta tiket rombongan.',
+  ],
+  [
+    'temu',
+    'Temu Tennis',
+    'sports',
+    'Match your level to a tennis social and add your name to the last doubles spot.',
+    'Temukan sesi tenis yang cocok dengan levelmu dan isi satu tempat tersisa untuk main ganda.',
+  ],
+  [
+    'lantai',
+    'Lantai 09',
+    'hotel',
+    'Ride the lift through a boutique hotel. Go from the lobby to a suite, dinner and a rooftop swim.',
+    'Naik lift hotel butik dari lobi menuju suite, ruang makan dan kolam renang di atap.',
+  ],
+  [
+    'sinyal',
+    'Sinyal FM',
+    'radio',
+    'Turn the dial to explore the studio through three soundscapes. Listen with headphones or browse in silence.',
+    'Putar kenop untuk menjelajahi tiga layanan studio lewat suasana bunyi. Semua informasi juga tersedia tanpa suara.',
+  ],
+  [
+    'ctrlz',
+    'CTRL+Z',
+    'restoration',
+    'Repair a damaged photograph, restore its colour and compare it with the original print.',
+    'Pulihkan foto yang robek dan pudar. Bandingkan hasil setiap tahap perbaikan dengan cetakan lama.',
+  ],
+  [
+    'sisa',
+    'Sisa',
+    'waste',
+    'Sort six objects, watch the park turn green and discover how the neighbourhood collection works.',
+    'Pilah enam benda sampai taman kembali hijau. Temukan cara kerja penjemputan sampah terpilah.',
+  ],
+  [
+    'rewind',
+    'Rewind Studio',
+    'creative',
+    'Load three campaign tapes into a pocket camcorder. Play a sequence or inspect each shot at your own pace.',
+    'Masukkan tiga kaset kampanye ke kamera saku. Putar rangkaian adegan atau periksa tiap bidikan sesukamu.',
+  ],
+  [
+    'pipit',
+    'Pulau Pipit',
+    'park',
+    'Plan a day on an illustrated island. Pick a trail, collect stamps and take a ticket with your own route.',
+    'Susun perjalanan di peta pulau bergambar. Pilih tujuan, kumpulkan stempel, lalu bawa pulang tiket rute pilihanmu.',
+  ],
+  [
+    'kamar',
+    'Kamar 36',
+    'analog',
+    'Inspect six frames from a surf trip on the light table, choose your prints and check the cost.',
+    'Periksa enam bingkai dari perjalanan selancar di meja cahaya, tandai foto yang ingin dicetak dan lihat biayanya.',
+  ],
+  [
+    'pijar',
+    'Pijar Type',
+    'type',
+    'Turn your name into moving type on a modular display. Change the shape of the pixels and save the lettering.',
+    'Ketik namamu di mesin huruf bergerak. Ubah bentuk setiap titik dan simpan hasilnya sebagai gambar vektor.',
+  ],
+  [
+    'kala',
+    'Kala Planetarium',
+    'stars',
+    'Slide the moon across the sun, then choose a show under the dome.',
+    'Geser Bulan melintasi Matahari, lalu pilih sesi pertunjukan di bawah kubah.',
+  ],
+  [
+    'tindih',
+    'Tindih Press',
+    'printing',
+    'Layer two inks, offset the print and take home your own digital poster.',
+    'Tumpuk dua tinta, geser posisi cetak dan unduh poster hasil racikanmu.',
+  ],
   [
     'laju',
     'Laju Motorworks',
     'garage',
     'A classic coupé restoration told through the driver’s instruments. Change gears and watch the gauges respond.',
     'Restorasi mobil klasik dari balik kemudi. Geser putaran mesin dan pindah gigi untuk menguji panel instrumen.',
+  ],
+  [
+    'lumut',
+    'Lumut Kaca',
+    'garden',
+    'Build a miniature landscape layer by layer. Choose moss, stones and a canopy for your jar.',
+    'Bangun lanskap mini selapis demi selapis. Pilih lumut, batu dan tanaman untuk toplesmu.',
+  ],
+  [
+    'palung',
+    'Palung Lab',
+    'ocean',
+    'Dive into a nocturnal reef. Move your beam to find three hidden animals and fill a field log.',
+    'Selami terumbu malam hari. Gerakkan sorot lampu untuk menemukan tiga satwa dan mengisi jurnal.',
   ],
   [
     'nadi',
@@ -155,4 +333,10 @@ export const collection = [
 ].map(([id, name, sector, en, idText]) => ({ id, name, sector, en, idText }))
 
 export const localDemos = collection.filter((c) => c.sector !== 'swim')
+// Swim schools also appear under sports. Napas is a local swim club demo.
+export const inSector = (c, key) =>
+  key === 'all' ||
+  c.sector === key ||
+  (key === 'sports' && c.sector === 'swim') ||
+  (key === 'swim' && c.id === 'napas')
 export const catalogRoutes = ['concepts', ...localDemos.map((c) => 'concepts/' + c.id)]

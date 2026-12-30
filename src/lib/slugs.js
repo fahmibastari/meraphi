@@ -3,7 +3,7 @@
 // Changing a published address needs a permanent redirect in next.config.mjs.
 export const SLUGS={
  'concepts':{en:'concepts',id:'katalog'},
- ...Object.fromEntries(['nara','sesaat','pilar','lumi','praba','laju','nadi','timur','sumi','raut'].map(id=>['concepts/'+id,{en:'concepts/'+id,id:'katalog/'+id}])),
+ ...Object.fromEntries(['nara','sesaat','pilar','lumi','praba','laju','nadi','timur','sumi','raut','kala','tindih','palung','lumut','pipit','kamar','pijar','lantai','sinyal','ctrlz','sisa','rewind','rali','serambi','buih','smash','kunci','jalur','napas','teduh','kelana','temu'].map(id=>['concepts/'+id,{en:'concepts/'+id,id:'katalog/'+id}])),
  'concepts/sela':{en:'concepts/sela',id:'katalog/sela'},
  'concepts/lintas':{en:'concepts/lintas',id:'katalog/lintas'},
  'concepts/takar':{en:'concepts/takar',id:'katalog/takar'},

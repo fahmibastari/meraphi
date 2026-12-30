@@ -1,6 +1,10 @@
 'use client'
 import { useState, useEffect, useRef } from 'react'
-import { sectors, collection, moods, moodFor, additions } from './collection'
+import { sectors, collection, moods, moodFor, additions, inSector } from './collection'
+import { portfolios } from './portfolios'
+import { LabCover, labCovers } from './lab'
+import { Island, LightTable, TypeMachine } from './instruments'
+import { Lift, Archive, Receiver, Park, Tape } from './experiences'
 import { StudioHero } from './studio'
 import { SectorHero } from './sectors'
 
@@ -81,7 +85,7 @@ export function Gallery({ id, links, contact }) {
   }
   const onlySaved = key === 'saved'
   const matches = collection.filter((c) =>
-    onlySaved ? saved.includes(c.id) : key === 'all' || key === c.sector || moodFor(c.id) === key,
+    onlySaved ? saved.includes(c.id) : inSector(c,key) || moodFor(c.id) === key,
   )
   const brief = matches
     .slice(0, 4)
@@ -103,7 +107,7 @@ export function Gallery({ id, links, contact }) {
             {Object.entries(sectors).map(([key, text]) => (
               <option key={key} value={key}>
                 {key === 'all' ? (id ? 'Semua sektor' : 'All sectors') : text[+id]} (
-                {key === 'all' ? collection.length : collection.filter((c) => c.sector === key).length})
+                {collection.filter((c) => inSector(c,key)).length})
               </option>
             ))}
           </select>
@@ -234,6 +238,17 @@ function Bookmark({ active }) {
 }
 
 export function Hero({ code, id, live = false }) {
+  const Portfolio = portfolios[code]
+  if (Portfolio) return <Portfolio id={id} live={live} />
+  if (code === 'lantai') return <Lift id={id} live={live} />
+  if (code === 'ctrlz') return <Archive id={id} live={live} />
+  if (code === 'sinyal') return <Receiver id={id} live={live} />
+  if (code === 'sisa') return <Park id={id} live={live} />
+  if (code === 'rewind') return <Tape id={id} live={live} />
+  if (code === 'pipit') return <Island id={id} live={live} />
+  if (code === 'kamar') return <LightTable id={id} live={live} />
+  if (code === 'pijar') return <TypeMachine id={id} live={live} />
+  if (Object.hasOwn(labCovers,code)) return <LabCover code={code} id={id} live={live}/>
   if (additions.includes(code)) return <StudioHero code={code} id={id} live={live} />
   if (!['sela', 'lintas', 'takar'].includes(code)) return <SectorHero code={code} id={id} live={live} />
   const stay = code === 'sela',

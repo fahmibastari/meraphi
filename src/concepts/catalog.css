@@ -160,7 +160,7 @@
   font-size: 14px;
   color: var(--muted);
 }
-.catalog-open p {
+.catalog-open > p {
   max-width: 51ch;
   line-height: 1.4;
   color: var(--muted);
@@ -675,7 +675,7 @@
     max-width: 48ch;
     font-size: 18px;
   }
-  .catalog-open p {
+  .catalog-open > p {
     min-height: 0;
   }
   .catalog-name h2 {
