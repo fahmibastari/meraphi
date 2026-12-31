@@ -10,6 +10,8 @@ const { permissionsFor } = await import('../src/server/rbac.js');
 const { parseLeads, seedLeads } = await import('../src/server/outreach-import.js');
 const { listLeads, updateLead, importProgress } = await import('../src/server/domain/outreach.js');
 const { passage, switchLink } = await import('../src/lib/outreach.js');
+const { importOutreach, exportOutreach } = await import('../src/server/domain/outreach-transfer.js');
+const { exampleFile } = await import('../src/lib/outreach-json.js');
 const profile = {
   id: 'T01', number: '080000000001', name: 'Tur Simulasi', sector: 'Travel', city: 'Bandung',
   catalog: { group:'tour', slug:'buih', name:'Buih', intro:'Contoh tur', demo:'Coba jadwal' },
@@ -80,4 +82,53 @@ test('old backup import ignores already edited rows and handles reruns', async (
   assert.equal(first.status,'sent');
   assert.equal(second.status,'replied');
   assert.equal(second.draft,'Catatan lama');
+});
+
+test('export includes full progress, excludes internal identifiers and round-trips without overwrites',async()=>{
+  const file=await exportOutreach(owner);
+  assert.equal(file.leads.length,2);
+  const row=file.leads[0];
+  assert.equal(row.notes,'Private note');
+  assert.equal(row.status,'sent');
+  assert.equal(row.follow_up,'2027-01-10');
+  assert.ok(!row.id&&!row.org_id&&!row.updated_by);
+  row.notes='do not overwrite';
+  assert.deepEqual(await importOutreach(owner,{file,preview:false}),{added:0,skipped:2,total:2});
+  assert.equal((await listLeads(owner))[0].notes,'Private note');
+  await assert.rejects(exportOutreach(sales),code(403));
+  await assert.rejects(importOutreach(sales,{file,preview:false}),code(403));
+});
+
+test('JSON preview, phone normalization, re-import and note colors',async()=>{
+  const item={name:'Contoh uji',sector:'Travel',phone:'+62 811-222-3333'};
+  const file={...exampleFile,leads:[item,{...item,phone:'08112223333'}]};
+  assert.deepEqual(await importOutreach(owner,{file,preview:true}),{added:1,total:2,skipped:1,names:['Contoh uji']});
+  assert.equal((await listLeads(owner)).length,2);
+  assert.deepEqual(await importOutreach(owner,{file,preview:false}),{added:1,total:2,skipped:1});
+  const row=(await listLeads(owner)).find(r=>r.phone==='08112223333');
+  assert.equal(row.status,'new');
+  assert.match(row.template,/concepts\/#tour/);
+  const edit={...row,draft:row.template,notes:'Penting',note_color:'rose',follow_up:''};
+  await assert.rejects(updateLead(owner,row.id,{...edit,note_color:'other'}),code(400));
+  const saved=await updateLead(sales,row.id,edit);
+  assert.equal(saved.profile.note_color,'rose');
+  assert.equal((await importOutreach(owner,{file,preview:false})).added,0);
+  const after=(await exportOutreach(owner)).leads.find(r=>r.phone===row.phone);
+  assert.equal(after.note_color,'rose');
+  assert.equal(after.notes,'Penting');
+});
+
+test('invalid data rejects batch before insertion, auto codes and custom sectors are supported',async()=>{
+  const item={name:'Other',phone:'08112223456',sector:'Bengkel sepeda'};
+  const before=(await listLeads(owner)).length;
+  for(const change of [{source:'javascript:void(0)'},{phone:123456789},{status:'no'},{note_color:'pink'},{follow_up:'2027-02-31'},{catalog:{slug:'bad'}}]){
+    const file={...exampleFile,leads:[item,{...item,...change}]};
+    await assert.rejects(importOutreach(owner,{file,preview:false}),code(400));
+  }
+  assert.equal((await listLeads(owner)).length,before);
+  const file={...exampleFile,leads:[{...item,code:'T01'}]};
+  assert.equal((await importOutreach(owner,{file,preview:false})).added,1);
+  const other=(await listLeads(owner)).find(r=>r.phone===item.phone);
+  assert.notEqual(other.code,'T01');
+  assert.equal(other.profile.catalog.group,'all');
 });

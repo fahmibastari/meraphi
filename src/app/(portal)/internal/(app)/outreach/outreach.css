@@ -43,6 +43,36 @@
 .wa-editor details{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 .wa-editor summary{cursor:pointer;margin-bottom:10px}
 .wa-back{display:none}
+.wa-filters{min-width:0;margin:0;padding:0;border:0}
+.wa-notice{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;scroll-margin-top:56px;margin:12px 0}
+.wa-info{margin:0;font-weight:700}
+.wa-notice .linkish{font-size:14px}
+.wa-preview{padding:16px;background:#fffcf6;border:1px solid var(--line);border-left:4px solid var(--brick);margin-bottom:16px;overflow-wrap:anywhere}
+.wa-flags{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.wa-flags b{color:var(--brick);font-size:13px}
+.wa-queue button{grid-template-columns:minmax(0,1fr)}
+.wa-page .wa-state{display:inline-flex;width:fit-content;padding:4px 9px;font:700 13px/1.3 var(--body);letter-spacing:.01em;text-transform:none;color:#fff;background:#665f57}
+.wa-page .wa-state[data-status=new]{color:#643c08;background:#ffe2a1}
+.wa-page .wa-state[data-status=sent]{background:#12603e}
+.wa-page .wa-state[data-status=interested]{background:#00655f}
+.wa-page .wa-state[data-status=replied]{background:#254b99}
+.wa-page .wa-state[data-status=followup]{background:#99450b}
+.wa-page .wa-state[data-status=declined]{background:#8c2630}
+.wa-page [data-color=amber]{--note-bg:#fff1bd;--note-ink:#634108;--note-line:#df9b19}
+.wa-page [data-color=blue]{--note-bg:#dfecff;--note-ink:#123d72;--note-line:#3274c9}
+.wa-page [data-color=green]{--note-bg:#ddf4e4;--note-ink:#144931;--note-line:#208153}
+.wa-page [data-color=rose]{--note-bg:#ffe1df;--note-ink:#75262e;--note-line:#c3414d}
+.wa-page .wa-excerpt,.wa-sticky{background:var(--note-bg);border-left:4px solid var(--note-line);color:var(--note-ink);padding:7px 10px}
+.wa-page .wa-excerpt{margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;max-width:100%}
+.wa-note-bar,.wa-note-bar [role=group]{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.wa-note-bar label{font-weight:bold}
+.wa-note-bar button{cursor:pointer;width:30px;height:30px;border:2px solid var(--note-line);border-radius:50%;background:var(--note-bg);color:var(--note-ink);font-weight:700}
+.wa-note-bar button[aria-pressed=true]{outline:1px solid var(--ink);outline-offset:1px}
+.wa-sticky textarea{background:#ffffff75;border-color:var(--note-line);color:var(--ink)}
+.wa-sticky textarea::placeholder{color:var(--muted)}
+.wa-page .toolbar{flex-wrap:wrap}
+.wa-queue{overflow-anchor:none}
+.wa-list{align-self:start}
 @media(max-width:1000px){
  .wa-list{position:static}
  .wa-work{display:block}

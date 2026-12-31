@@ -4,6 +4,7 @@ import { invalid, notFound } from '../errors.js';
 import { audit } from '../audit.js';
 import { assertUpdated, date, lockVersion, oneOf, text, uuid } from '../util.js';
 import { modes, statuses, linkFor } from '../../lib/outreach.js';
+import { noteColors } from '../../lib/outreach-json.js';
 
 const columns = 'id,code,phone,profile,template,draft,status,status_at,link_mode,notes,follow_up,updated_at,lock_version';
 
@@ -20,6 +21,7 @@ export async function listLeads(actor) {
 export async function updateLead(actor, id, input) {
   assertCan(actor, 'outreach.manage');
   const version = lockVersion(input);
+  const color = input.note_color == null ? null : oneOf(input,'note_color',Object.keys(noteColors),{label:'Warna'});
   const status = oneOf(input, 'status', Object.keys(statuses));
   const mode = oneOf(input, 'link_mode', Object.keys(modes));
   if (typeof input.notes !== 'string' || typeof input.draft !== 'string' || typeof input.follow_up !== 'string')
@@ -33,9 +35,10 @@ export async function updateLead(actor, id, input) {
     if (!old) throw notFound();
     const row = assertUpdated(await t.query(
       `UPDATE outreach_leads SET status=$3, status_at=CASE WHEN status<>$3 THEN now() ELSE status_at END,
+       profile=CASE WHEN $10::text IS NULL THEN profile ELSE jsonb_set(profile,'{note_color}',to_jsonb($10::text)) END,
        draft=NULLIF($4,template), link_mode=$5, notes=$6, follow_up=$7, updated_at=now(), updated_by=$8, lock_version=lock_version+1
        WHERE org_id=$1 AND id=$2 AND lock_version=$9 RETURNING ${columns}`,
-      [actor.orgId, id, status, draft, mode, notes, follow, actor.userId, version]));
+      [actor.orgId, id, status, draft, mode, notes, follow, actor.userId, version, color]));
     await audit(t, actor, 'outreach.updated', 'outreach', id, {
       version: row.lock_version, before: { status: old.status }, after: { status, mode },
     });

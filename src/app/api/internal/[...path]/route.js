@@ -12,12 +12,14 @@ import * as payments from '../../../../server/domain/payments.js';
 import * as maintenance from '../../../../server/domain/maintenance.js';
 import { dashboard } from '../../../../server/domain/dashboard.js';
 import { listLeads, updateLead, importProgress } from '../../../../server/domain/outreach.js';
+import { exportOutreach, importOutreach } from '../../../../server/domain/outreach-transfer.js';
 
 // Authenticated JSON API over the same domain layer as the portal UI.
 // Session cookie auth; state-changing requests must be same-origin JSON. The server recalculates
 // totals and validates role, schema and status transitions; request bodies are read field by field
 // (no mass assignment). Every response is private and uncached (see next.config.mjs headers).
 const GET_ROUTES = [
+  [/^outreach\/export$/, a => exportOutreach(a)],
   [/^outreach$/, a => listLeads(a)],
   [/^dashboard$/, a => dashboard(a)],
   [/^services$/, a => catalog.listServices(a)],
@@ -45,6 +47,7 @@ const GET_ROUTES = [
 ];
 
 const POST_ROUTES = [
+  [/^outreach\/import$/, (a, _, b) => importOutreach(a,b)],
   [/^outreach\/progress$/, (a, _, b) => importProgress(a, b)],
   [/^outreach\/([^/]+)$/, (a, [id], b) => updateLead(a, id, b)],
   [/^services$/, (a, _, b) => catalog.createService(a, b), 201],
